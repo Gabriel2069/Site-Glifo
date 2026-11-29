@@ -1,0 +1,108 @@
+/* The printed sheet carries the title. The surrounding desk holds the tools. */
+:root {
+  --bg:#101e24;
+  --panel:#192c32;
+  --ink:#f1efe7;
+  --muted:#bdc8c6;
+  --line:#3f5054;
+  --accent:#e5c99b;
+  --desk-paper:#e7e3d7;
+  --desk-ink:#142d34;
+}
+body {background:var(--bg)}
+.shell .main {align-self:start;margin-block:0}
+.shell .sidebar,.nav-drawer .sidebar {background:#211e2d}
+.sidebar .brand {align-items:flex-start;padding-inline:16px}
+.sidebar .brand img {object-position:left center}
+.sidebar nav button[aria-current=page] {color:#ffeac7;background:#37303a;border-color:#75624f}
+.sidebar .nav-group-label {color:#c4b6ca}
+.topbar {border-color:var(--line)}
+.quick-tools {margin-bottom:16px}
+button.primary,.button.primary {background:var(--accent);color:var(--desk-ink);border-color:var(--accent)}
+button.primary:hover,.button.primary:hover {background:#f3dcba;color:var(--desk-ink)}
+.view {--instrument:url('/brand/oficio/inscrever.svg')}
+.view[data-page=projects],.view[data-page=forms]{--instrument:url('/brand/oficio/costurar.svg')}
+.view[data-page=tasks],.view[data-page=settings]{--instrument:url('/brand/oficio/aferir.svg')}
+.view[data-page=library],.view[data-page=bookmarks]{--instrument:url('/brand/oficio/recolher.svg')}
+.view[data-page=leads]{--instrument:url('/brand/oficio/avistar.svg')}
+.view .intro {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;justify-content:stretch;
+  gap:15px;padding:clamp(20px,3vw,44px);padding-right:clamp(122px,19%,230px);
+  margin:0 0 22px;background:var(--desk-paper);color:var(--desk-ink);border-radius:2px;
+}
+.view .intro::after {
+  content:'';position:absolute;z-index:-1;right:2%;top:8%;width:17%;height:84%;
+  background:var(--instrument) center/contain no-repeat;pointer-events:none;
+}
+.view .intro h1 {font-size:clamp(37px,4vw,60px);max-width:22ch;margin-bottom:8px;text-wrap:balance}
+.view .intro p {color:#425457;max-width:62ch;font-size:14px}
+.view .intro .actions {margin:0}
+.view .intro .primary,.view .intro .primary:hover {background:var(--desk-ink);color:#fff5e4;border-color:var(--desk-ink)}
+.view[data-page=home] .intro {
+  --instrument:url('/brand/ensaio/carta.webp');padding-right:46%;min-height:195px;align-content:center
+}
+.view[data-page=home] .intro::after {top:0;right:0;width:42%;height:100%;background-size:cover}
+.dayline {margin:10px 0 16px;min-height:32px;align-items:center;font-size:12px}
+.dayline>span:first-child {font-weight:600;color:var(--ink)}
+.dayline .deadline-link {min-height:40px;font-size:12px;background:#382b29;border-color:#78544c;color:#ffd0bc}
+.dashboard-grid {margin-bottom:22px}
+.dashboard-grid>.card,.view .record,.view .card {border-radius:4px;background:var(--panel);box-shadow:none}
+.dashboard-grid>.focus-card {border-top:3px solid #d4b784}
+.dashboard-grid>.project-focus {border-top:3px solid #b09cc5}
+.dashboard-grid .eyebrow {margin-bottom:9px}
+.dashboard-grid .card h2 {font-size:clamp(26px,2.6vw,36px);margin-bottom:15px}
+.view .record:hover,.view .record:focus-within {background:#20363c;border-color:#9a9585}
+.view .record[data-collection=notes] {border-inline-start:4px solid #b7a0c2}
+.view .record[data-collection=bookmarks] {border-inline-start:4px solid #9bbcb0}
+.view .collection-filters,.view .register-filters {background:#1a2b30;border-radius:4px;border-color:var(--line)}
+.view .filter-chip[aria-pressed=true] {background:#dfcfac;color:#142d34;border-color:#dfcfac}
+.view .stats {background:#16282e}
+.stats .stat {background:transparent}
+.stat .control-icon {width:14px;height:14px;position:absolute;right:12px;top:12px;color:var(--accent)}
+.workspace-entries .workspace-entry {border-radius:3px;background:#302639}
+.workspace-entries .workspace-entry+button {background:#1e3439}
+.workspace-entries {margin-bottom:24px}
+dialog:not(.nav-drawer) {border-radius:8px;border-color:#718082}
+.login {gap:0;max-width:1080px}
+.login .login-art {min-height:490px;height:100%;background:#272031 url('/brand/ensaio/grifo.webp') center/cover no-repeat;border-radius:4px 0 0 4px}
+.login-art::before,.login-art::after {display:none}
+.login .login-art img {position:absolute;bottom:18px;left:20px;margin:0;padding:10px 14px;width:92px;height:64px;background:#172b32}
+.login .login-card {border-radius:0 4px 4px 0;border:0;background:var(--desk-paper);color:var(--desk-ink);padding:clamp(24px,4vw,54px)}
+.login-card :is(.eyebrow,.muted,small,a,.pw-toggle) {color:#405659}
+.login-card .pw-toggle {background:transparent;border-color:#788580}
+.login-card button.primary {background:var(--desk-ink);color:#fff3de;border-color:var(--desk-ink)}
+.login-card .error-text {color:#8b2429}
+.studio-root {--st-panel:#192c32;--st-line:#445356;--st-dim:#becac8}
+.studio-root .st-hero {background:#292235;border-radius:4px}
+.studio-root .st-hero-orbit {inset:0 0 0 auto;width:31%;height:100%;aspect-ratio:auto;border:0;border-radius:0;transform:none;opacity:1;background:url('/brand/ensaio/tipos.webp') center/cover}
+.studio-root .st-hero-orbit::before,.studio-root .st-hero-orbit::after {display:none}
+.studio-root .st-hero {padding-right:35%}
+.st-workspace .st-tool-nav button[aria-current=page] {background:#313b38;border-color:#d6b782;color:#fff1d5}
+.st-study-card {border-radius:4px}
+@media(max-width:700px){
+  .view .intro {padding:19px;padding-right:76px}
+  .view .intro::after {width:60px;height:75px;right:6px;top:12px}
+  .view .intro h1 {font-size:clamp(31px,8vw,46px)}
+  .view[data-page=home] .intro {padding:20px 18px 18px;border-top:54px solid transparent;background:linear-gradient(var(--desk-paper),var(--desk-paper)) padding-box,url('/brand/ensaio/carta.webp') center 42%/cover border-box}
+  .view[data-page=home] .intro::after {display:none}
+  .view .intro p {font-size:13px}
+  .login {align-content:center}
+  .login .login-art {min-height:100px;height:clamp(100px,20vh,150px);background-position:center 41%;border-radius:4px 4px 0 0}
+  .login .login-art img {width:66px;height:44px;bottom:8px;left:10px}
+  .login .login-card {border-radius:0 0 4px 4px}
+  .studio-root .st-hero {padding:24px 18px;border-top:5px solid #b59da9}
+  .studio-root .st-hero-orbit {display:none}
+}
+.shell .view {animation:none}
+.studio-root .st-hero-orbit svg {display:none}
+.view .catalog-group {border-color:var(--line);border-radius:3px;background:var(--panel)}
+.view .catalog-group[open] {border-inline-start:3px solid #a7b7a1}
+.view .forms-tabs {border-bottom:1px solid var(--line);padding-bottom:9px}
+.view .forms-tabs button[aria-pressed=true] {background:var(--desk-paper);border-color:var(--desk-paper);color:var(--desk-ink)}
+.view .backup-summary {background:#13252a;border-block:1px solid var(--line);padding:12px}
+#editor .dialog-head,#command .dialog-head {border-bottom:1px solid var(--line);padding-bottom:16px}
+#editor input:focus-visible,#editor textarea:focus-visible,#editor select:focus-visible {outline-offset:2px}
+@media(min-width:701px){
+  .login {align-content:center;align-items:stretch}
+  .login .login-card {display:flex;flex-direction:column;justify-content:center}
+}
