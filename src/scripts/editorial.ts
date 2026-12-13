@@ -8,12 +8,25 @@ export function initEditorial({isPaused,refresh}:EditorialOptions){
  const animations:gsap.core.Animation[]=[];
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  if(!reduce.matches){
-  // A full-width exhibit opens from a narrow horizontal aperture. No scroll capture.
-  const exhibit=document.querySelector<HTMLElement>('.editorial-home .collection-panels');
-  if(exhibit){
-   exhibit.classList.add('scene-aperture');
-   animations.push(gsap.fromTo(exhibit,{clipPath:'inset(9% 5% 9% 5%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.25,ease:'power3.inOut',scrollTrigger:{trigger:exhibit,start:'top 88%',once:true},clearProps:'clipPath'}));
+  const opening=document.querySelector('.impressao-campo');
+  if(opening){
+   const camera=gsap.timeline({scrollTrigger:{trigger:opening,start:'top top',end:'bottom top',scrub:.45}});
+   camera.to('.cena-folha',{scale:1.42,yPercent:17,transformOrigin:'72% 51%',ease:'none'},0)
+    .to('.impressao h1',{xPercent:-11,yPercent:-25,ease:'none'},0);
+   animations.push(camera);
+   animations.push(gsap.from('.gesto-amostra img',{y:18,opacity:0,rotate:-20,stagger:.18,duration:.44,ease:'power2.out',clearProps:'opacity,transform',scrollTrigger:{trigger:'.prova-de-gestos',start:'top 99%',once:true}}));
   }
+  const exhibit=document.querySelector('.collection-panels');
+  if(exhibit){
+   animations.push(gsap.fromTo(exhibit,{clipPath:'inset(0 39% 0 39%)'},{clipPath:'inset(0 0% 0 0%)',ease:'power2.out',scrollTrigger:{trigger:exhibit,start:'top 98%',end:'top 54%',scrub:.35}}));
+  }
+  document.querySelectorAll('.ensaio figure').forEach(frame=>{
+   animations.push(gsap.fromTo(frame.querySelector('img'),{scale:1.24,yPercent:-6},{scale:1.04,yPercent:1,ease:'none',scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:.45}}));
+  });
+  const fan=document.querySelector('.baralho-mesa');
+  if(fan)animations.push(gsap.from(fan,{rotate:-18,xPercent:-25,opacity:.2,duration:1.15,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:fan,start:'top 89%',once:true}}));
+  const covers=document.querySelectorAll('.arquivo-leque a,.indice-papeis img:not(.prova-identidade)');
+  if(covers.length)animations.push(gsap.from(covers,{yPercent:35,rotationY:68,opacity:0,stagger:.18,duration:.85,ease:'power3.out',clearProps:'opacity,transform'}));
   // The case's cover is a landscape in its own right; art remains contained.
   const cover=document.querySelector<HTMLElement>('.case-study .case-opening>.case-project-visual');
   if(cover){
@@ -27,6 +40,6 @@ export function initEditorial({isPaused,refresh}:EditorialOptions){
    animations.push(gsap.fromTo(plate,{clipPath:'inset(5% 3% 5% 3%)',opacity:.5},{clipPath:'inset(0% 0% 0% 0%)',opacity:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:plate,start:'top 94%',once:true},clearProps:'clipPath,opacity'}));
   });
  }
- refresh(()=>{if(isPaused()){animations.forEach(animation=>{animation.progress(1);animation.scrollTrigger?.disable(false);});}});
+ refresh(()=>{if(isPaused()){animations.forEach(animation=>{animation.scrollTrigger?.disable(false);animation.revert();});}});
  ScrollTrigger.refresh();
 }

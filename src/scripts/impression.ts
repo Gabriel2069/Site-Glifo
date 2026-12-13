@@ -10,7 +10,17 @@ export function initImpression() {
  const images=sheets.map(sheet=>sheet.querySelector('img')!);
  const stage=field;
  const frames=Array.from(views);
- const duration=5.2;
+ const axis=field.querySelector<HTMLElement>('.eixo')!;
+ const pivot=field.querySelector<HTMLElement>('.instrumento')!;
+ const rings=axis.querySelectorAll('.aro img');
+ async function ready(sheet:HTMLElement){
+  try {
+   await Promise.all(Array.from(sheet.querySelectorAll('img'),image=>image.decode()));
+   return true;
+  }catch{
+   return false;
+  }
+ }
  let visible=false;
  let firstReady=false;
  let scene:gsap.core.Timeline;
@@ -22,7 +32,11 @@ export function initImpression() {
  function syncSequence(){
   const quiet=reduced.matches||document.documentElement.classList.contains('motion-paused');
   const examining=Boolean(stage.querySelector('.matriz-examinar:focus-visible')||document.querySelector('dialog[open]'));
-  if(quiet) transition?.progress(1);
+  if(quiet){
+   transition?.progress(1);
+   if(index===0 && scene.duration()>0)scene.time(2.55,true);
+   gsap.set(pivot,{rotationX:0,rotationY:0,overwrite:true});
+  }
   const running=(firstReady||index!==0)&&visible&&!document.hidden&&!quiet&&!examining&&!waitingForImage;
   scene.paused(!running);
   if(transition&&!quiet)transition.paused(!visible||document.hidden||examining);
@@ -37,11 +51,21 @@ export function initImpression() {
   frames.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
   const meter=frames[next].querySelector('.tempo-cena');
   const camera=images[next];
-  scene=gsap.timeline({paused:true,defaults:{duration,ease:'none'},onComplete:()=>select((index+1)%frames.length)});
+  const duration=next===0?7.6:5.2;
+  scene=gsap.timeline({paused:true,defaults:{duration,ease:'none'},onComplete:()=>select((index+1)%frames.length,true)});
   scene.fromTo(meter,{scaleX:0},{scaleX:1});
-  if(!reduced.matches){
-   const end=next===1?1:1.045;
-   scene.fromTo(camera,{scale:next===1?1.045:1},{scale:end},0);
+  if(!reduced.matches && next===0){
+   scene.fromTo(axis,{scale:3.4,rotation:-32},{scale:1,rotation:0,duration:1.85,ease:'power3.out'},0)
+    .fromTo(camera,{rotationY:76,rotationX:-28,scale:.48},{rotationY:0,rotationX:0,scale:1,duration:1.65,ease:'power3.out'},0)
+    .fromTo(rings[0],{rotation:-94},{rotation:30,duration:2.55,ease:'power3.out'},0)
+    .to(rings[0],{rotation:76,duration:duration-2.55},2.55)
+    .fromTo(rings[1],{rotation:125},{rotation:-88,duration},0)
+    .fromTo(to.querySelector('.tecido'),{scale:1.22},{scale:1,duration},0)
+    .to(axis,{scale:1.09,rotation:4,duration:4.5,ease:'sine.inOut'},1.85)
+    .to(axis,{scale:2.7,rotation:22,duration:1.25,ease:'power3.in'},6.35);
+  }else if(!reduced.matches){
+   const wide=to.dataset.folha==='mesa';
+   scene.fromTo(camera,{scale:wide?1.15:1},{scale:wide?1:1.1},0);
   }
   if(animate&&!reduced.matches){
    from.dataset.outgoing='';
@@ -50,14 +74,15 @@ export function initImpression() {
   }
   syncSequence();
  }
- async function select(next:number){
+ async function select(next:number,advance=false){
   const request=++pending;
   if(next===index){waitingForImage=false;scene.restart();syncSequence();return}
   waitingForImage=true;
   syncSequence();
-  try { await images[next].decode() }
-  catch {
+  while(!await ready(sheets[next])){
    if(request!==pending)return;
+   next=(next+1)%frames.length;
+   if(advance && next!==index)continue;
    waitingForImage=false;
    scene.restart();
    syncSequence();
@@ -72,8 +97,9 @@ export function initImpression() {
  }));
  compose(0,false);
  // Give the first print its full time on screen even on a cold connection.
- images[0].decode().catch(()=>{}).then(()=>{
+ ready(sheets[0]).then(loaded=>{
   firstReady=true;
+  if(!loaded && !pending)void select(1,true);
   syncSequence();
  });
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncSequence()},{threshold:.15}).observe(stage);
@@ -83,6 +109,15 @@ export function initImpression() {
  stage.addEventListener('focusin',syncSequence);
  stage.addEventListener('focusout',()=>queueMicrotask(syncSequence));
  reduced.addEventListener('change',syncSequence);
+ const tilt=gsap.quickTo(pivot,'rotationY',{duration:.65,ease:'power2.out'});
+ const lift=gsap.quickTo(pivot,'rotationX',{duration:.65,ease:'power2.out'});
+ field.addEventListener('pointermove',event=>{
+  if(index!==0||reduced.matches||!precise.matches||event.pointerType!=='mouse')return;
+  const rect=stage.getBoundingClientRect();
+  tilt(23*((event.clientX-rect.left)/rect.width-.62));
+  lift(18*(.5-(event.clientY-rect.top)/rect.height));
+ });
+ field.addEventListener('pointerleave',()=>{tilt(0);lift(0)});
  const glass=field.querySelector<HTMLCanvasElement>('.lupa-de-mesa');
  const photo=field.querySelector<HTMLImageElement>('.matriz-cena img');
  if(glass&&photo){
