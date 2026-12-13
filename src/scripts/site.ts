@@ -25,7 +25,18 @@ const updateMotion = () => {
  if(paused)gsap.set('.hero .griff-scene, .hero-copy',{clearProps:'transform'});
  rotationRefresh.forEach(refresh=>refresh());
 };
-reduced.addEventListener('change',()=>{paused=reduced.matches;updateMotion();drawSky(performance.now());requestAnimationFrame(()=>{ScrollTrigger.refresh();updateReading();});});
+reduced.addEventListener('change',()=>{
+ // Rebuilding the scroll scenes must not take the reader back to the cover.
+ const readingY=scrollY;
+ paused=reduced.matches;
+ updateMotion();
+ drawSky(performance.now());
+ requestAnimationFrame(()=>{
+  ScrollTrigger.refresh();
+  if(readingY>0&&scrollY===0)window.scrollTo({top:readingY,behavior:'instant'});
+  updateReading();
+ });
+});
 updateMotion();
 
 const menuButton=document.querySelector<HTMLButtonElement>('.menu-toggle');

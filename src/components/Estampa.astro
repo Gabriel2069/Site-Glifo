@@ -1,0 +1,46 @@
+---
+import type {Project} from '../data/site';
+interface Props {project:Project; chapter:number}
+const {project:p,chapter:i}=Astro.props;
+const art:Record<string,string[][]>={
+ glifo:[
+  ['/brand/edicao/letra.webp','/brand/edicao/garra.webp'],
+  ['/brand/oficio/apresentacao.webp','/brand/oficio/revisao.webp'],
+  ['/brand/inscricao/limbo.webp','/brand/inscricao/grifo.webp']
+ ],
+ 'delfas-corpore':[
+  ['/identities/delfas/symbol.webp','/brand/edicao/delfas.webp'],
+  ['/identities/delfas/manual-10.webp','/identities/delfas/manual-13.webp'],
+  ['/identities/delfas/canais-4.webp','/identities/delfas/editorial-5.webp']
+ ],
+ 'christiano-tadeu':[
+  ['/identities/ct/symbol-dark.webp','/brand/edicao/christiano.webp'],
+  ['/projects/christiano-home.webp','/projects/christiano-links.webp'],
+  ['/identities/ct/media-2.webp','/identities/ct/media-3.webp'],
+  ['/identities/ct/organization-1.webp','/identities/ct/organization-2.webp']
+ ],
+ 'tdv-editorial':[
+  ['/identities/tdv/collection-4.webp','/brand/edicao/tessitura.webp'],
+  ['/identities/tdv/collection-6.webp','/projects/tdv-cover.webp'],
+  ['/projects/tdv-opening.webp','/brand/edicao/editorial.webp']
+ ],
+ 'acolher-comissao':[
+  ['/identities/acolher/comissao.webp','/identities/acolher/acolher.webp'],
+  ['/identities/acolher/comissao-slide-1.webp','/identities/acolher/acolher-slide-1.webp'],
+  ['/identities/acolher/acolher-slide-3.webp','/identities/acolher/acolher-slide-4.webp']
+ ],
+ tadeon:[
+  ['/projects/tadeon.webp','/projects/tdv-cover.webp'],
+  ['/identities/tdv/collection-3.webp','/projects/tadeon.webp'],
+  ['/projects/tadeon.webp'],['/projects/tdv-opening.webp','/projects/tadeon.webp']
+ ],
+ nexos:Array.from({length:4},()=>['/projects/nexos.webp'])
+};
+const pieces=art[p.slug]?.[i]||[p.image];
+---
+<figure class:list={['estampa',`estampa-${i}`,{'inverter':i%2!==0,'tela':pieces.length===1}]} aria-hidden="true">
+ <div class="estampa-fundo"></div>
+ <div class="estampa-planos">
+  {pieces.map(src=><img src={src} alt="" loading="lazy" draggable="false"/>)}
+ </div>
+</figure>

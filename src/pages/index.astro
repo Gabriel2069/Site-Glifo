@@ -1,4 +1,5 @@
 ---
+import ProvasAutor from "../components/ProvasAutor.astro";
 import Frontispicio from "../components/Frontispicio.astro";
 import WhatsApp from '../components/WhatsApp.astro';
 import MatrixProof from '../components/MatrixProof.astro';
@@ -55,11 +56,12 @@ import {site} from '../data/site';
 <WorkCollection/>
 <section class="studio-language invocation" id="glifo" aria-labelledby="language-title"><div class="wrap">
  <header><p class="eyebrow">A Glifo</p><h2 id="language-title">Um ofício<br/><em>feito de sinais.</em></h2><p>Um glifo pode ser uma letra, uma marca, um gesto desenhado. No estúdio, esses sinais acompanham o trabalho desde a primeira conversa até a entrega.</p><a class="quiet-link" href="/identidades/glifo/">Abrir o caderno da marca <Icon name="arrow"/></a></header>
- <div class="hero studio-observatory"><Constellation compact/></div>
+ <div class="hero studio-observatory">
+  <div class="astrolabio" aria-hidden="true"><img src="/brand/inscricao/limbo.webp" alt="" loading="lazy"/></div><Constellation compact/></div>
 </div></section>
 <EnsaioGlifos/>
 <Services/><BrandDocuments/><Process/><Cartas/>
-<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><div class="autor-marca" aria-hidden="true"></div><h2>Gabriel<br/><em>Tadeu.</em></h2><img src="/brand/oficio/inscrever.svg" width="138" height="138" alt="" loading="lazy"/></div><div><p class="big-copy">Na Glifo, desenho identidades, sites e publicações. Gosto de acompanhar o que acontece com uma ideia quando ela sai do papel e chega a alguém.</p><p>Meu trabalho começa tentando entender o que você quer dizer, para quem e em que circunstância. Uma identidade precisa caber num ícone. Um documento precisa conduzir uma leitura longa. Um site precisa responder a quem o percorre. Cada formato pede decisões próprias.</p><p>Aqui você pode abrir os cadernos, ver as peças de perto e acompanhar as escolhas que fiz em cada projeto.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
+<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><h2>Gabriel <em>Tadeu.</em></h2><ProvasAutor/></div><div><p class="big-copy">Na Glifo, desenho identidades, sites e publicações. Gosto de acompanhar o que acontece com uma ideia quando ela sai do papel e chega a alguém.</p><p>Meu trabalho começa tentando entender o que você quer dizer, para quem e em que circunstância. Uma identidade precisa caber num ícone. Um documento precisa conduzir uma leitura longa. Um site precisa responder a quem o percorre. Cada formato pede decisões próprias.</p><p>Aqui você pode abrir os cadernos, ver as peças de perto e acompanhar as escolhas que fiz em cada projeto.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
 <section class="contact-section" id="contato"><img class="contact-lenco" src="/brand/oficio/lenco-de-oficio.webp" width="1760" height="950" loading="lazy" alt="O lenço de ofício da Glifo em uma composição tridimensional, com o grifo e os gestos dourados impressos sobre tecido petróleo."/><video class="contact-lenco lenco-filme" src="/brand/oficio/lenco-em-movimento.webm" preload="none" muted playsinline aria-hidden="true"></video><div class="wrap"><p class="eyebrow">Uma mensagem ainda por escrever</p><h2><Motto/></h2><p>Um nome a desenhar, um site a construir, um conteúdo que precisa ser organizado. Conte onde sua ideia está agora.</p><a class="glifo-action contact-whatsapp" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/><span><small>Vamos conversar</small>Conte sua ideia a Tadeu</span><span class="action-arrow"><Icon name="arrow"/></span></a><p class="contact-phone">(62) 98301-0176</p><button class="quiet-button" data-open-idea type="button">Preparar minha ideia <Icon name="arrow"/></button></div></section>
 </Base>
 
