@@ -261,3 +261,9 @@ Em Trabalhos, as sete capas percorrem um arco em perspectiva. Arrastar nele ou u
 O menu relaciona as rotas às peças do estúdio e mantém os links diretos. O ensaio articula a diferença entre Grifo e Glifo em dois recortes impressos. O selo do processo usa os gestos de ofício. A autoria permite folhear quatro páginas. As nove reproduções em public/brand/edicao são exportações web das peças de Instagram do SIV 04, conservadas sem redesenho.
 
 Em cada trabalho, Estampa.astro organiza estudos e detalhes ligados àquele projeto. São recortes ilustrativos. A consulta em tamanho integral continua na galeria de materiais. Cada faixa do acervo contrapõe assinatura e aplicação. Dentro do caderno, o índice acompanha o capítulo, inclusive nas duas identidades reunidas. A preferência por movimento reduzido mantém as composições acessíveis sem deslocamento animado.
+
+## Pouso e cadernos abertos
+
+No contato, uma gravura animada ocupa o antigo lugar do lenço, cujos arquivos continuam no acervo. O desenho de passagem em src/scripts/pouso.ts articula penas, cauda, cabeça e patas. O grifo pousa no arco, recolhe as asas e dá lugar à matriz de latão original. A cena dura 6,25 segundos. Recomeça após a saída completa do campo de visão. Com movimento reduzido, o emblema permanece no lugar.
+
+As cinco frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. São prévias editoriais para a navegação. A consulta integral permanece nos documentos respectivos.

@@ -1,3 +1,4 @@
+import {initPouso} from './pouso';
 import gsap from 'gsap';
 import {openPortfolio} from './frontispicio';
 
@@ -184,24 +185,7 @@ export function initImpression() {
   field.addEventListener('focusin',clear);
   reduced.addEventListener('change',clear);
  }
- const contact=document.getElementById('contato');
- const film=contact?.querySelector<HTMLVideoElement>('.lenco-filme');
- if(contact&&film){
-  let onStage=false;
-  function syncFilm(){
-   if(!film)return;
-   if(!onStage||document.hidden||reduced.matches||document.querySelector('dialog[open]')){
-    film.pause();film.classList.remove('is-playing');return;
-   }
-   if(!film.ended)film.play().catch(()=>film.classList.remove('is-playing'));
-  }
-  film.addEventListener('playing',()=>film.classList.add('is-playing'));
-  film.addEventListener('ended',()=>film.classList.remove('is-playing'));
-  new IntersectionObserver(([entry])=>{onStage=entry.isIntersecting;syncFilm()},{threshold:.25}).observe(contact);
-  document.addEventListener('visibilitychange',syncFilm);
-  reduced.addEventListener('change',syncFilm);
-  document.querySelectorAll('dialog').forEach(dialog=>new MutationObserver(syncFilm).observe(dialog,{attributes:true,attributeFilter:['open']}));
- }
+ initPouso();
  document.querySelectorAll<HTMLAnchorElement>('[data-gesto-etapa]').forEach(link=>link.addEventListener('click',()=>{
   document.getElementById('step-tab-'+link.dataset.gestoEtapa)?.click();
  }));

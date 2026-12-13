@@ -1,7 +1,14 @@
 ---
 import WhatsApp from './WhatsApp.astro';
 import Icon from './Icon.astro';
-import ProjectVisual from './ProjectVisual.astro';
+// Actual project materials, ordered from background to foreground.
+const prints=[
+ ['delfas/manual-15','delfas/manual-1','delfas/symbol'],
+ ['ct/manual-1','/projects/christiano-home','/projects/christiano-links'],
+ ['tdv/collection-6','/projects/tdv-cover','/projects/tdv-opening'],
+ ['ct/media-3','ct/media-2','ct/media-1'],
+ ['acolher/comissao-slide-1','acolher/acolher-slide-1','acolher/acolher-slide-4']
+];
 import {services,site,projects} from '../data/site';
 const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie_de_conteudo','05_acervo'];
 ---
@@ -9,15 +16,16 @@ const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie
  <div class="section-heading"><div><p class="eyebrow">O que podemos construir</p><h2 id="services-title">Seu projeto<br/><em>pede uma forma.</em></h2></div><div class="ofertas-papeis" aria-hidden="true"><img src="/brand/edicao/aplicacoes.webp" alt="" loading="lazy"/><img src="/brand/edicao/editorial.webp" alt="" loading="lazy"/><img src="/brand/edicao/frentes.webp" alt="" loading="lazy"/></div><p class="section-description">Uma identidade, uma página, uma coleção de materiais. Abra uma área para conhecer as entregas e ver como elas aparecem no trabalho.</p></div>
  <div class="service-workbench" data-services>
   <div class="service-standby" aria-hidden="true"><img src="/brand/symbol.png" alt="" width="1254" height="1254" loading="lazy"/><span>IDEIA · FORMA · PRESENÇA</span></div>
-  <div class="service-register"><span>AS FRENTES DO ESTÚDIO</span><span>ESCOLHA UM CAMINHO</span></div>
+  <div class="service-register"><h3>As frentes <em>do estúdio.</em></h3></div>
   <div class="service-accordion">
    {services.map((service,i)=>{const project=projects.find(p=>p.slug===service.example)!;return <article>
     <details data-service open={i===0}>
      <summary aria-controls={`service-detail-${i}`}><h3><img class="service-sign" alt="" width="50" height="50" loading="lazy" src={`/brand/inscricao/${icons[i]}.svg`}/><span class="service-name">{service.title}</span><span class="service-toggle" aria-hidden="true"><Icon name="plus"/></span></h3></summary>
      <div id={`service-detail-${i}`} class="service-detail">
       <div class="service-detail-inner"><div class="service-description"><p>{service.copy}</p><p class="service-delivery-label">O QUE PODE FAZER PARTE</p><ul>{service.items.map(item=><li>{item}</li>)}</ul></div>
-       <a class="glifo-action service-contact" href={`${site.contact.whatsapp}?text=${encodeURIComponent(`Olá, Tadeu! Quero conversar sobre ${service.title.toLowerCase()} para meu projeto.`)}`} target="_blank" rel="noopener nnoreferrer"><WhatsApp/><span>Conversar sobre este serviço</span><span class="action-arrow" aria-hidden="true"><Icon name="arrow"/></span></a>
-       <figure class="service-example"><div class="service-example-art">{service.proofImage?<img src={service.proofImage} alt={service.proofAlt} width="1440" height="1000" loading="lazy"/>:<ProjectVisual project={project}/>}</div><figcaption><span class="service-example-index">0{i+1} / UM TRABALHO PARA CONHECER</span><h4>{project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/`}>Explorar o projeto <Icon name="arrow"/></a></figcaption></figure>
+       <a class="glifo-action service-contact" href={`${site.contact.whatsapp}?text=${encodeURIComponent(`Olá, Tadeu! Quero conversar sobre ${service.title.toLowerCase()} para meu projeto.`)}`} target="_blank" rel="noopener noreferrer"><WhatsApp/><span>Conversar sobre este serviço</span><span class="action-arrow" aria-hidden="true"><Icon name="arrow"/></span></a>
+       <figure class="service-example" data-proof={i}><div class="service-example-art"><img class="peca-central" src={service.proofImage||(prints[i][1].startsWith('/')?'':'/identities/')+prints[i][1]+'.webp'} alt={service.proofAlt||project.title} loading="lazy"/>
+        {[0,2].map(j=><img class={j?'peca-detalhe':'peca-fundo'} src={(prints[i][j].startsWith('/')?'':'/identities/')+prints[i][j]+'.webp'} alt="" loading="lazy"/>)}</div><figcaption><span class="service-example-index">0{i+1} / 05 · EM USO</span><h4>{project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/`}>Explorar o projeto <Icon name="arrow"/></a></figcaption></figure>
       </div>
      </div>
     </details>
