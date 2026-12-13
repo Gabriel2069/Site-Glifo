@@ -1,0 +1,81 @@
+/* The centrepiece, rings and cloth each move in their own plane. */
+.impressao-campo[data-prova=simbolo] [data-folha=simbolo] {visibility:visible}
+[data-folha=simbolo] {background:var(--night);perspective:1150px}
+.tecido {
+ position:absolute;inset:0;
+ background:linear-gradient(110deg,#060c18ee,#091321ad 32%,#09132130 72%,#351f5355),url('/brand/inscricao/seda.webp') center 48%/cover;
+}
+.instrumento {
+ position:absolute;left:72%;top:49%;width:min(49vw,78svh,840px);aspect-ratio:1;
+ translate:-50% -50%;transform-style:preserve-3d;
+}
+.eixo,.aro {position:absolute;inset:0;transform-style:preserve-3d}
+.aro img,.fundicao {width:100%;height:100%;display:block;object-fit:contain}
+.aro-externo {transform:rotateX(14deg) rotateY(-14deg) rotateZ(10deg)}
+.aro-obliquo {transform:rotateZ(-35deg) rotateX(66deg) scale(1.18)}
+.fundicao {position:absolute;inset:14%;width:72%;height:72%;filter:drop-shadow(0 20px 15px #040914ae)}
+[data-prova=simbolo] .matriz-examinar {display:flex}
+.impressao-campo[data-prova=simbolo] h1 em {color:#e4cd9e}
+.impressao .prova-seletor {display:flex;border-radius:0;background:none;backdrop-filter:none;border:0;padding:0;gap:18px}
+.impressao .prova-seletor button {padding:12px 0;border-radius:0;color:#c5cfd2;background:none;overflow:visible}
+.impressao .prova-seletor button[aria-pressed=true],.impressao .prova-seletor button:hover {background:none;color:white}
+.impressao .tempo-cena {left:0;bottom:1px;width:100%;background:#e5c78f}
+.impressao .prova-seletor button::before {content:'';position:absolute;inset:auto 0 1px;height:2px;background:#e8ebe944}
+.impressao .impressao-campo[data-prova] .impressao-rodape {width:45%;align-items:center}
+.service-accordion .service-sign {display:block;width:100%;height:auto;transition:transform .44s var(--ease)}
+.service-accordion details[open] .service-sign {transform:rotate(-7deg) scale(1.1)}
+.services-studio .service-accordion summary h3 {grid-template-columns:clamp(32px,3.7vw,54px) minmax(0,1fr) 32px}
+@media(min-width:761px){
+ .impressao .impressao-campo {min-height:clamp(620px,calc(100svh - var(--header-height,80px)),1050px);padding-bottom:clamp(52px,8svh,120px)}
+ .impressao .impressao-indice {top:8%}
+ .impressao .prova-seletor {top:calc(8% + 30px)}
+ .impressao .impressao-campo[data-prova] h1 {font-size:clamp(76px,10.2vw,188px);margin-top:160px}
+ .impressao .matriz-examinar {bottom:7%}
+}
+@media(max-width:760px){
+ .impressao .impressao-campo[data-prova] {padding-top:clamp(340px,96vw,510px)}
+ .impressao .prova-seletor {left:6%;right:6%;justify-content:space-between;gap:8px;width:auto;top:7px}
+ .impressao .prova-seletor button {font-size:11px;text-shadow:0 1px 5px #000}
+ .impressao .prova-seletor::after {content:'';position:absolute;inset:-8px -8vw -25px;background:linear-gradient(#091321ef,transparent);z-index:-1;pointer-events:none}
+ .instrumento {top:clamp(182px,48vw,252px);left:50%;width:clamp(278px,83vw,455px)}
+ .tecido {background-image:linear-gradient(0deg,#091321 0%,#091321de 31%,#09132122 85%),url('/brand/inscricao/seda.webp')}
+ .impressao .matriz-examinar {top:clamp(285px,79vw,436px);font-size:10px}
+ .impressao .impressao-campo[data-prova] .impressao-rodape {width:100%}
+ .impressao .impressao-campo[data-prova] h1 {font-size:clamp(54px,16.5vw,106px)}
+ .impressao .cena-folha .matriz-cena,.impressao .cena-folha .mesa-cena {height:clamp(338px,97vw,515px)}
+}
+@media(min-width:761px){
+ .instrumento {left:74%;width:min(45vw,73svh,800px)}
+ .impressao .impressao-campo[data-prova] h1 {font-size:clamp(73px,9.6vw,180px)}
+ .impressao .cena-folha[data-folha=simbolo]::after {background:linear-gradient(90deg,#09132199,transparent 59%)}
+}
+@media(max-width:760px){
+ .impressao .impressao-campo[data-prova] .prova-seletor {background:none}
+}
+.collection-panel>a {touch-action:pan-y pinch-zoom;user-select:none}
+.collection-panel>a:active {cursor:grabbing}
+.collection-panel .vitrine-pecas {perspective:1200px}
+.editorial-home .collection-tabs button[aria-selected=true] .amostra-projeto img {filter:none}
+.work-directory .work-intro::before,.identity-directory .page-intro::before {
+ content:'';position:absolute;inset:0;opacity:1;clip-path:none;z-index:-1;
+ background:linear-gradient(95deg,#091321 12%,#091321c2 44%,#351f5366),url('/brand/inscricao/seda.webp') center/cover;
+}
+.identity-directory .page-intro::before {background:linear-gradient(100deg,#091321 15%,#0913216b 100%),url('/brand/ensaio/carta.webp') right 47%/cover}
+.arquivo-leque,.indice-papeis {perspective:1150px}
+.arquivo-leque::before {inset:-12%;background:url('/brand/inscricao/limbo.webp') center/contain no-repeat;clip-path:none;transform:rotateX(40deg) rotateZ(-25deg)}
+.arquivo-leque a {box-shadow:4px 18px 30px #02081499}
+.arquivo-leque a:is(:hover,:focus-visible) {translate:0 -10%;rotate:0deg;scale:1.06}
+.indice-papeis>img:nth-child(3) {left:46%;rotate:11deg;top:16%}
+.indice-papeis>img {transition:opacity .44s,scale .44s var(--ease)}
+.indice-papeis.previewing>img:not(.prova-identidade) {scale:.76;opacity:.12}
+.indice-papeis img.prova-identidade {inset:0;width:100%;height:100%;object-fit:contain;object-position:center;rotate:0deg;box-shadow:none;opacity:0;scale:.84;filter:drop-shadow(0 10px 16px #0005)}
+.indice-papeis .prova-identidade.chosen {opacity:1;scale:1}
+.identity-directory .page-intro .cartela-indice {padding:16px;background:#091321bb;max-width:none}
+.cartela-indice a:focus-visible span {translate:0 -4px}
+@media(prefers-reduced-motion:reduce){
+ .indice-papeis>img,.service-accordion .service-sign {transition:none}
+}
+@media(max-width:760px){
+ .arquivo-leque::before {inset:-5% 0;transform:rotateX(28deg)}
+}
+.work-directory .work-intro,.identity-directory .page-intro {overflow:clip}
