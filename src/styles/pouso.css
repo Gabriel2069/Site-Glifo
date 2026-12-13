@@ -1,0 +1,133 @@
+.editorial-home #contato{background:radial-gradient(ellipse at 74% 46%,#22606a,#103541 27%,#091829 59%,#0a1221);overflow:clip}
+.editorial-home #contato::before,.editorial-home #contato::after{display:block;content:'';position:absolute;inset:0;background:url('/brand/oficio/barbas-de-prata.webp') bottom right/60% auto no-repeat;opacity:.18;pointer-events:none;mask-image:linear-gradient(0deg,#000,transparent 52%)}
+.editorial-home #contato::after{transform:rotate(180deg);opacity:.065}
+.editorial-home #contato .wrap::before{display:none}
+.editorial-home #contato h2{max-width:54%;font-size:clamp(58px,7.8vw,148px)}
+.pouso{position:absolute;width:min(55vw,860px);aspect-ratio:1;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
+.pouso canvas{display:block;width:100%;height:100%}
+.pouso img{position:absolute;left:50%;top:47%;width:47%;height:51%;object-fit:contain;opacity:var(--selo,1);transform:translate(-50%,-50%) scale(calc(.74 + var(--selo,1)*.26));filter:drop-shadow(4px 12px 13px #020d196b)}
+@media(max-width:760px){
+ .editorial-home #contato{padding-top:min(92vw,492px);background:radial-gradient(ellipse 75% 42% at 50% 19%,#22606a,#103541 49%,#091829)}
+ .editorial-home #contato h2{max-width:100%;font-size:clamp(45px,11vw,80px)}
+ .pouso{width:min(100%,535px);top:0;right:50%;transform:translateX(50%)}
+}
+
+/* As frentes do estúdio. Each proof is a still life, with the caption kept in flow. */
+.editorial-home #servicos{background:radial-gradient(ellipse at 83% 62%,#43275b,transparent 48%),linear-gradient(145deg,#261935,#191425 58%,#231736)}
+#servicos .service-register{display:block;padding:26px 0;border-bottom:1px solid var(--line)}
+#servicos .service-register h3{font:400 clamp(32px,3.5vw,58px)/1 var(--serif);color:var(--light);letter-spacing:-.03em}
+#servicos .service-register em{color:var(--lavender)}
+#servicos .service-sign{width:100%;height:44px;transition:transform .5s var(--ease)}
+#servicos summary h3{grid-template-columns:42px minmax(0,1fr) 36px;gap:17px}
+#servicos .is-current .service-sign{transform:rotate(-9deg) scale(1.15)}
+#servicos .service-detail-inner{padding-left:59px}
+#servicos .service-example{border:0;background:none}
+#servicos .service-standby{border:none;background:none;height:100%}
+#servicos .service-workbench:has(.is-current) .service-standby{visibility:hidden}
+#servicos .service-workbench{border-top:none}
+#servicos .service-accordion{border-bottom:0}
+#servicos .service-example-art{
+ position:relative;display:block;height:auto;aspect-ratio:1.2;background:none;isolation:isolate;overflow:visible;perspective:950px;
+}
+#servicos .service-example-art:before,#servicos .service-example-art:after{content:'';position:absolute;inset:5% 8%;background:var(--surface,#591752);border-radius:50%;transform:rotate(-20deg);box-shadow:inset 1px 0 1px #ffd7907a}
+#servicos .service-example-art:after{background:none;border:1px solid #dab17687;inset:24% 1%;box-shadow:none;transform:rotate(-34deg)}
+#servicos .service-example-art img{position:absolute;min-width:0;min-height:0;max-width:none;padding:0;height:auto;z-index:2;box-shadow:1px 15px 22px #07041268,1px 1px 1px #0007;transition:translate .7s var(--ease);transform-origin:center bottom}
+#servicos .peca-central{left:20%;top:11%;width:46%;rotate:-9deg}
+#servicos .peca-fundo{left:50%;top:7%;width:42%;rotate:12deg;z-index:1}
+#servicos .peca-detalhe{right:12%;bottom:7%;width:30%;rotate:6deg}
+#servicos [data-proof="0"] .peca-detalhe{background:#4d0949;padding:3%;border:1px solid #f7c67799}
+#servicos [data-proof="1"]{--surface:#0f4373}
+#servicos [data-proof="1"] .peca-central{width:78%;top:21%;left:3%;rotate:-7deg;border-top:8px solid #e8e7de}
+#servicos [data-proof="1"] .peca-fundo{width:57%;top:11%;left:36%}
+#servicos [data-proof="1"] .peca-detalhe{right:4%;bottom:6%;width:35%;rotate:7deg;border:3px solid var(--night)}
+#servicos [data-proof="2"]{--surface:#662429}
+#servicos [data-proof="2"] .peca-fundo{width:73%;left:18%;top:14%}
+#servicos [data-proof="2"] .peca-central{left:15%}
+#servicos [data-proof="2"] .peca-detalhe{width:34%;right:10%}
+#servicos [data-proof="3"]{--surface:#986443}
+#servicos [data-proof="3"] .peca-central{top:29%;left:16%;width:69%;rotate:-5deg;z-index:3}
+#servicos [data-proof="3"] .peca-fundo{top:10%;left:4%;width:56%;rotate:-14deg}
+#servicos [data-proof="3"] .peca-detalhe{width:54%;top:13%;right:5%;rotate:14deg}
+#servicos [data-proof="4"]{--surface:#1d5663}
+#servicos [data-proof="4"] .peca-central{top:30%;left:7%;width:75%}
+#servicos [data-proof="4"] .peca-fundo{width:64%;left:25%;top:15%}
+#servicos [data-proof="4"] .peca-detalhe{width:49%;bottom:5%;right:3%}
+#servicos .service-example:is(:hover,:focus-within) .peca-fundo{translate:2% -6%}
+#servicos .service-example:is(:hover,:focus-within) .peca-central{translate:-4% -3%}
+#servicos .service-example:is(:hover,:focus-within) .peca-detalhe{translate:6% 3%}
+#servicos .service-example figcaption{padding:26px 6% 0}
+#servicos .service-example-index{font-size:10px}
+#servicos .service-example h4{font-size:clamp(32px,3.6vw,56px);margin:10px 0}
+#servicos .service-example p{font-size:13px;display:block}
+#servicos .service-proof{font-size:13px;max-width:100%}
+@keyframes revelar-peca{from{transform:translate3d(0,20%,0) rotateY(-38deg) rotateX(9deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #servicos .is-current .service-example-art img{animation:revelar-peca .68s var(--ease) both}
+ #servicos .is-current .service-example-art .peca-central{animation-delay:.065s}
+ #servicos .is-current .service-example-art .peca-detalhe{animation-delay:.12s}
+}
+@media(min-width:761px){
+ #servicos.services-ready .service-example{width:min(46%,720px);top:3%}
+ #servicos .service-workbench{max-width:1440px;margin:auto}
+}
+@media(max-width:1050px){
+ #servicos .service-detail-inner{padding-left:0}
+ #servicos summary h3{grid-template-columns:32px minmax(0,1fr) 32px;gap:10px}
+}
+@media(max-width:760px){
+ #servicos .service-example{display:block;max-width:440px;margin:24px auto 0}
+ #servicos .service-example figcaption{padding:14px 0}
+ #servicos .service-example-index{display:block;font-size:9px}
+ #servicos .service-register h3{font-size:clamp(29px,8vw,42px)}
+ #servicos summary h3{font-size:clamp(22px,6vw,31px)}
+}
+
+/* An open, sewn spread, lit from the top left. The verso holds the signature. */
+.editorial-home #identidades{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#d8d6c8,#f5f1e6 49%,#e8e5d8)}
+#identidades:before{content:'';position:absolute;left:-5%;bottom:-15%;width:63%;height:83%;background:url('/brand/oficio/remoinho-da-cauda.webp') no-repeat center/contain;filter:brightness(.38) sepia(.35);opacity:.19;transform:rotate(-29deg);z-index:-1}
+#identidades h2 em{display:inline-block;background:var(--purple);color:#faf4df;transform:rotate(-3deg);padding:.03em .16em .08em;line-height:1.05}
+#identidades .brand-document-image{overflow:visible;background:none;border:0;padding:0;perspective:1300px;container-type:inline-size}
+#identidades .livro-aberto{width:98%;aspect-ratio:1.49;position:relative;display:flex;transform-style:preserve-3d;transform:rotateX(18deg) rotateZ(-10deg);filter:drop-shadow(5px 21px 12px #35281e48)}
+#identidades .livro-aberto>div{position:relative;width:50%;height:100%;border-radius:3% 1% 1% 3%;background:var(--capa,#112436);box-shadow:0 2px #bdb39c,0 4px #eee5ce,0 6px #b9ab94,0 8px #f6f1dc,0 12px #18252e;transform:rotateY(9deg);transform-origin:right center;display:grid;place-items:center}
+#identidades .livro-aberto .frente-livro{background:#faf4e5;transform-origin:left center;transform:rotateY(-12deg);border-radius:1% 3% 3% 1%;transition:transform .75s var(--ease)}
+#identidades .livro-aberto>div:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2417001a,transparent 9%,#fff9d912 65%,transparent 83%,#150f014a 100%);border-radius:inherit}
+#identidades .livro-aberto .frente-livro:after{transform:scaleX(-1)}
+#identidades .livro-aberto small{position:absolute;top:7%;left:10%;font:600 1.55cqw var(--sans);letter-spacing:.14em;color:var(--papel,#f7f3df)}
+#identidades .livro-aberto .frente-livro small{color:var(--night);top:auto;bottom:5%;left:12%}
+#identidades .livro-aberto img{width:81%;height:77%;max-height:none;object-fit:contain;transform:none;padding:0;position:absolute}
+#identidades .frente-livro img{width:84%;height:81%;top:6%}
+#identidades .document-card-glifo .frente-livro img{object-fit:contain;filter:brightness(.38) sepia(.2)}
+#identidades .frente-livro:before{content:'';position:absolute;right:11%;top:98%;width:9%;height:20%;background:#8a4323;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#identidades .document-card-tdv{--capa:#0c0e13}
+#identidades .document-card-delfas{--capa:#41033f}
+#identidades .document-card-glifo{--capa:#153947}
+#identidades .document-card-comissao{--capa:#e6d6ae;--papel:#473326}
+#identidades .document-card-acolher{--capa:#f8dcd7;--papel:#2a3683}
+#identidades .cartela-livro{position:absolute;bottom:8%;left:10%;display:flex;height:4%;width:77%}
+#identidades .cartela-livro i,#identidades .tiras i{flex:1}
+#identidades .tiras{display:flex;gap:2px;margin-left:auto;flex:0 0 12%;height:25px;transform:skewX(-8deg)}
+#identidades .arquivo-legenda svg{margin-left:0}
+#identidades .arquivo-legenda{transition:padding .4s var(--ease);gap:clamp(11px,1.45vw,26px)}
+#identidades .arquivo-legenda h3{font-size:clamp(23px,2vw,37px);margin:0}
+#identidades .arquivo-legenda small{align-self:start;margin-top:4px}
+#identidades .tiras i{transition:transform .36s var(--ease)}
+#identidades .brand-document-card:is(:hover,:focus-visible) .tiras i:nth-child(odd){transform:translateY(-15%)}
+#identidades .brand-document-card:is(:hover,:focus-visible) .tiras i:nth-child(even){transform:translateY(15%)}
+@media(min-width:761px){
+ #identidades .brand-document-card:is(:hover,:focus-visible) .arquivo-legenda{padding-inline:2%}
+ #identidades .brand-document-card:not(:first-child):not(:hover,:focus) .frente-livro,
+ #identidades .brand-document-grid:has(a:is(:hover,:focus)) .brand-document-card:not(:hover,:focus) .frente-livro{transform:rotateY(-86deg)}
+ #identidades .brand-document-card .brand-document-image{height:100%}
+ #identidades .brand-document-grid{min-height:clamp(490px,38vw,590px)}
+}
+@media(max-width:760px){
+ #identidades .brand-document-image{height:auto;aspect-ratio:1.04}
+ #identidades .livro-aberto{width:91%;transform:rotateX(13deg) rotateZ(-6deg)}
+ #identidades .arquivo-legenda{width:100%}
+ #identidades .arquivo-legenda h3{font-size:clamp(21px,5vw,30px)}
+ #identidades .tiras{height:16px}
+ #identidades h2 em{margin-top:.07em}
+}
+@media(prefers-reduced-motion:reduce){
+ #identidades *,#servicos .service-sign{transition:none!important}
+}
