@@ -79,3 +79,33 @@
  .arquivo-leque::before {inset:-5% 0;transform:rotateX(28deg)}
 }
 .work-directory .work-intro,.identity-directory .page-intro {overflow:clip}
+
+/* The sliver of reflected light stays inside the original casting. */
+.reflexo {position:absolute;inset:14%;mask:url('/brand/inscricao/grifo.webp') center/contain no-repeat;
+ background:linear-gradient(108deg,transparent 37%,#ffde8644 43%,#fffadc 49%,#ffeca77a 51%,transparent 59%) 100% 50% / 340% 100%;
+ mix-blend-mode:screen;pointer-events:none;opacity:0}
+.impressao-campo {--corte:#c4aa78}
+.impressao-campo[data-prova=mesa] {--corte:#123f49}
+.impressao-campo[data-prova=gravura] {--corte:#c5cfd2}
+.impressao-campo .vinco {position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--corte);visibility:hidden}
+
+.work-directory .work-intro.wrap {display:block;max-width:none;text-align:center;padding:calc(var(--header-height,80px) + clamp(32px,5vw,88px)) var(--page-gutter) 43px}
+.work-directory .work-intro.wrap::before {background:linear-gradient(155deg,#091321ac,#351f5363 45%,#09132194),url('/brand/inscricao/seda.webp') center/cover}
+.work-directory .work-intro.wrap::after {content:'';position:absolute;top:60%;inset-inline:-20%;height:100%;background:var(--night);border-radius:50% 50% 0 0;border:1px solid #c4aa78aa;z-index:-1}
+.work-directory .work-intro-copy {margin:0 auto 2vw}
+.work-directory .work-intro-copy .eyebrow {justify-content:center}
+.work-directory .work-intro-copy h1 {font-size:clamp(59px,7vw,125px);margin:.19em auto;line-height:.91;text-wrap:balance}
+.work-directory .work-intro-copy>p:not(.eyebrow){margin:20px auto 0;max-width:60ch;line-height:1.6}
+.work-directory .work-intro-copy .quiet-link {margin:10px auto 7px}
+@media(max-width:760px){
+ .work-directory .work-intro-copy h1{font-size:clamp(41px,10vw,69px)}
+ .work-directory .work-intro-copy>p:not(.eyebrow){max-width:38ch}
+}
+.collection-panel>a {position:relative;overflow:hidden}
+.collection-panel>a .anterior {position:absolute;inset:0;min-height:0;height:100%;z-index:1;pointer-events:none;clip-path:inset(0% 0% 0% 0%)}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:fechar-caderno .62s cubic-bezier(.65,0,.24,1) both;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:abrir-caderno .72s cubic-bezier(.65,0,.24,1) both;mix-blend-mode:normal}
+ @keyframes fechar-caderno {to{transform:translateX(-9%) scale(.96);opacity:.68}}
+ @keyframes abrir-caderno {from{clip-path:polygon(112% 0,112% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,112% 0,100% 100%,-12% 100%)}}
+}

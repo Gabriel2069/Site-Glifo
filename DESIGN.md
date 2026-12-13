@@ -249,3 +249,9 @@ O quadro celestial permanece estático e discreto. As ações primárias recebem
 O menu móvel usa a camada nativa de dialog, sem um segundo conjunto de destinos. Filtros se distribuem em duas colunas no celular; tarefas se recompõem em título e metadados acima das ações, em vez de comprimir tudo em uma linha. O editor conserva cabeçalho e ações alcançáveis, leitura integral e retorno de foco. Mudanças frequentes usam passagens curtas e respeitam o movimento reduzido.
 
 O Studio continua emoldurando as identidades dos projetos. A ficha administrativa leva diretamente ao estudo vinculado e os painéis de cada prancha retomam seu estado de abertura. A geometria das assinaturas, a vitrine e os materiais oficiais permanecem preservados.
+
+## Abertura e vitrine em movimento
+
+Na primeira visita à raiz, doze peças percorrem uma órbita ao redor da assinatura vazada. O recorte usa a assinatura lunar sem redesenho. O percurso chega ao Grifo e segue pelas quatro provas, cada qual com uma linha própria de texto. A passagem é uma folha em diagonal com um filete de cor. A abertura é dispensada com qualquer gesto de navegação, no retorno pelo histórico, em links para seções e com movimento reduzido.
+
+Em Trabalhos, as sete capas percorrem um arco em perspectiva. Arrastar nele ou usar as setas troca a capa central. O gesto vertical continua rolando a página. O índice e seus filtros estão sempre disponíveis abaixo. A rotação para fora da tela, ao receber foco e com movimento reduzido. Sem JavaScript os links formam uma fila horizontal.

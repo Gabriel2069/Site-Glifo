@@ -18,14 +18,27 @@ export function initEditorial({isPaused,refresh}:EditorialOptions){
   }
   const exhibit=document.querySelector('.collection-panels');
   if(exhibit){
-   animations.push(gsap.fromTo(exhibit,{clipPath:'inset(0 39% 0 39%)'},{clipPath:'inset(0 0% 0 0%)',ease:'power2.out',scrollTrigger:{trigger:exhibit,start:'top 98%',end:'top 54%',scrub:.35}}));
+   const lift=gsap.timeline({scrollTrigger:{trigger:'.work-collection',start:'top 96%',end:'top 20%',scrub:.42}});
+   lift.fromTo(exhibit,{clipPath:'inset(0 37% 0 37%)',rotationX:28,scale:.86,transformPerspective:1300},
+    {clipPath:'inset(0 0% 0 0%)',rotationX:0,scale:1,duration:1,ease:'power2.out',clearProps:'transform,clipPath'},0);
+   animations.push(lift);
   }
   document.querySelectorAll('.ensaio figure').forEach(frame=>{
    animations.push(gsap.fromTo(frame.querySelector('img'),{scale:1.24,yPercent:-6},{scale:1.04,yPercent:1,ease:'none',scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:.45}}));
   });
   const fan=document.querySelector('.baralho-mesa');
-  if(fan)animations.push(gsap.from(fan,{rotate:-18,xPercent:-25,opacity:.2,duration:1.15,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:fan,start:'top 89%',once:true}}));
-  const covers=document.querySelectorAll('.arquivo-leque a,.indice-papeis img:not(.prova-identidade)');
+  if(fan){
+   const cards=Array.from(fan.querySelectorAll<HTMLElement>('.carta img'));
+   const deal=gsap.timeline({scrollTrigger:{trigger:fan,start:'top 95%',once:true}});
+   deal.from(fan,{yPercent:26,rotation:-12,scale:.75,duration:1.15,ease:'power3.out',clearProps:'transform'},0);
+   cards.forEach(card=>{
+    const position=Number(card.parentElement!.style.getPropertyValue('--lugar'));
+    deal.fromTo(card,{xPercent:-position*12,yPercent:68,rotationZ:-position*6-18,opacity:0},
+     {xPercent:0,yPercent:0,rotationZ:0,opacity:1,duration:1.05,ease:'power4.out',clearProps:'transform,opacity'},Math.abs(position)*.06);
+   });
+   animations.push(deal);
+  }
+  const covers=document.querySelectorAll('.indice-papeis img:not(.prova-identidade)');
   if(covers.length)animations.push(gsap.from(covers,{yPercent:35,rotationY:68,opacity:0,stagger:.18,duration:.85,ease:'power3.out',clearProps:'opacity,transform'}));
   // The case's cover is a landscape in its own right; art remains contained.
   const cover=document.querySelector<HTMLElement>('.case-study .case-opening>.case-project-visual');

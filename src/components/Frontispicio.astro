@@ -1,0 +1,52 @@
+---
+const provas=[
+ '/brand/oficio/portfolio.webp','/identities/amostras/acolher.webp',
+ '/brand/oficio/matriz-detalhe.webp','/brand/oficio/apresentacao.webp',
+ '/projects/tdv-cover.webp','/brand/oficio/revisao.webp',
+ '/brand/oficio/mesa-do-atelie-800.webp','/identities/amostras/comissao.webp',
+ '/brand/oficio/entrega.webp','/identities/amostras/delfas-corpore.webp',
+ '/brand/ensaio/grifo.webp','/identities/amostras/christiano-tadeu.webp'
+];
+---
+<script is:inline>
+ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  document.documentElement.classList.add('abrir-portfolio');
+  setTimeout(()=>document.documentElement.classList.remove('abrir-portfolio'),4000);
+ }
+</script>
+<div class="frontispicio" aria-hidden="true">
+ <div class="recorte"><div class="elipses"></div></div>
+ <div class="tiragem">
+ {provas.map(src=><img src={src} alt="" decoding="async" draggable="false"/>)}
+ </div>
+</div>
+<style>
+ .frontispicio {display:none;position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden;isolation:isolate}
+ @media(prefers-reduced-motion:no-preference){
+  :global(html.abrir-portfolio) .frontispicio {display:block}
+ }
+ .recorte,.tiragem {position:absolute;inset:0}
+ .recorte {
+  background:radial-gradient(ellipse at 57% 42%,#f7f5e9 0%,var(--light) 52%,#b4c5cc);
+  mask-image:linear-gradient(black,black),url(/brand/oficio/assinatura-glifo-lunar.svg);
+  mask-size:100% 100%,min(41vw,66svh) auto;mask-position:center;mask-repeat:no-repeat;
+  mask-composite:exclude;
+ }
+ .elipses,.elipses:before,.elipses:after {
+  position:absolute;inset:8% 9%;border:1px solid #93764259;border-radius:50%;transform:rotate(-13deg)
+ }
+ .elipses:before,.elipses:after {content:'';inset:-3%;transform:rotate(-4deg)}
+ .elipses:after {inset:6% -30%;transform:rotate(5deg)}
+ .tiragem {perspective:1200px}
+ .tiragem img {position:absolute;top:50%;left:50%;width:min(15vw,24svh);height:auto;
+  box-shadow:0 2px 1px #11182355,0 16px 26px -8px #09132142;opacity:0}
+ .tiragem img:nth-child(3n+2),.tiragem img:nth-child(10) {width:min(10vw,16svh)}
+ .tiragem img:nth-child(2),.tiragem img:nth-child(8) {border-radius:50%}
+ @media(max-width:760px){
+  .recorte {mask-size:100% 100%,min(69vw,42svh) auto}
+  .tiragem img {width:min(30vw,22svh)}
+  .tiragem img:nth-child(3n+2),.tiragem img:nth-child(10) {width:min(21vw,16svh)}
+  .elipses {inset:13% -11%}
+ }
+</style>

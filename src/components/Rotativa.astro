@@ -1,0 +1,138 @@
+---
+import {projects} from '../data/site';
+import Icon from './Icon.astro';
+const set=[
+ ['glifo','/brand/oficio/mesa-do-atelie-800.webp'],
+ ['tdv-editorial','/projects/tdv-cover.webp'],
+ ['delfas-corpore','/identities/delfas/manual-1.webp'],
+ ['nexos','/projects/nexos.webp'],
+ ['christiano-tadeu','/projects/christiano-home.webp'],
+ ['tadeon','/projects/tadeon.webp'],
+ ['acolher-comissao','/identities/acolher/acolher-slide-1.webp']
+].map(([slug,src])=>({project:projects.find(p=>p.slug===slug)!,src}));
+---
+<aside class="rotativa" aria-label="Vitrine dos projetos" aria-roledescription="carrossel">
+ <div class="folhas">
+  {set.map(({project:p,src})=>
+   <a href={`/trabalhos/${p.slug}/`} aria-label={`Explorar ${p.title}`} draggable="false">
+    <figure><img src={src} alt="" draggable="false"/><figcaption>{p.title}<Icon/></figcaption></figure>
+   </a>
+  )}
+ </div>
+ <div class="rotativa-nav">
+  <button aria-label="Projeto anterior" type="button"><Icon name="left"/></button>
+  <span>01 / 07</span>
+  <button aria-label="Próximo projeto" type="button"><Icon name="right"/></button>
+ </div>
+</aside>
+<script>
+ import gsap from 'gsap';
+ const stage=document.querySelector<HTMLElement>('.rotativa')!;
+ const group=stage.querySelector<HTMLElement>('.folhas')!;
+ const covers=Array.from(group.querySelectorAll('a'));
+ const controls=stage.querySelectorAll('button');
+ const label=stage.querySelector('.rotativa-nav span')!;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const n=covers.length;
+ const wrap=gsap.utils.wrap(-n/2,n/2);
+ const index=gsap.utils.wrap(0,n);
+ const dial={value:0};
+ let step=0,goal=0,waiting=false,visible=false;
+ let origin:{x:number,value:number,id:number}|null=null;
+ let suppress=false;
+ let timer:number|undefined;
+ stage.classList.add('montada');
+ function draw(){
+  const active=index(Math.round(dial.value));
+  label.textContent=String(active+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  covers.forEach((el,i)=>{
+   const d=wrap(i-dial.value);
+   const depth=Math.abs(d);
+   el.tabIndex=i===active?0:-1;
+   el.style.zIndex=String(10-Math.round(2*depth));
+   el.style.transform='translate3d('+d*step+'px,'+d*d*step*.098+'px,'+(-depth*step*.17)+'px) rotateZ('+d*10+'deg) rotateY('+(-13*d)+'deg)';
+   el.style.opacity=String(Math.min(1,Math.max(0,3.45-depth)));
+  });
+ }
+ function resize(){step=covers[0].offsetWidth*1.11;draw()}
+ function schedule(){
+  clearTimeout(timer);
+  if(!visible||document.hidden||reduced.matches||waiting||origin||stage.matches(':focus-within')||document.querySelector('dialog[open]'))return;
+  timer=window.setTimeout(()=>turn(goal+1),4100);
+ }
+ function turn(value:number,focus=false){
+  goal=value;
+  gsap.killTweensOf(dial);
+  const destination=covers[index(goal)];
+  if(focus)destination.focus({preventScroll:true});
+  if(reduced.matches){dial.value=goal;draw()}
+  else gsap.to(dial,{value:goal,duration:.94,ease:'power3.inOut',onUpdate:draw});
+  schedule();
+ }
+ stage.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();turn(goal+(e.key==='ArrowRight'?1:-1),true);
+ });
+ controls.forEach((button,i)=>button.addEventListener('click',()=>turn(goal+(i?1:-1))));
+ group.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  suppress=false;
+  origin={x:e.clientX,value:dial.value,id:e.pointerId};
+  gsap.killTweensOf(dial);
+  schedule();
+ });
+ group.addEventListener('pointermove',e=>{
+  if(!origin||origin.id!==e.pointerId)return;
+  const delta=origin.x-e.clientX;
+  if(!suppress&&Math.abs(delta)<7)return;
+  suppress=true;
+  group.setPointerCapture(e.pointerId);
+  dial.value=origin.value+delta/step;draw();
+ });
+ function release(e:PointerEvent){
+  if(!origin||origin.id!==e.pointerId)return;
+  const dx=origin.x-e.clientX;
+  const nearest=Math.round(dial.value);
+  const start=Math.round(origin.value);
+  origin=null;
+  turn(suppress&&Math.abs(dx)>38&&nearest===start?start+Math.sign(dx):nearest);
+ }
+ group.addEventListener('pointerup',release);
+ group.addEventListener('pointercancel',release);
+ group.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();suppress=false}},true);
+ stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){waiting=true;schedule()}});
+ stage.addEventListener('pointerleave',()=>{waiting=false;schedule()});
+ stage.addEventListener('focusin',schedule);
+ stage.addEventListener('focusout',()=>queueMicrotask(schedule));
+ document.addEventListener('visibilitychange',schedule);
+ reduced.addEventListener('change',()=>turn(goal));
+ new MutationObserver(schedule).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+ new ResizeObserver(resize).observe(group);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(group);
+ resize();
+ if(!reduced.matches){dial.value=-1.75;turn(0)}
+</script>
+<style>
+ .rotativa {position:relative;isolation:isolate;user-select:none}
+ .folhas {display:flex;overflow-x:auto;gap:2vw;touch-action:pan-y pinch-zoom}
+ .folhas a {display:block;flex:none;width:clamp(155px,21vw,345px);aspect-ratio:1.12}
+ figure {margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--night);border:1px solid #d9dfe45c;box-shadow:0 3px 2px #05071555,0 16px 26px #03101e77;transition:translate .44s var(--ease)}
+ .folhas a:is(:hover,:focus-visible) figure {translate:0 -6%}
+ img {width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+ a:nth-child(2) img {object-fit:contain;background:#050505}
+ a:nth-child(3) img,a:nth-child(5) img {object-position:left center}
+ figcaption {display:flex;justify-content:space-between;gap:4px;align-items:center;font:500 clamp(12px,1.04vw,18px)/1.35 var(--sans);color:var(--light);padding:1em}
+ figcaption :global(svg){flex:none;width:16px}
+ .rotativa-nav {display:none}
+ .montada .folhas {position:relative;display:grid;place-items:center;perspective:1300px;overflow:visible;height:clamp(175px,23vw,381px);cursor:grab}
+ .montada .folhas:active {cursor:grabbing}
+ .montada a {position:absolute}
+ .montada .rotativa-nav {position:relative;display:flex;justify-content:center;align-items:center;gap:20px;font:600 12px var(--sans);font-variant-numeric:tabular-nums;color:var(--light)}
+ .rotativa-nav button {display:grid;place-items:center;border:1px solid #d8c499ab;border-radius:50%;color:#e1cc9f;width:47px;height:47px;cursor:pointer;background:var(--night);transition:color .23s,background .23s}
+ .rotativa-nav button:is(:focus-visible,:hover){background:#e1cc9f;color:var(--night)}
+ @media(max-width:760px){
+  .folhas a {width:clamp(158px,52vw,255px);aspect-ratio:.95}
+  .montada .folhas {height:clamp(200px,66vw,315px)}
+ }
+ @media(prefers-reduced-motion:reduce){figure{transition:none}}
+</style>

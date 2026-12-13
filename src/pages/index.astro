@@ -1,4 +1,5 @@
 ---
+import Frontispicio from "../components/Frontispicio.astro";
 import WhatsApp from '../components/WhatsApp.astro';
 import MatrixProof from '../components/MatrixProof.astro';
 import Motto from '../components/Motto.astro';
@@ -24,11 +25,14 @@ import {site} from '../data/site';
 <nav class="chapter-rail" aria-label="Percurso da página"><a href="#trabalhos" aria-label="Trabalhos"><span>01</span></a><a href="#glifo" aria-label="A Glifo"><span>02</span></a><a href="#servicos" aria-label="Serviços"><span>03</span></a><a href="#contato" aria-label="Contato"><span>04</span></a></nav>
 <section class="impressao" aria-labelledby="hero-title">
  <div class="impressao-campo" data-prova="simbolo">
+  <Frontispicio/>
+  <div class="vinco" aria-hidden="true"></div>
   <div class="cena-folha" data-folha="simbolo">
    <div class="tecido"></div>
    <div class="instrumento">
     <div class="eixo">
      <img class="fundicao" src="/brand/inscricao/grifo.webp" fetchpriority="high" alt="O Grifo da Glifo em latão, suspenso entre aros graduados sobre tecido azul." width="1200" height="1200"/>
+     <span class="reflexo" aria-hidden="true"></span>
      <div class="aro aro-externo"><img src="/brand/inscricao/limbo.webp" alt="" width="1260" height="1260"/></div>
      <div class="aro aro-obliquo"><img src="/brand/inscricao/limbo.webp" alt="" width="1260" height="1260"/></div>
     </div>
