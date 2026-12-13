@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import {openPortfolio} from './frontispicio';
 
 export function initImpression() {
  const field=document.querySelector<HTMLElement>('.impressao-campo');
@@ -9,7 +10,19 @@ export function initImpression() {
  const sheets=Array.from(field.querySelectorAll<HTMLElement>('[data-folha]'));
  const images=sheets.map(sheet=>sheet.querySelector('img')!);
  const stage=field;
+ const intro=openPortfolio(stage);
+ const foil=stage.querySelector('.vinco')!;
+ const gleam=stage.querySelector('.reflexo')!;
+ const title=stage.querySelector('h1')!;
  const frames=Array.from(views);
+ const lines=['O sentido de um traço.','A força de um sinal.','A forma de uma ideia.','A marca de um gesto.'];
+ function lettering(i:number){
+  const words=title.querySelectorAll('.reveal-word');
+  if(!words.length)return;
+  const names=lines[i].split(' ');
+  words.forEach((word,j)=>{word.textContent=names[j]});
+  title.setAttribute('aria-label',lines[i]);
+ }
  const axis=field.querySelector<HTMLElement>('.eixo')!;
  const pivot=field.querySelector<HTMLElement>('.instrumento')!;
  const rings=axis.querySelectorAll('.aro img');
@@ -24,7 +37,7 @@ export function initImpression() {
  let visible=false;
  let firstReady=false;
  let scene:gsap.core.Timeline;
- let transition:gsap.core.Tween|undefined;
+ let transition:gsap.core.Timeline|undefined;
  let pending=0;
  let waitingForImage=false;
  let index=0;
@@ -34,7 +47,8 @@ export function initImpression() {
   const examining=Boolean(stage.querySelector('.matriz-examinar:focus-visible')||document.querySelector('dialog[open]'));
   if(quiet){
    transition?.progress(1);
-   if(index===0 && scene.duration()>0)scene.time(2.55,true);
+   if(index===0 && scene.duration()>0)scene.time(3.95,true);
+   gsap.set(gleam,{opacity:0});
    gsap.set(pivot,{rotationX:0,rotationY:0,overwrite:true});
   }
   const running=(firstReady||index!==0)&&visible&&!document.hidden&&!quiet&&!examining&&!waitingForImage;
@@ -51,26 +65,45 @@ export function initImpression() {
   frames.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
   const meter=frames[next].querySelector('.tempo-cena');
   const camera=images[next];
-  const duration=next===0?7.6:5.2;
+  const lead=!animate&&intro?1.97:0;
+  const duration=next===0?lead+5.65:4.75;
   scene=gsap.timeline({paused:true,defaults:{duration,ease:'none'},onComplete:()=>select((index+1)%frames.length,true)});
   scene.fromTo(meter,{scaleX:0},{scaleX:1});
   if(!reduced.matches && next===0){
-   scene.fromTo(axis,{scale:3.4,rotation:-32},{scale:1,rotation:0,duration:1.85,ease:'power3.out'},0)
-    .fromTo(camera,{rotationY:76,rotationX:-28,scale:.48},{rotationY:0,rotationX:0,scale:1,duration:1.65,ease:'power3.out'},0)
-    .fromTo(rings[0],{rotation:-94},{rotation:30,duration:2.55,ease:'power3.out'},0)
-    .to(rings[0],{rotation:76,duration:duration-2.55},2.55)
-    .fromTo(rings[1],{rotation:125},{rotation:-88,duration},0)
-    .fromTo(to.querySelector('.tecido'),{scale:1.22},{scale:1,duration},0)
-    .to(axis,{scale:1.09,rotation:4,duration:4.5,ease:'sine.inOut'},1.85)
-    .to(axis,{scale:2.7,rotation:22,duration:1.25,ease:'power3.in'},6.35);
+   scene.fromTo(axis,{scale:3.15,rotation:-38},{scale:1,rotation:0,duration:1.95,ease:'expo.out'},lead)
+    .fromTo(camera,{rotationY:82,rotationX:-27,scale:.45},{rotationY:0,rotationX:0,scale:1,duration:1.62,ease:'power3.out'},lead)
+    .fromTo(rings[0],{rotation:-112},{rotation:32,duration:2.25,ease:'power3.out'},lead)
+    .to(rings[0],{rotation:75,duration:3.4},lead+2.25)
+    .fromTo(rings[1],{rotation:115},{rotation:-112,duration:5.65},lead)
+    .fromTo(to.querySelector('.tecido'),{scale:1.3},{scale:1,duration},0)
+    .fromTo(gleam,{opacity:.84,backgroundPosition:'100% 50%'},{backgroundPosition:'0% 50%',duration:1.22,ease:'sine.inOut'},lead+1.31)
+    .set(gleam,{opacity:0},lead+2.54)
+    .to(axis,{scale:1.09,rotation:5,duration:2.75,ease:'sine.inOut'},lead+1.85)
+    .to(axis,{scale:2.4,rotation:26,duration:1.05,ease:'power3.in'},lead+4.6);
   }else if(!reduced.matches){
    const wide=to.dataset.folha==='mesa';
-   scene.fromTo(camera,{scale:wide?1.15:1},{scale:wide?1:1.1},0);
+   const detail=to.dataset.folha==='matriz';
+   scene.fromTo(camera,{scale:wide?1.45:1.26,xPercent:wide?-10:7,rotation:detail?-4:3},
+    {scale:1.02,xPercent:0,rotation:0,duration:1.6,ease:'power3.out'},0)
+    .to(camera,{scale:wide?1.12:1.17,xPercent:wide?2:-2,duration:duration-1.6,ease:'sine.inOut'},1.6);
   }
+  if(reduced.matches)lettering(next);
   if(animate&&!reduced.matches){
    from.dataset.outgoing='';
-   transition=gsap.fromTo(to,{opacity:0},{opacity:1,duration:.65,ease:'sine.inOut',
-    onComplete:()=>{delete from.dataset.outgoing;gsap.set(to,{clearProps:'opacity'})}});
+   const slash=next%2===1;
+   const start=slash?'polygon(115% 0%,115% 0%,100% 100%,100% 100%)':'polygon(0% 0%,0% 0%,-15% 100%,-15% 100%)';
+   const end='polygon(0% 0%,115% 0%,100% 100%,-15% 100%)';
+   transition=gsap.timeline({defaults:{ease:'power3.inOut',duration:.88},
+    onComplete:()=>{
+     delete from.dataset.outgoing;
+     gsap.set([to,foil],{clearProps:'clipPath,visibility'});
+     gsap.set(title,{clearProps:'clipPath'});
+    }})
+    .fromTo(foil,{visibility:'visible',clipPath:start},{clipPath:end},0)
+    .fromTo(to,{clipPath:start},{clipPath:end},.026)
+    .fromTo(title,{clipPath:'inset(-20% -15% -20% -15%)'},{clipPath:'inset(-20% -15% 105% -15%)',duration:.35,ease:'power2.in'},0)
+    .call(()=>lettering(next),[],.38)
+    .fromTo(title,{clipPath:'inset(108% -15% -20% -15%)'},{clipPath:'inset(-20% -15% -20% -15%)',duration:.58,ease:'power3.out',immediateRender:false},.4);
   }
   syncSequence();
  }
@@ -96,6 +129,9 @@ export function initImpression() {
   void select(i);
  }));
  compose(0,false);
+ stage.addEventListener('glifo:skip',()=>{
+  if(!index&&scene.time()<2.35&&!reduced.matches)scene.time(2.35,true);
+ },{once:true});
  // Give the first print its full time on screen even on a cold connection.
  ready(sheets[0]).then(loaded=>{
   firstReady=true;
