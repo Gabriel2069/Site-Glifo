@@ -33,7 +33,7 @@
 #servicos .service-example-art:after{background:none;border:1px solid #dab17687;inset:24% 1%;box-shadow:none;transform:rotate(-34deg)}
 #servicos .service-example-art img{position:absolute;min-width:0;min-height:0;max-width:none;padding:0;height:auto;z-index:2;box-shadow:1px 15px 22px #07041268,1px 1px 1px #0007;transition:translate .7s var(--ease);transform-origin:center bottom}
 #servicos .peca-central{left:20%;top:11%;width:46%;rotate:-9deg}
-#servicos .peca-fundo{left:50%;top:7%;width:42%;rotate:12deg;z-index:1}
+#servicos .service-example-art .peca-fundo{left:50%;top:7%;width:42%;rotate:12deg;z-index:1}
 #servicos .peca-detalhe{right:12%;bottom:7%;width:30%;rotate:6deg}
 #servicos [data-proof="0"] .peca-detalhe{background:#4d0949;padding:3%;border:1px solid #f7c67799}
 #servicos [data-proof="1"]{--surface:#0f4373}
@@ -49,8 +49,8 @@
 #servicos [data-proof="3"] .peca-fundo{top:10%;left:4%;width:56%;rotate:-14deg}
 #servicos [data-proof="3"] .peca-detalhe{width:54%;top:13%;right:5%;rotate:14deg}
 #servicos [data-proof="4"]{--surface:#1d5663}
-#servicos [data-proof="4"] .peca-central{top:30%;left:7%;width:75%}
-#servicos [data-proof="4"] .peca-fundo{width:64%;left:25%;top:15%}
+#servicos [data-proof="4"] .peca-central{top:37%;left:7%;width:71%}
+#servicos [data-proof="4"] .peca-fundo{width:57%;left:35%;top:9%}
 #servicos [data-proof="4"] .peca-detalhe{width:49%;bottom:5%;right:3%}
 #servicos .service-example:is(:hover,:focus-within) .peca-fundo{translate:2% -6%}
 #servicos .service-example:is(:hover,:focus-within) .peca-central{translate:-4% -3%}
