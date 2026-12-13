@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+const folhas=[
+ ['autor','Gabriel Tadeu','O trabalho no estúdio'],
+ ['tessitura','Tessitura do Vazio','Escrita e edição de livros'],
+ ['delfas','Delfas Corpore','Redesenho da identidade'],
+ ['christiano','Christiano Tadeu','Marca e presença digital']
+];
+---
+<div class="provas-autor" aria-label="Páginas do estúdio" role="group">
+ <div class="maço">
+  {folhas.map(([src,name,detail],i)=><button type="button" style={`--vez:${i}`} tabindex={i?-1:0} aria-hidden={i?'true':'false'} aria-label={`Virar a página de ${name}`}><img alt={detail} src={`/brand/edicao/${src}.webp`} width="810" height="1013" draggable="false" loading="lazy"/></button>)}
+ </div>
+ <div class="folhear">
+  <button aria-label="Página anterior do estúdio"><Icon name="left"/></button>
+  <span aria-live="polite">{folhas.map(([,name],i)=><span hidden={i!==0}>0{i+1} · {name}</span>)}</span>
+  <button aria-label="Próxima página do estúdio"><Icon name="right"/></button>
+ </div>
+</div>
+<script>
+ const group=document.querySelector<HTMLElement>('.provas-autor')!;
+ const pages=Array.from(group.querySelectorAll<HTMLButtonElement>('.maço button'));
+ const buttons=group.querySelectorAll('button');
+ const captions=group.querySelectorAll<HTMLElement>('.folhear span span');
+ let current=0;
+ function turn(step:number){
+  const movesFocus=pages.includes(document.activeElement as HTMLButtonElement);
+  current=(current+pages.length+step)%pages.length;
+  pages.forEach((page,i)=>{
+   page.style.setProperty('--vez',String((i+pages.length-current)%pages.length));
+   page.tabIndex=i===current?0:-1;
+   if(i===current)page.removeAttribute('aria-hidden');
+   captions[i].hidden=i!==current;
+  });
+  if(movesFocus)pages[current].focus({preventScroll:true});
+  pages.forEach((page,i)=>{if(i!==current)page.setAttribute('aria-hidden','true')});
+ }
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>turn(i===pages.length?-1:1)));
+ group.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);
+ });
+</script>
+<style>
+ .provas-autor{max-width:440px;margin:auto;width:100%}
+ .maço {display:grid;place-items:center;isolation:isolate;padding:10% 0;perspective:1000px}
+ .maço button {background:none;padding:0;border:0;grid-area:1/1;width:68%;position:relative;cursor:pointer;z-index:calc(4 - var(--vez));box-shadow:3px 12px 18px #08142642;transform:translateX(calc((var(--vez) - 1)*9%)) rotate(calc((var(--vez) - 1)*8deg));transition:transform .7s var(--ease)}
+ .maço button[aria-hidden=true]{pointer-events:none}
+ .maço button:not([aria-hidden=true]):is(:hover,:focus-visible){transform:translate(-13%,-4%) rotateY(9deg) rotate(-6deg)}
+ .maço img{display:block;width:100%;height:auto;user-select:none}
+ .folhear{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--night);font:600 12px var(--sans)}
+ .folhear button{display:grid;place-items:center;border:1px solid #123f4950;color:inherit;background:none;width:46px;height:46px;cursor:pointer;border-radius:50%}
+ .folhear button:is(:hover,:focus-visible){background:var(--night);color:var(--light)}
+ @media(prefers-reduced-motion:reduce){.maço button{transition:none}}
+</style>

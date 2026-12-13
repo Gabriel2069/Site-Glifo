@@ -8,6 +8,10 @@ const plates = [
 ];
 ---
 <section id="origem" class="ensaio" aria-labelledby="myth-title">
+ <div class="tipos-moveis" aria-hidden="true">
+   <div class="tira-figura"><span>Grifo</span><img src="/brand/oficio/iris-de-vigilia.webp" alt="" loading="lazy"/></div>
+   <div class="tira-sinal"><img src="/brand/oficio/inscrever.svg" alt="" loading="lazy"/><span>Glifo</span></div>
+ </div>
  <header class="ensaio-abertura">
   <div class="ensaio-cabeca">
    <p class="eyebrow">Sobre glifos, figuras e constelações</p>
@@ -19,6 +23,7 @@ const plates = [
  </header>
  {myth.map((chapter,i)=><article class={`ensaio-capitulo ensaio-${plates[i].id}`} id={`ensaio-${plates[i].id}`} aria-labelledby={`titulo-${plates[i].id}`}>
   {i>0&&<figure><img src={`/brand/ensaio/${plates[i].image}.webp`} width="1152" height="864" loading="lazy" alt={plates[i].alt}/></figure>}
+  {i===0&&<div class="ensaio-papeis" aria-hidden="true"><img src="/brand/edicao/garra.webp" alt="" loading="lazy"/><img src="/brand/edicao/letra.webp" alt="" loading="lazy"/></div>}
   <div class="ensaio-texto">
    <header><p class="eyebrow">{chapter.note}</p><h3 id={`titulo-${plates[i].id}`}>{chapter.title}</h3></header>
    <div class="ensaio-prosa">{chapter.text.split('\n\n').map(paragraph=><p data-reading-prose>{paragraph}</p>)}</div>

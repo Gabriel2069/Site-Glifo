@@ -255,3 +255,9 @@ O Studio continua emoldurando as identidades dos projetos. A ficha administrativ
 Na primeira visita à raiz, doze peças percorrem uma órbita ao redor da assinatura vazada. O recorte usa a assinatura lunar sem redesenho. O percurso chega ao Grifo e segue pelas quatro provas, cada qual com uma linha própria de texto. A passagem é uma folha em diagonal com um filete de cor. A abertura é dispensada com qualquer gesto de navegação, no retorno pelo histórico, em links para seções e com movimento reduzido.
 
 Em Trabalhos, as sete capas percorrem um arco em perspectiva. Arrastar nele ou usar as setas troca a capa central. O gesto vertical continua rolando a página. O índice e seus filtros estão sempre disponíveis abaixo. A rotação para fora da tela, ao receber foco e com movimento reduzido. Sem JavaScript os links formam uma fila horizontal.
+
+## Edição visual dos capítulos · dezembro de 2026
+
+O menu relaciona as rotas às peças do estúdio e mantém os links diretos. O ensaio articula a diferença entre Grifo e Glifo em dois recortes impressos. O selo do processo usa os gestos de ofício. A autoria permite folhear quatro páginas. As nove reproduções em public/brand/edicao são exportações web das peças de Instagram do SIV 04, conservadas sem redesenho.
+
+Em cada trabalho, Estampa.astro organiza estudos e detalhes ligados àquele projeto. São recortes ilustrativos. A consulta em tamanho integral continua na galeria de materiais. Cada faixa do acervo contrapõe assinatura e aplicação. Dentro do caderno, o índice acompanha o capítulo, inclusive nas duas identidades reunidas. A preferência por movimento reduzido mantém as composições acessíveis sem deslocamento animado.
