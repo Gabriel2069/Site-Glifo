@@ -267,3 +267,9 @@ Em cada trabalho, Estampa.astro organiza estudos e detalhes ligados àquele proj
 No contato, uma gravura animada ocupa o antigo lugar do lenço, cujos arquivos continuam no acervo. O desenho de passagem em src/scripts/pouso.ts articula penas, cauda, cabeça e patas. O grifo pousa no arco, recolhe as asas e dá lugar à matriz de latão original. A cena dura 6,25 segundos. Recomeça após a saída completa do campo de visão. Com movimento reduzido, o emblema permanece no lugar.
 
 As cinco frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. São prévias editoriais para a navegação. A consulta integral permanece nos documentos respectivos.
+
+## Bestiário no pouso
+
+A figura em movimento é uma montagem articulada dos estudos 02, 03, 04, 05, 07, 08, 09 e 10 do Bestiário, SIV 04. Pata em repouso, Manto da garganta e Dobra do flanco foram exportados diretamente dos SVG de F04_Repertorio/R07_Ilustracao/Bestiario para WebP transparente, nas larguras de 470, 490 e 540 pixels. A cena busca as gravuras ao se aproximar do contato. Se uma delas falhar, o emblema permanece visível.
+
+Os degradês atuam na apresentação, com uma máscara por eixo sobre as margens cortadas. A íris recebe uma transição elíptica. As matrizes e as assinaturas não recebem essas máscaras.
