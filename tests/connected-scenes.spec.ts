@@ -15,10 +15,10 @@ test('the essay links to each illustrated chapter and spaces the footer sentence
 
 test('constellation selects real projects, pauses automatic changes and keeps direct paths',async({page})=>{
  await page.goto('/trabalhos/');const cosmos=page.locator('[data-project-cosmos]');
- await cosmos.getByRole('button',{name:/NexOS Digital/}).click();
+ await cosmos.getByRole('button',{name:/Orbit Digital/}).click();
  await expect(cosmos).toHaveAttribute('data-auto-state','paused');
  await expect(cosmos.locator('[data-cosmos-panel]:not([hidden])')).toHaveCount(1);
- await expect(cosmos.locator('[data-cosmos-panel]:not([hidden]) a').first()).toHaveAttribute('href','/trabalhos/nexos/');
+ await expect(cosmos.locator('[data-cosmos-panel]:not([hidden]) a').first()).toHaveAttribute('href','/trabalhos/orbit/');
  await cosmos.getByRole('button',{name:/Delfas Corpore/}).focus();await page.keyboard.press('Enter');
  await expect(cosmos.getByRole('button',{name:/Delfas Corpore/})).toHaveAttribute('aria-pressed','true');
  await expect(cosmos.locator('[data-cosmos-panel]:not([hidden])')).toHaveAttribute('id','cosmos-project-delfas-corpore');

@@ -48,7 +48,7 @@ export function initExperience({isPaused,refresh,rotate}:ExperienceOptions){
   const options=Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-type-family]'));
   options.forEach(button=>button.addEventListener('click',()=>{
    options.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
-   trial.style.fontFamily=`"${button.dataset.typeFamily}", serif`;trial.style.fontWeight=button.dataset.typeWeight!;
+   trial.style.fontFamily=button.dataset.typeFamily==="system-ui"?"system-ui":`"${button.dataset.typeFamily}", serif`;trial.style.fontWeight=button.dataset.typeWeight!;
    lab.querySelector<HTMLElement>('.identity-lab-heading [data-type-name]')!.textContent=button.dataset.typeName!;
   }));
   size.addEventListener('input',()=>{trial.style.fontSize=`${size.value}px`;lab.querySelector('[data-type-size-value]')!.textContent=`${size.value} px`;});

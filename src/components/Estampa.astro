@@ -20,21 +20,22 @@ const art:Record<string,string[][]>={
   ['/identities/ct/organization-1.webp','/identities/ct/organization-2.webp']
  ],
  'tdv-editorial':[
-  ['/identities/tdv/collection-4.webp','/brand/edicao/tessitura.webp'],
-  ['/identities/tdv/collection-6.webp','/projects/tdv-cover.webp'],
-  ['/projects/tdv-opening.webp','/brand/edicao/editorial.webp']
+  ['/acervo/arden.webp','/acervo/regras.webp'],
+  ['/acervo/gestos.webp','/acervo/fio.webp'],
+  ['/acervo/sinais.webp','/acervo/letras.webp']
  ],
  'acolher-comissao':[
-  ['/identities/acolher/comissao.webp','/identities/acolher/acolher.webp'],
+  ['/acervo/comissao.webp','/acervo/acolher.webp'],
   ['/identities/acolher/comissao-slide-1.webp','/identities/acolher/acolher-slide-1.webp'],
   ['/identities/acolher/acolher-slide-3.webp','/identities/acolher/acolher-slide-4.webp']
  ],
  tadeon:[
-  ['/projects/tadeon.webp','/projects/tdv-cover.webp'],
-  ['/identities/tdv/collection-3.webp','/projects/tadeon.webp'],
+  ['/projects/tadeon.webp','/acervo/urdidura.webp'],
+  ['/acervo/livros.webp','/projects/tadeon.webp'],
   ['/projects/tadeon.webp'],['/projects/tdv-opening.webp','/projects/tadeon.webp']
  ],
- nexos:Array.from({length:4},()=>['/projects/nexos.webp'])
+ orbit:[['/acervo/orbit.webp'],['/acervo/familia.webp','/acervo/barra.webp'],['/acervo/crivo.webp']],
+ atrio:[['/acervo/entrada.webp'],['/acervo/atrio.webp','/acervo/atrio-tinta.webp'],['/acervo/membranas.webp']]
 };
 const pieces=art[p.slug]?.[i]||[p.image];
 ---

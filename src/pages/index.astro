@@ -47,7 +47,7 @@ import {site} from '../data/site';
   <canvas class="lupa-de-mesa" width="240" height="240" aria-hidden="true"></canvas>
   <MatrixProof/>
   <h1 id="hero-title">O sentido<br/><em class="hero-title-tail">de um traço.</em></h1>
-  <div class="impressao-rodape hero-entry"><p>Identidades visuais, sites e publicações.</p><a class="line-link" href="#trabalhos">Ver os trabalhos <Icon name="down"/></a></div>
+  <div class="impressao-rodape hero-entry"><p>Identidades, sites, livros e impressão 3D.</p><a class="line-link" href="#trabalhos">Ver os trabalhos <Icon name="down"/></a></div>
  </div>
  <div class="prova-de-gestos" aria-label="Gestos do estúdio"><span class="gestos-titulo">Gestos de ofício</span>
  {['avistar','recolher','aferir','inscrever','costurar','selar'].map((nome,i)=><a class="gesto-amostra" href="#processo" data-gesto-etapa={[0,0,1,1,1,2][i]} aria-label={`${nome} · ver a etapa de ${['ideia','ideia','forma','forma','forma','presença'][i]}`}><img src={`/brand/oficio/${nome}.svg`} alt="" width="48" height="48"/><span>{nome}</span></a>)}
@@ -61,7 +61,7 @@ import {site} from '../data/site';
 </div></section>
 <EnsaioGlifos/>
 <Services/><BrandDocuments/><Process/><Cartas/>
-<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><h2>Gabriel <em>Tadeu.</em></h2><ProvasAutor/></div><div><p class="big-copy">Na Glifo, desenho identidades, sites e publicações. Gosto de acompanhar o que acontece com uma ideia quando ela sai do papel e chega a alguém.</p><p>Meu trabalho começa tentando entender o que você quer dizer, para quem e em que circunstância. Uma identidade precisa caber num ícone. Um documento precisa conduzir uma leitura longa. Um site precisa responder a quem o percorre. Cada formato pede decisões próprias.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
+<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><h2>Gabriel <em>Tadeu.</em></h2><ProvasAutor/></div><div><p class="big-copy">Gosto de desenhar a marca e acompanhar o que acontece com ela depois.</p><p>Às vezes, uma linha que fica ótima na capa de um livro desaparece no ícone de um aplicativo. Na impressora 3D, a mesma linha precisa ter espessura suficiente para sair em relevo. É por isso que testo o desenho no tamanho e no material em que você vai usá-lo.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
 <section class="contact-section" id="contato"><div class="pouso" aria-hidden="true"><canvas width="900" height="900"></canvas><img src="/brand/inscricao/grifo.webp" alt="" loading="lazy"/></div><div class="wrap"><h2><Motto/></h2><p>Pode mandar um rascunho, uma referência ou só contar o que você tem em mente.</p><a class="glifo-action contact-whatsapp" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/><span><small>Vamos conversar</small>Conte sua ideia a Tadeu</span><span class="action-arrow"><Icon name="arrow"/></span></a><p class="contact-phone">(62) 98301-0176</p><button class="quiet-button" data-open-idea type="button">Preparar minha ideia <Icon name="arrow"/></button></div></section>
 </Base>
 

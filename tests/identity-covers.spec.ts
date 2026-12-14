@@ -5,7 +5,7 @@ test('identity covers remain contained at every supported width',async({page})=>
   await page.setViewportSize({width,height:900});
   await page.goto('/identidades/');
   const rows=page.locator('.identity-index-item');
-  await expect(rows).toHaveCount(6);
+  await expect(rows).toHaveCount(8);
   for(const row of await rows.all()){
    // Bring the lazy-loaded material into view before asking Chromium to decode it.
    await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));

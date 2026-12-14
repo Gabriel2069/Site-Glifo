@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <title>Impressão 3D</title>
+ <g stroke="#E8EBE9" stroke-linejoin="round" fill="none" stroke-width="10">
+  <path d="M128 61 232 111 128 161 24 111Z M24 145l104 50 104-50M24 180l104 50 104-50"/>
+  <path d="M96 20h64l-9 25-23 16-23-16Z"/>
+ </g>
+ <path fill="#C9A768" d="m128 79 10 22 27 10-27 9-10 22-10-22-27-9 27-10Z"/>
+</svg>

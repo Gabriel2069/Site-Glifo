@@ -23,7 +23,7 @@ O resultado estático fica em `dist/`. Fontes e imagens são locais. Os avisos S
 
 ## Conteúdo
 
-`src/data/site.ts` mantém os dados de autoria, método e projetos. O portfólio reúne seis casos: Glifo, Tadeon Nexus, editorial de Tessitura do Vazio, NexOS, Delfas Corpore e Christiano Tadeu. Os capítulos Identidade, Linguagem e Presença no atlas continuam levando ao caso Glifo. Os demais trabalhos aparecem na coleção interativa e em rotas próprias.
+`src/data/site.ts` mantém os dados de autoria, método e projetos. O portfólio reúne oito trabalhos, incluindo Orbit, ÁTRIO e o registro voluntário do Acolher com a Comissão Grão de Mostarda. Os capítulos Identidade, Linguagem e Presença no atlas continuam levando ao caso Glifo. Os demais trabalhos aparecem na coleção interativa e em rotas próprias.
 
 Adicionar imagens e descrição confirmada para cada novo projeto. Nenhum cliente, resultado ou canal de contato foi inventado. O endereço de contato deve ser confirmado em `site.contact` antes da abertura comercial da vitrine. Atualmente o botão prepara uma mensagem para copiar; ele não envia mensagens.
 
@@ -42,7 +42,7 @@ Nenhum domínio foi registrado ou associado por esta entrega. O domínio e os ca
 ## Organização
 
 - `src/layouts`: estrutura comum e metadados.
-- `src/pages`: página inicial, índice de trabalhos, seis casos, índice de identidades, três pranchas e 404.
+- `src/pages`: página inicial, índice de trabalhos, oito casos, índice de identidades, oito pranchas, página de links e 404.
 - `src/components`: elementos gráficos reutilizáveis.
 - `src/styles`: tokens e estilos.
 - `src/scripts`: comportamento e animação.
@@ -83,6 +83,12 @@ As áreas de seleção alternam com o tempo quando estão visíveis, com control
 
 ## Serviços e contato
 
-O WhatsApp confirmado do autor é 5562983010176. Os links preparam a conversa e a ferramenta de mensagem permite revisar antes de abrir o aplicativo. A vitrine apresenta cinco frentes com entregas definidas, além de sete casos e seis documentos de identidade.
+O WhatsApp confirmado do autor é 5562983010176. Os links preparam a conversa e a ferramenta de mensagem permite revisar antes de abrir o aplicativo. A vitrine apresenta seis serviços, oito casos e oito documentos de identidade.
 
 Almendra e as novas famílias dos projetos são locais e acompanhadas das licenças OFL. As identidades de Delfas, Comissão e Acolher usam os materiais fornecidos; credenciais e dados internos não são publicados.
+
+## Acervo e impressão 3D
+
+A página de links atende em `/links/`, `/bio/` e `/redirecionamento/`. O endereço anterior de NexOS redireciona para `/trabalhos/orbit/`. O serviço de impressão 3D leva a `/trabalhos/glifo/#impressao-3d`. As três peças são simulações dos modelos STL do SIV Integral 04.
+
+As imagens de `public/acervo/` usam o manual v3 da Comissão e do Acolher, o kit do ÁTRIO revisão 03, Orbit Midnight Crivo 06 e Fio~Mestre 1.3. O trabalho social fica fora da seleção comercial e das ofertas de serviço.

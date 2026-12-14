@@ -5,15 +5,16 @@ import Icon from './Icon.astro';
 const prints=[
  ['delfas/manual-15','delfas/manual-1','delfas/symbol'],
  ['ct/manual-1','/projects/christiano-home','/projects/christiano-links'],
- ['tdv/collection-6','/projects/tdv-cover','/projects/tdv-opening'],
+ ['/acervo/arden','/acervo/urdidura','/acervo/regras'],
  ['ct/media-3','ct/media-2','ct/media-1'],
- ['acolher/comissao-slide-1','acolher/acolher-slide-1','acolher/acolher-slide-4']
+ ['/acervo/crivo','/acervo/familia','/acervo/barra'],
+ ['/acervo/placa','/acervo/matriz','/acervo/talho']
 ];
 import {services,site,projects} from '../data/site';
-const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie_de_conteudo','05_acervo'];
+const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie_de_conteudo','05_acervo','06_impressao'];
 ---
 <section class="service-offer services-studio section wrap" id="servicos" aria-labelledby="services-title">
- <div class="section-heading"><div><p class="eyebrow">O que podemos construir</p><h2 id="services-title">Seu projeto<br/><em>pede uma forma.</em></h2></div><div class="ofertas-papeis" aria-hidden="true"><img src="/brand/edicao/aplicacoes.webp" alt="" loading="lazy"/><img src="/brand/edicao/editorial.webp" alt="" loading="lazy"/><img src="/brand/edicao/frentes.webp" alt="" loading="lazy"/></div><p class="section-description">O projeto pode começar do zero ou partir de uma marca que você já usa.</p></div>
+ <div class="section-heading"><div><p class="eyebrow">Serviços</p><h2 id="services-title">O que a Glifo<br/><em>faz.</em></h2></div><div class="ofertas-papeis" aria-hidden="true"><img src="/brand/edicao/aplicacoes.webp" alt="" loading="lazy"/><img src="/brand/edicao/editorial.webp" alt="" loading="lazy"/><img src="/brand/edicao/frentes.webp" alt="" loading="lazy"/></div><p class="section-description">Você pode trazer uma ideia, uma marca que já usa ou um arquivo pronto para imprimir.</p></div>
  <div class="service-workbench" data-services>
   <div class="service-standby" aria-hidden="true"><img src="/brand/symbol.png" alt="" width="1254" height="1254" loading="lazy"/><span>IDEIA · FORMA · PRESENÇA</span></div>
   <div class="service-register"><h3>As frentes <em>do estúdio.</em></h3></div>
@@ -22,15 +23,15 @@ const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie
     <details data-service open={i===0}>
      <summary aria-controls={`service-detail-${i}`}><h3><img class="service-sign" alt="" width="50" height="50" loading="lazy" src={`/brand/inscricao/${icons[i]}.svg`}/><span class="service-name">{service.title}</span><span class="service-toggle" aria-hidden="true"><Icon name="plus"/></span></h3></summary>
      <div id={`service-detail-${i}`} class="service-detail">
-      <div class="service-detail-inner"><div class="service-description"><p>{service.copy}</p><p class="service-delivery-label">O QUE PODE FAZER PARTE</p><ul>{service.items.map(item=><li>{item}</li>)}</ul></div>
+      <div class="service-detail-inner"><div class="service-description"><p>{service.copy}</p><p class="service-delivery-label">O QUE VOCÊ PODE PEDIR</p><ul>{service.items.map(item=><li>{item}</li>)}</ul></div>
        <a class="glifo-action service-contact" href={`${site.contact.whatsapp}?text=${encodeURIComponent(`Olá, Tadeu! Quero conversar sobre ${service.title.toLowerCase()} para meu projeto.`)}`} target="_blank" rel="noopener noreferrer"><WhatsApp/><span>Conversar sobre este serviço</span><span class="action-arrow" aria-hidden="true"><Icon name="arrow"/></span></a>
        <figure class="service-example" data-proof={i}><div class="service-example-art"><img class="peca-central" src={service.proofImage||(prints[i][1].startsWith('/')?'':'/identities/')+prints[i][1]+'.webp'} alt={service.proofAlt||project.title} loading="lazy"/>
-        {[0,2].map(j=><img class={j?'peca-detalhe':'peca-fundo'} src={(prints[i][j].startsWith('/')?'':'/identities/')+prints[i][j]+'.webp'} alt="" loading="lazy"/>)}</div><figcaption><span class="service-example-index">0{i+1} / 05 · EM USO</span><h4>{project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/`}>Explorar o projeto <Icon name="arrow"/></a></figcaption></figure>
+        {[0,2].map(j=><img class={j?'peca-detalhe':'peca-fundo'} src={(prints[i][j].startsWith('/')?'':'/identities/')+prints[i][j]+'.webp'} alt="" loading="lazy"/>)}</div><figcaption><span class="service-example-index">0{i+1} / 0{services.length}</span><h4>{project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/${service.title==="Impressão 3D"?"#impressao-3d":""}`}>{service.title==="Impressão 3D"?"Ver as peças":"Explorar o projeto"} <Icon name="arrow"/></a></figcaption></figure>
       </div>
      </div>
     </details>
    </article>})}
   </div>
  </div>
- <p class="service-offer-note">Cada projeto tem escopo e entregas combinados. Acompanhamentos contínuos são definidos à parte.</p>
+ <p class="service-offer-note">Antes de começar, combinamos o que você vai receber, o prazo e o valor.</p>
 </section>

@@ -10,8 +10,8 @@
 .plate-glifo .plate-spread,.plate-tdv-editorial .plate-spread {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .plate-glifo .plate-detail>img {object-position:70% 55%}
 .plate-tdv-editorial .plate-detail>img {object-position:40% 50%}
-.plate-nexos .plate-detail>img,.plate-tadeon .plate-detail>img {width:175%;max-width:none;object-position:15% 50%}
-.plate-nexos .plate-detail>img {left:auto;right:0;object-position:right center}
+.plate-orbit .plate-detail>img,.plate-tadeon .plate-detail>img {width:175%;max-width:none;object-position:15% 50%}
+.plate-orbit .plate-detail>img {left:auto;right:0;object-position:right center}
 .case-study .case-opening .plate>figcaption {font-size:11px}
 .work-directory .work-intro {position:relative;isolation:isolate}
 .work-directory .work-intro::before {content:'';position:absolute;inset:0 0 0 45%;background:url('/brand/oficio/nervura-modulo.svg') 75% 42%/clamp(150px,18vw,260px);opacity:.08;z-index:-1;pointer-events:none;clip-path:polygon(27% 0,100% 0,100% 100%,0 100%)}

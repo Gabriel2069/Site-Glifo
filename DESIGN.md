@@ -32,7 +32,7 @@ GSAP coordena entradas e deslocamentos. Canvas é responsável apenas pelas estr
 
 ## Estado do conteúdo
 
-A vitrine apresenta Glifo, Tadeon Nexus, o editorial de Tessitura do Vazio, NexOS, Delfas Corpore e Christiano Tadeu. Os três pontos do atlas continuam sendo capítulos de Glifo. A coleção selecionada apresenta os outros cinco projetos, com abas e caminhos diretos para os casos. Acrescentar registros apenas quando houver material e informações confirmados.
+A coleção selecionada inclui Christiano Tadeu, Delfas Corpore, ÁTRIO, Tadeon Nexus, Tessitura do Vazio e Orbit. O índice completo inclui ainda Glifo e o registro do voluntariado no Acolher e na Comissão.
 
 O contato direto ainda precisa ser definido em `site.contact`. A ferramenta de preparação de mensagem copia uma proposta local e informa que não houve envio.
 
@@ -60,7 +60,7 @@ A tipografia, os frames e os textos têm proprietários de animação separados.
 
 ## Casos e materiais de portfólio
 
-Cada caso conserva sua identidade e descreve o que foi construído, sem métricas comerciais inventadas. Tadeon e NexOS utilizam recortes das pranchas de interface dos próprios repositórios, identificados como estudos com dados ilustrativos. TdV apresenta as sete pranchas de capas fornecidas, com núcleo, divisões, encerramentos, Arden, expansões, Orbis Ardex e diagramas. Delfas preserva a assinatura rosa/azul do registro de identidade e distingue o estudo posterior de reposicionamento em roxo/dourado. Christiano apresenta as assinaturas fornecidas, os materiais comerciais e editoriais e o site público completo. A função da gestão interna é descrita sem expor dados de clientes. Não apresentar o canal profissional como site institucional da Belcar ou da Volkswagen.
+Cada caso conserva sua identidade e descreve o que foi construído, sem métricas comerciais inventadas. A interface do Tadeon usa dados ilustrativos. Orbit mostra seus sete símbolos e TdV apresenta sete pranchas de livros e sinais. Delfas utiliza a identidade consolidada em roxo e champanhe. Christiano apresenta as assinaturas fornecidas, os materiais comerciais e editoriais e o site público completo. A função da gestão interna é descrita sem expor dados de clientes. Não apresentar o canal profissional como site institucional da Belcar ou da Volkswagen.
 
 ProjectVisual mantém a apresentação coerente, sem aplicar filtros ou recoloração aos projetos. Os dados em site.ts orientam o índice, a coleção da home e as rotas estáticas de casos. A página Glifo permanece própria; os demais casos usam [slug].astro. O filtro do índice não altera registros. No preview portátil, todas as rotas de caso devem ser incluídas. Preservar o nome do Worker glifo configurado pelo autor.
 
@@ -194,7 +194,7 @@ Referências consultadas em navegador nesta etapa: Seasats mostrou abertura quas
 
 Os serviços passam a uma lista de detalhes nativos. Cada frente reúne o que pode ser entregue, um exemplo real e o contato com mensagem preparada. O exemplo acompanha a seleção no desktop e entra como uma prévia compacta no celular. Não existe alternância automática durante a leitura. Sem JavaScript, os detalhes e os links continuam disponíveis; com JavaScript, somente uma frente permanece selecionada. A transição de altura é cancelável, conclui com pausa e preserva o foco. As imagens de site e conteúdo comercial vêm dos materiais confirmados em site.ts.
 
-ProjectCard.astro define o contrato dos sete cartões do índice: capa 4:3 em contain, número e período, título, resumo integral e uma chamada de ação. A grade conserva esse formato ao filtrar. As regras antigas que alteravam dimensões por posição foram removidas; work-card.css possui a composição. A capa central de TdV, as duas assinaturas de Acolher/Comissão e os tratamentos de Christiano/Delfas foram preservados.
+ProjectCard.astro define o contrato dos oito cartões do índice: capa 4:3 em contain, número e período, título, resumo integral e uma chamada de ação. A grade conserva esse formato ao filtrar. As regras antigas que alteravam dimensões por posição foram removidas; work-card.css possui a composição. A capa central de TdV, as duas assinaturas de Acolher/Comissão e os tratamentos de Christiano/Delfas foram preservados.
 
 A navegação ganha uma única luz que percorre os itens por foco ou ponteiro e retorna à rota atual. CSS possui sua transição; o script só mede as posições nos eventos necessários. As ações compartilham borda, canto luminoso, seta e estados de pressão, com alvos e foco mantidos. Movimento reduzido e pausa concluem as passagens sem esconder conteúdo.
 
@@ -270,4 +270,4 @@ Os degradês são aplicados sobre as margens cortadas das gravuras. A íris rece
 
 Na abertura, quatro traços indicam a cena e mantêm os nomes acessíveis. No observatório, a própria imagem alterna as duas representações ao toque, clique ou Enter. As setas inclinam a imagem e Home a centraliza.
 
-As cinco frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. A consulta integral permanece nos documentos respectivos.
+As seis frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. A consulta integral permanece nos documentos respectivos.
