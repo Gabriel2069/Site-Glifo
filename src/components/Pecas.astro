@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+const pieces=[
+ ['matriz','Matriz de selar','O olho do grifo ocupa a face circular da matriz.'],
+ ['placa','Placa de bancada','A assinatura inteira em relevo sobre uma base retangular.'],
+ ['talho','Módulo Talho','Duas curvas da asa cruzam a superfície da peça.']
+];
+---
+<section class="section wrap pecas" id="impressao-3d">
+ <div class="section-heading">
+  <div><p class="eyebrow">Impressão 3D</p><h2>A linha em<br/><em>relevo.</em></h2></div>
+  <p class="section-description">Na tela, uma linha tem largura. Na impressora, ela também tem altura. Estas simulações mostram como a luz incide sobre três modelos da Glifo.</p>
+ </div>
+ <div class="estudos">{pieces.map(([id,title,description])=>
+  <figure>
+   <button type="button" class="identity-image-trigger" data-board-image={`/acervo/${id}.webp`} data-board-caption={description} aria-label={`Ampliar: ${title}`}>
+    <img src={`/acervo/${id}.webp`} alt={title} width="1080" height="810" loading="lazy"/>
+    <span class="image-expand" aria-hidden="true"><Icon name="arrow"/></span>
+   </button>
+   <figcaption><h3>{title}</h3><p>{description}</p></figcaption>
+  </figure>)}</div>
+</section>
+<style>
+.pecas{scroll-margin-top:6rem}
+.estudos{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,4vw,70px)}
+figure{margin:0;min-width:0}
+figure:first-child{grid-row:span 2;align-self:center}
+button{display:block;position:relative;overflow:hidden;background:none;border:0;padding:0;width:100%;cursor:zoom-in}
+img{width:100%;height:auto;display:block}
+h3{font-size:clamp(1.6rem,3vw,3rem);margin:1rem 0 .3rem}
+figcaption p{opacity:.8;max-width:42ch}
+@media (prefers-reduced-motion:no-preference){img{transition:transform .7s ease}button:is(:hover,:focus-visible) img{transform:scale(1.055)}}
+@media(max-width:680px){.estudos{grid-template-columns:1fr;gap:3rem}}
+</style>

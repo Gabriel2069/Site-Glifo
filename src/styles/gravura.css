@@ -41,16 +41,15 @@
 .vitrine-acolher-comissao {background:#f1d8ad}.vitrine-acolher-comissao .vitrine-campo {background:#c36a45;clip-path:polygon(0 0,40% 0,85% 100%,0 100%)}
 .acolher-poster {width:75%;left:3%;top:9%;transform:rotate(-5deg)}.comissao-poster {width:52%;right:3%;bottom:8%;transform:rotate(7deg)}
 .vitrine-tadeon {background:#1d2428}.vitrine-tadeon .vitrine-campo {background:repeating-linear-gradient(57deg,transparent 0 25px,#c4b8965c 26px,transparent 28px);clip-path:polygon(0 0,46% 0,100% 100%,77% 100%)}
-.tela-tadeon,.tela-nexos {width:84%;top:50%;left:8%;transform:translateY(-50%) rotate(-3deg);border:1px solid #aaa79b66}
-.vitrine-nexos {background:#151b3d url('/images/stellar-field.webp') center/cover}
-.tela-nexos {transform:translateY(-50%) rotate(3deg);border:1px solid #a4c6e2a6}
+.tela-tadeon,.tela-orbit {width:84%;top:50%;left:8%;transform:translateY(-50%) rotate(-3deg);border:1px solid #aaa79b66}
+.tela-orbit {transform:translateY(-50%) rotate(3deg);border:1px solid #a4c6e2a6}
 .editorial-home .collection-panel {--case-ink:#091524;background:var(--case-ink)}
 .collection-panel[data-collection-project="christiano-tadeu"]{--case-ink:#0a2039}
 .collection-panel[data-collection-project="delfas-corpore"]{--case-ink:#321c38}
 .collection-panel[data-collection-project="acolher-comissao"]{--case-ink:#3b3027}
 .collection-panel[data-collection-project="tdv-editorial"]{--case-ink:#242321}
 .collection-panel[data-collection-project="tadeon"]{--case-ink:#1a2023}
-.collection-panel[data-collection-project="nexos"]{--case-ink:#161a31}
+.collection-panel[data-collection-project="orbit"]{--case-ink:#161a31}
 .editorial-home .collection-tabs button[aria-selected=true] {background:#253a46;box-shadow:inset 0 -2px var(--lavender)}
 .editorial-home .collection-tabs button:is(:hover,:focus-visible){background:#22313d}
 
@@ -165,3 +164,14 @@
  .editorial-home .contact-section .wrap>p:not(.eyebrow){max-width:44ch}
 }
 @media(prefers-reduced-motion:reduce){.amostra-projeto img{transition:none}}
+
+/* A assinatura fica livre acima da segunda folha. */
+.vitrine-atrio {background:linear-gradient(135deg,#50283c 0 39%,#1b3635 39%)}
+.vitrine-orbit {background:linear-gradient(35deg,#142236 0 57%,#355882 57%)}
+.vitrine-pecas:is(.vitrine-atrio,.vitrine-orbit) .detalhe-acervo {
+ width:40%;bottom:5%;right:11%;transform:rotate(7deg);border:1px solid #f2e6cd52;
+}
+.vitrine-pecas:is(.vitrine-atrio,.vitrine-orbit) img:first-of-type {
+ width:68%;left:6%;top:41%;transform:translateY(-50%) rotate(-6deg);border:1px solid #e1dddd5c;
+}
+.collection-panel[data-collection-project="atrio"] {--case-ink:#231425}

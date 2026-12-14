@@ -13,11 +13,11 @@ test('the landing responds to motion preferences and ends on the unchanged emble
  await expect(page.locator('#contato .contact-whatsapp')).toHaveAttribute('href',/^https:\/\/wa.me\//);
 });
 
-test('the five printed examples and six book spreads use decodable artwork',async({page})=>{
+test('the six printed examples and eight book spreads use decodable artwork',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/#servicos');
  const images=page.locator('#servicos .service-example-art img,#identidades .livro-aberto img');
- await expect(images).toHaveCount(27);
+ await expect(images).toHaveCount(34);
  await images.evaluateAll(es=>Promise.all(es.map(async el=>{
   const img=el as HTMLImageElement;
   img.loading='eager';

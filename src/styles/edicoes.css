@@ -162,7 +162,8 @@
 .case-tdv{--tom:#1c2026;--tom-2:#592b30;--realce:#e6d9af}
 .case-christiano{--tom:#071a2f;--tom-2:#0a3d78;--realce:#bccfee}
 .case-acolher{--tom:#17275b;--tom-2:#3579a0;--realce:#ffb6a2}
-.case-nexos{--tom:#120f36;--tom-2:#402563;--realce:#d0b0ff}
+.case-orbit{--tom:#0c101b;--tom-2:#233f67;--realce:#a8d1ff}
+.case-atrio{--tom:#231425;--tom-2:#183f38;--realce:#e6dbcb}
 .case-tadeon{--tom:#14202d;--tom-2:#222c46;--realce:#d8c6a5}
 .case-study .case-opening{position:relative;isolation:isolate}
 .case-study .case-opening::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 66% at 100% 0%,var(--tom-2),transparent);opacity:.83;pointer-events:none}
@@ -191,7 +192,7 @@
 .estampa.tela.estampa-1 img:only-child{scale:1.52;transform-origin:50% 75%}
 .estampa.tela.estampa-2 img:only-child{scale:1.48;transform-origin:right top;object-position:right}
 .estampa.tela.estampa-3 img:only-child{object-fit:contain;background:var(--tom)}
-.case-nexos .estampa-fundo{inset:-3%;background:url('/images/nebula.webp') center/cover}
+.case-orbit .estampa-fundo{inset:-3%;background:url('/images/nebula.webp') center/cover}
 .case-glifo .estampa-2 img{inset:0;width:100%;height:100%;rotate:0deg}
 .case-glifo .estampa-2 img+img{inset:14%;width:72%;height:72%}
 .case-glifo .estampa-2 .estampa-fundo{border-radius:50%;clip-path:none}

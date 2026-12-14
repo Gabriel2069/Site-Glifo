@@ -170,3 +170,12 @@
  inset:auto 0 0 auto;width:60%;height:auto;aspect-ratio:840/331;background-size:100% auto;--fade-top:72%;--fade-foot:3%;--fade-right:20%;--fade-left:9%
 }
 .editorial-home #contato::after{inset:0 auto auto 0}
+
+#identidades .document-card-orbit{--capa:#101826}
+#identidades .document-card-atrio{--capa:#231425;--papel:#e6dbcb}
+#servicos [data-proof="2"] .peca-fundo{width:40%;left:49%;top:8%}
+#servicos [data-proof="4"]{--surface:#243d65}
+#servicos [data-proof="5"]{--surface:#194447}
+#servicos [data-proof="5"] .peca-central{width:66%;left:4%;top:22%;rotate:-10deg;z-index:3}
+#servicos [data-proof="5"] .peca-fundo{width:52%;left:41%;top:8%;rotate:9deg}
+#servicos [data-proof="5"] .peca-detalhe{width:52%;right:5%;bottom:8%;rotate:6deg;z-index:4}

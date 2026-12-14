@@ -3,12 +3,12 @@ import {projects} from '../data/site';
 import Icon from './Icon.astro';
 const set=[
  ['glifo','/brand/oficio/mesa-do-atelie-800.webp'],
- ['tdv-editorial','/projects/tdv-cover.webp'],
+ ['tdv-editorial','/acervo/urdidura.webp'],
  ['delfas-corpore','/identities/delfas/manual-1.webp'],
- ['nexos','/projects/nexos.webp'],
+ ['orbit','/acervo/orbit.webp'],
  ['christiano-tadeu','/projects/christiano-home.webp'],
  ['tadeon','/projects/tadeon.webp'],
- ['acolher-comissao','/identities/acolher/acolher-slide-1.webp']
+ ['atrio','/acervo/atrio.webp']
 ].map(([slug,src])=>({project:projects.find(p=>p.slug===slug)!,src}));
 ---
 <aside class="rotativa" aria-label="Vitrine dos projetos" aria-roledescription="carrossel">

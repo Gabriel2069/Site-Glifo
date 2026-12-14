@@ -17,7 +17,7 @@ test('all presentation arrows use vectors and the previous invitation is restore
 });
 test('bio entry is outside navigation, has noindex and real contact and site paths',async({page})=>{
  await page.goto('/links/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
- await expect(page.locator('.site-header')).toHaveCount(0);await expect(page.locator('.bio-links a')).toHaveCount(5);await expect(page.locator('.bio-links a').first()).toHaveAttribute('href','https://wa.me/5562983010176');
+ await expect(page.locator('.site-header')).toHaveCount(0);await expect(page.locator('.bio-links a')).toHaveCount(6);await expect(page.locator('.bio-links a').first()).toHaveAttribute('href','https://wa.me/5562983010176');
  await page.getByRole('link',{name:/Explorar os trabalhos/}).click();await expect(page).toHaveURL(/\/trabalhos\/$/);await expect(page.locator('.site-header a[href="/links/"]')).toHaveCount(0);
 });
 test('navigation and bio keep content within 320px without scripts',async({browser})=>{

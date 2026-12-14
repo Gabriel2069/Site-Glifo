@@ -18,3 +18,8 @@
 .identity-local-nav a{transition:color .25s,border-color .25s,box-shadow .25s}.identity-local-nav a:focus-visible{border-bottom-color:var(--board-accent)}
 .board-lightbox-bar button{transition:border-color .25s,background .25s}.board-lightbox-bar button:is(:hover,:focus-visible){border-color:var(--lavender);background:#7042b329}.board-lightbox-bar .vector-icon{width:19px;height:19px}.board-lightbox-close .vector-icon{transition:transform .35s var(--ease)}.board-lightbox-close:is(:hover,:focus-visible) .vector-icon{transform:rotate(90deg)}
 @media(prefers-reduced-motion:reduce){.identity-local-nav a,.board-lightbox-bar button,.board-lightbox-close .vector-icon{transition:none}}
+
+.identity-board.identity-orbit{--serif:system-ui,sans-serif;--sans:system-ui,sans-serif;--board-surface:#0c101b;--board-line:#a8d1ff42;--board-accent:#a8d1ff;--board-paper:#edf5ff}
+.identity-board.identity-atrio{--serif:Georgia,serif;--sans:system-ui,sans-serif;--board-surface:#231425;--board-line:#baa0d15c;--board-accent:#baa0d1;--board-paper:#e6dbcb;--board-muted:#cebdcf}
+.identity-atrio .identity-cover-art{background:radial-gradient(ellipse at 85% 85%,#183f38,transparent 65%)}
+.identity-orbit .identity-cover-art{background:radial-gradient(ellipse at 25% 30%,#284063,transparent 60%)}
