@@ -179,3 +179,9 @@
 #servicos [data-proof="5"] .peca-central{width:66%;left:4%;top:22%;rotate:-10deg;z-index:3}
 #servicos [data-proof="5"] .peca-fundo{width:52%;left:41%;top:8%;rotate:9deg}
 #servicos [data-proof="5"] .peca-detalhe{width:52%;right:5%;bottom:8%;rotate:6deg;z-index:4}
+#servicos [data-proof="0"] .peca-detalhe{background:transparent;border:0;padding:0;border-radius:50%}
+#servicos [data-proof="1"] .peca-detalhe{width:28%}
+#servicos [data-proof="2"] .peca-fundo{width:68%;left:21%;top:11%}
+#servicos [data-proof="3"] .peca-central{width:48%;left:26%;top:16%}
+#servicos [data-proof="3"] .peca-fundo{width:40%;left:8%;top:11%}
+#servicos [data-proof="3"] .peca-detalhe{width:37%;right:10%;top:14%}

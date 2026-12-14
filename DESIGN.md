@@ -271,3 +271,14 @@ Os degradês são aplicados sobre as margens cortadas das gravuras. A íris rece
 Na abertura, quatro traços indicam a cena e mantêm os nomes acessíveis. No observatório, a própria imagem alterna as duas representações ao toque, clique ou Enter. As setas inclinam a imagem e Home a centraliza.
 
 As seis frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. A consulta integral permanece nos documentos respectivos.
+
+## Acervo de projetos · dezembro de 2026
+
+As imagens de public/provas são reproduções para a web. Os originais permanecem nos repositórios e kits de origem. Cada trabalho tem uma capa, estudos que acompanham a leitura e uma seleção ampliável. A prancha de identidade mostra a construção da marca e outras aplicações.
+
+* Orbit usa dados de demonstração do navegador (2b3db4d) e do Deck (accc0d5). Link mostra o controle local no Deck, sem pareamento. As imagens de Dock, Click, Peak e Sleek vêm, respectivamente, de DockDoor, MagicClick, Sapphire e Mac Clean. São imagens de arquivo com crédito visível. Os sete símbolos são os do Orbit Midnight 06.
+* Tadeon combina a entrada pública e exemplos de ficha do diretório docs/v4/evidence em 9b6fef4. As telas não exigem uma conta de jogador.
+* Christiano Tadeu combina o site público, o manual de identidade e os guias de conteúdo e redes sociais. Nenhum painel privado foi capturado.
+* Delfas Corpore mantém as aplicações como estudos. Acolher e Comissão registram participação voluntária, sem oferta comercial.
+* Tessitura do Vazio conserva as capas e sete pranchas da coleção original. O kit Fio~Mestre fornece fios, molduras e ornamentos. As capas de demonstração ficam fora da vitrine.
+* A estrela, o arco e o coração invertido do ÁTRIO acompanham os vetores originais do kit. A Glifo usa as peças da série Instagram 02.

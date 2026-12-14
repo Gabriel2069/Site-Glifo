@@ -27,13 +27,20 @@ test('editorial destinations retain complete covers at narrow and wide widths',a
  }
 });
 
-test('editorial pages provide visual evidence of the complete composition',async({page},info)=>{
- await page.emulateMedia({reducedMotion:'reduce'});
- const width=info.project.name==='mobile'?390:1440;
- await page.setViewportSize({width,height:900});
- for(const [label,route] of [['home','/'],['works','/trabalhos/'],['case','/trabalhos/christiano-tadeu/'],['identities','/identidades/']]){
-  await page.goto(route);await page.evaluate(()=>document.fonts.ready);
-  const screenshot=await page.screenshot({fullPage:true});await info.attach(`${label}-${width}`,{body:screenshot,contentType:'image/png'});
+for(const [label,route] of [['home','/'],['works','/trabalhos/'],['case','/trabalhos/christiano-tadeu/'],['identities','/identidades/']]){
+ test(`editorial pages provide visual evidence of the complete composition · ${label}`,async({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const width=info.project.name==='mobile'?390:1440;
+  await page.setViewportSize({width,height:900});
+  await page.goto(route);
+  await page.evaluate(async()=>{
+   await document.fonts.ready;
+   await Promise.all([...document.images].filter(img=>img.hasAttribute('src')).map(img=>{
+    img.loading='eager';
+    return img.decode();
+   }));
+  });
+  const screenshot=await page.screenshot({fullPage:true,scale:'css'});await info.attach(`${label}-${width}`,{body:screenshot,contentType:'image/png'});
   if(process.env.GLIFO_VISUAL_PROOF==='true'){
    // Modest visual proofs of public pages only, no private data.
    const bytes=await page.screenshot({type:'jpeg',quality:55,fullPage:false});
@@ -47,8 +54,8 @@ test('editorial pages provide visual evidence of the complete composition',async
     console.log(`GLIFO_PROOF_EXHIBIT_${width}_BEGIN`);const b64=shot.toString('base64');for(let i=0;i<b64.length;i+=10000)console.log('GLIFO_PROOF_DATA:'+b64.slice(i,i+10000));console.log(`GLIFO_PROOF_EXHIBIT_${width}_END`);
    }
   }
- }
-});
+ });
+}
 
 test('the observatory controls remain separate from the entry links',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});

@@ -1,15 +1,8 @@
 ---
-interface Props {slug:string}
-const {slug}=Astro.props;
-const isOrbit=slug==='orbit';
-const items=isOrbit?[
- ['01 / Hoje','A agenda','As horas ocupadas aparecem junto das tarefas que ainda precisam de um horário.'],
- ['02 / Foco','Uma sessão','O cronômetro acompanha uma tarefa. Quando a sessão termina, o tempo fica registrado.'],
- ['03 / Orbit Midnight','No Mac','Os ícones da barra de menus abrem os ajustes de cada ferramenta.']
-]:[
+const items=[
  ['01 / Personagem','A ficha','O jogador acompanha os recursos que gastou e as mudanças do personagem.'],
  ['02 / Conhecimento','O grafo','Cada ligação aproxima duas anotações da campanha.'],
  ['03 / Mesa','A sessão','O mestre organiza os documentos que os jogadores podem consultar.']
 ];
 ---
-<section class:list={['project-system','wrap',`project-system-${slug}`]} aria-label={`Áreas do ${isOrbit?'Orbit':'Tadeon'}`}><div class="project-system-header"><div><p class="eyebrow">Interface</p><h2>{isOrbit?'Um dia no Orbit.':'Durante a partida.'}</h2></div><p>{isOrbit?'O dia começa na agenda. Quando é hora de trabalhar, o cronômetro ocupa a tela.':'A mesma campanha vista da cadeira de quem joga e de quem conduz a história.'}</p></div><div class="project-system-grid">{items.map(([label,title,text])=><article><span>{label}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+<section class="project-system wrap project-system-tadeon" aria-label="Áreas do Tadeon"><div class="project-system-header"><div><p class="eyebrow">Interface</p><h2>Durante a partida.</h2></div><p>A mesma campanha vista da cadeira de quem joga e de quem conduz a história.</p></div><div class="project-system-grid">{items.map(([label,title,text])=><article><span>{label}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>

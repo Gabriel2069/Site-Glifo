@@ -1,12 +1,48 @@
 ---
 import WhatsApp from '../components/WhatsApp.astro';
-import Motto from '../components/Motto.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import {site,projects} from '../data/site';
-const entries=[{label:'Conversar sobre um projeto',note:'Conte sua ideia pelo WhatsApp.',icon:'chat' as const,url:site.contact.whatsapp,external:true,primary:true},{label:'Conhecer a Glifo',note:'O estúdio de Gabriel Tadeu, em Goiânia.',icon:'compass' as const,url:'/'},{label:'Explorar os trabalhos',note:'Sites, livros e produtos digitais.',icon:'collection' as const,url:'/trabalhos/'},{label:'Ver os documentos de marca',note:'Assinaturas, letras, cores e aplicações.',icon:'document' as const,url:'/identidades/'},{label:'Conhecer os serviços',note:'Da identidade visual à impressão 3D.',icon:'spark' as const,url:'/#servicos'},{label:'Pedir uma impressão 3D',note:'Envie o modelo ou as medidas pelo WhatsApp.',icon:'chat' as const,url:site.contact.whatsapp+'?text='+encodeURIComponent('Olá, Tadeu! Quero um orçamento para impressão 3D.'),external:true}];
-const selection=['orbit','atrio','tdv-editorial'].map(slug=>projects.find(p=>p.slug===slug)!);
+import {site} from '../data/site';
+import '../styles/bio-celestial.css';
+const destinations=[
+ ['Trabalhos','Explorar os trabalhos','/trabalhos/','/provas/ct-estrada.webp','/provas/orbit-agora.webp'],
+ ['Identidades','Abrir os cadernos de identidade','/identidades/','/provas/df-ondas.webp','/acervo/atrio.webp'],
+ ['Serviços','Conhecer os serviços','/#servicos','/provas/gl-impressao.webp','/acervo/talho.webp'],
+ ['O estúdio','Conhecer a Glifo','/','/provas/gl-grifo.webp','/brand/oficio/mesa-do-atelie-800.webp']
+];
+const budget=site.contact.whatsapp+'?text='+encodeURIComponent('Olá, Tadeu! Quero um orçamento para impressão 3D.');
 ---
-<Base title="Glifo · Links" description="Trabalhos, identidades e contato com Gabriel Tadeu. Escolha um caminho para conhecer a Glifo." minimal noindex bodyClass="bio-page">
- <section class="bio-hub" aria-labelledby="bio-title"><div class="bio-sky" aria-hidden="true"><svg viewBox="0 0 1000 1000"><ellipse cx="500" cy="430" rx="460" ry="355" transform="rotate(-28 500 430)"/><path d="M80 220L230 75L740 155L910 510L620 865L95 760M230 75L620 865M80 220L910 510"/>{[[80,220],[230,75],[740,155],[910,510],[620,865],[95,760]].map(([x,y])=><circle cx={x} cy={y} r="2"/>)}</svg></div><header class="bio-identity"><div class="bio-astrolabe"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="98"/>{Array.from({length:48},(_,i)=><path d={i%4===0?'M130 10V22':'M130 10V15'} transform={`rotate(${i*7.5} 130 130)`}/>)}<path d="M10 130H40M220 130H250M130 10V40M130 220V250"/></svg><img class="bio-emblem" src="/brand/oficio/emblema-do-grifo-lunar.svg" alt="Emblema do grifo da Glifo" width="1254" height="1254"/></div><h1 id="bio-title"><img src="/brand/oficio/assinatura-glifo-lunar.svg" alt="Glifo" width="1394" height="1128"/></h1><p class="eyebrow">IDEIA · FORMA · PRESENÇA</p><p>Design e impressão 3D<br/>por Gabriel Tadeu.</p><div class="bio-motto"><Motto variant="bio"/></div></header><div class="bio-destinations"><nav class="bio-links" aria-label="Escolha um caminho">{entries.map((entry,i)=><a href={entry.url} target={entry.external?'_blank':undefined} rel={entry.external?'noopener noreferrer':undefined} class:list={[{'bio-link-primary':entry.primary}]} style={`--arrival:${i*.065}s`}><span class="bio-link-sigil">{entry.external?<WhatsApp/>:<Icon name={entry.icon}/>}</span><span><strong>{entry.label}</strong><small>{entry.note}</small></span><span class="bio-link-direction"><small>0{i+1}</small><Icon name={entry.external?'arrow':'right'}/></span></a>)}</nav><aside class="bio-selected" aria-label="Uma amostra do acervo"><div><p class="eyebrow">Uma seleção do ateliê</p><a href="/trabalhos/">Ver o acervo <Icon/></a></div><div class="bio-work-strip">{selection.map(project=><a href={`/trabalhos/${project.slug}/`} class={`bio-work-${project.theme}`}><img src={project.image} alt="" width="280" height="180" loading="lazy"/><span>{project.title}</span></a>)}</div></aside></div></section>
+<Base title="Glifo · Links" description="Fale com Gabriel Tadeu, conheça os projetos da Glifo ou peça um orçamento de impressão 3D." minimal noindex bodyClass="bio-page">
+ <section class="carta-glifo" aria-labelledby="bio-title">
+  <header class="carta-capa">
+   <div class="carta-ceu" aria-hidden="true">
+    <div class="carta-limbo"></div>
+    <svg viewBox="0 0 600 600">
+     <ellipse cx="300" cy="300" rx="276" ry="114" transform="rotate(-38 300 300)"/>
+     <ellipse cx="300" cy="300" rx="296" ry="210" transform="rotate(46 300 300)"/>
+     <circle cx="300" cy="300" r="246" stroke-dasharray="1 8" stroke-width="6"/>
+     <path d="M70 344 117 198 240 54 406 114 511 320 452 496 293 535"/>
+     {[[70,344],[117,198],[240,54],[406,114],[511,320],[452,496],[293,535]].map(([x,y],i)=>
+      <path class="carta-estrela" style={`animation-delay:-${i*.61}s`} transform={`translate(${x} ${y}) scale(${i%3===0?1:.42})`} d="M0-16Q1-2 12 0Q1 2 0 16Q-1 2-12 0Q-1-2 0-16Z"/>)}
+    </svg>
+    <img class="carta-vigia" src="/brand/oficio/perfil-do-vigia.webp" alt="" width="920" height="937" fetchpriority="high"/>
+   </div>
+   <h1 id="bio-title"><img src="/brand/oficio/assinatura-glifo-lunar.svg" width="1394" height="1128" alt="Glifo"/></h1>
+   <p>Estúdio de Gabriel Tadeu <span>Goiânia · GO</span></p>
+  </header>
+  <nav class="bio-links" aria-label="Links da Glifo">
+   <a class="carta-conversa" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
+    <WhatsApp/><span>Conversar sobre um projeto<small>WhatsApp de Gabriel Tadeu</small></span><Icon name="arrow"/>
+   </a>
+   {destinations.map(([label,alt,url,first,back])=>
+    <a class="carta-destino" href={url} aria-label={alt}>
+     <div class="carta-amostra" aria-hidden="true"><img src={back} alt="" width="160" height="114"/><img src={first} alt="" width="90" height="120"/></div>
+     <span>{label}</span><Icon name="right"/>
+    </a>)}
+   <a class="carta-peca" href={budget} target="_blank" rel="noopener noreferrer">
+    <img src="/acervo/matriz.webp" alt="" width="150" height="112"/>
+    <span>Impressão 3D<small>Pedir orçamento <WhatsApp/></small></span><Icon name="arrow"/>
+   </a>
+  </nav>
+ </section>
 </Base>
