@@ -5,22 +5,25 @@ export function initSpatial({isPaused,refresh}:SpatialOptions){
  const fine=matchMedia('(hover:hover) and (pointer:fine)');
  // The assembly is a new transform owner; the mark and its constellation keep theirs.
  document.querySelectorAll<HTMLElement>('[data-celestial-lens]').forEach(root=>{
-  const plane=root.querySelector<HTMLElement>('[data-lens-assembly]')!,range=root.querySelector<HTMLInputElement>('[data-lens-angle]')!,value=root.querySelector<HTMLOutputElement>('[data-lens-value]')!;
-  if(!plane||!range)return;root.classList.add('spatial-ready');
-  let visible=false,manual=false;
+  const plane=root.querySelector<HTMLElement>('[data-lens-assembly]')!,toggle=root.querySelector<HTMLButtonElement>('[data-toggle-griff]')!;
+  if(!plane||!toggle)return;root.classList.add('spatial-ready');
+  let visible=false,manual=0;
   const x=gsap.quickTo(plane,'--lens-x',{duration:.8,ease:'power3.out'}),y=gsap.quickTo(plane,'--lens-y',{duration:.8,ease:'power3.out'});
   const settle=()=>{x.tween.pause();y.tween.pause();gsap.set(plane,{'--lens-x':0,'--lens-y':0});};
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)settle();else if(manual&&!isPaused()){x(Number(range.value));y(0);}}).observe(root);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)settle();else if(manual&&!isPaused()){x(manual);y(0);}}).observe(root);
   root.addEventListener('pointermove',event=>{
-   if(isPaused()||document.hidden||!visible||!fine.matches||manual||event.pointerType!=='mouse'||(event.target as Element).closest('button,input'))return;
+   if(isPaused()||document.hidden||!visible||!fine.matches||manual||event.pointerType!=='mouse')return;
    const r=root.getBoundingClientRect();x(((event.clientX-r.left)/r.width-.5)*12);y(((event.clientY-r.top)/r.height-.5)*-10);
   });
   root.addEventListener('pointerleave',()=>{if(!manual){x(0);y(0);}});
-  range.addEventListener('input',()=>{
-   manual=Number(range.value)!==0;value.textContent=range.value+'°';
-   if(isPaused())return;x(Number(range.value));y(0);
+  toggle.addEventListener('keydown',event=>{
+   if(isPaused()||!['ArrowLeft','ArrowRight','Home'].includes(event.key))return;
+   event.preventDefault();
+   manual=event.key==='Home'?0:gsap.utils.clamp(-12,12,manual+(event.key==='ArrowLeft'?-1:1));
+   x(manual);y(0);
   });
-  const synchronize=()=>{range.disabled=isPaused();if(isPaused()){manual=false;range.value='0';value.textContent='0°';settle();}};
+  toggle.addEventListener('blur',()=>{manual=0;settle()});
+  const synchronize=()=>{if(isPaused()){manual=0;settle();}};
   refresh(synchronize);synchronize();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)settle();});
  });

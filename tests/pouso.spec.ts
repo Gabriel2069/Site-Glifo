@@ -25,3 +25,27 @@ test('the five printed examples and six book spreads use decodable artwork',asyn
  })));
  await expect(page.locator('#servicos .service-standby')).toBeHidden();
 });
+
+test('Bestiário softens the cropped plates and stays inside the mobile menu',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/#glifo');
+ for(const selector of ['.impressao-garra','.footer-cut','.tira-figura img','#identidades .document-card-glifo .frente-livro img']){
+  await expect(page.locator(selector)).toHaveCSS('mask-image',/gradient/);
+ }
+ expect(await page.locator('#glifo').evaluate(e=>getComputedStyle(e,'::before').maskImage)).toContain('gradient');
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('.menu-toggle').click();
+ const menu=page.locator('#mobile-menu');
+ await expect(menu).toBeVisible();
+ expect(await menu.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+});
+
+test('the landing uses the original engraved plates',async({page})=>{
+ const loaded=new Set<string>();
+ page.on('response',r=>{if(r.ok())loaded.add(new URL(r.url()).pathname)});
+ await page.goto('/#contato');
+ await page.locator('.pouso').scrollIntoViewIfNeeded();
+ for(const plate of ['perfil-do-vigia','garra-suspensa-800','junta-da-asa']){
+  await expect.poll(()=>loaded.has('/brand/oficio/'+plate+'.webp')).toBe(true);
+ }
+});

@@ -183,19 +183,18 @@ document.querySelector('[data-copy-idea]')?.addEventListener('click',async()=>{c
 
 // The observatory has two readable states. Transitions can be interrupted safely.
 document.querySelectorAll<HTMLElement>('[data-griff]').forEach(scene=>{
- const buttons=Array.from(scene.querySelectorAll<HTMLButtonElement>('[data-scene-mode]'));
+ const button=scene.querySelector<HTMLButtonElement>('[data-toggle-griff]')!;
  const mark=scene.querySelector('.griff-ghost');
  const lines=scene.querySelector('.griff-lines');
  const nodes=scene.querySelector('.griff-nodes');
- buttons.forEach(button=>button.addEventListener('click',()=>{
-  const emblem=button.dataset.sceneMode==='mark';
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  const caption=scene.querySelector('[data-scene-state]');if(caption)caption.textContent=emblem?'A FIGURA':'OS SINAIS';
+ button.addEventListener('click',()=>{
+  const emblem=button.getAttribute('aria-pressed')!=='true';
+  button.setAttribute('aria-pressed',String(emblem));
   const duration=paused||reduced.matches?0:1.15;
   gsap.to(mark,{opacity:emblem?.92:.055,duration,ease:'power2.inOut',overwrite:true});
   gsap.to(lines,{opacity:emblem?.07:.72,duration,ease:'power2.inOut',overwrite:true});
   gsap.to(nodes,{opacity:emblem?.15:1,duration,ease:'power2.inOut',overwrite:true});
- }));
+ });
 });
 
 // Scroll is native. A single scheduled read updates the reading instrument.
@@ -512,7 +511,7 @@ function rotateWhenVisible(root:HTMLElement|null,period:number,next:()=>void){
  rotationRefresh.push(refresh);refresh();
 }
 const scene=document.querySelector<HTMLElement>('.hero [data-griff]');
-rotateWhenVisible(scene,4200,()=>{const buttons=Array.from(scene!.querySelectorAll<HTMLButtonElement>('[data-scene-mode]'));const index=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');buttons[(index+1)%buttons.length]?.click();});
+rotateWhenVisible(scene,4200,()=>scene?.querySelector<HTMLButtonElement>('[data-toggle-griff]')?.click());
 rotateWhenVisible(document.querySelector('.work-collection'),6500,()=>{const current=projectTabs.findIndex(t=>t.getAttribute('aria-selected')==='true');selectProject((current+1)%projectTabs.length);});
 rotateWhenVisible(document.querySelector('#processo'),7500,()=>{const current=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');selectTab((current+1)%tabs.length);});
 const atlas=document.querySelector<HTMLElement>('.atlas-section');

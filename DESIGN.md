@@ -264,6 +264,10 @@ Em cada trabalho, Estampa.astro organiza estudos e detalhes ligados àquele proj
 
 ## Pouso e cadernos abertos
 
-No contato, uma gravura animada ocupa o antigo lugar do lenço, cujos arquivos continuam no acervo. O desenho de passagem em src/scripts/pouso.ts articula penas, cauda, cabeça e patas. O grifo pousa no arco, recolhe as asas e dá lugar à matriz de latão original. A cena dura 6,25 segundos. Recomeça após a saída completa do campo de visão. Com movimento reduzido, o emblema permanece no lugar.
+O contato sugere o pouso em três planos do Bestiário do SIV 04. O Perfil do Vigia se aproxima, a Junta da Asa atravessa o quadro e a Garra Suspensa desce sobre o arco. O toque revela a matriz de latão. A sequência dura 3,2 segundos e só começa ao entrar no campo de visão. Com movimento reduzido ou falha de imagem, permanece a matriz.
 
-As cinco frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. São prévias editoriais para a navegação. A consulta integral permanece nos documentos respectivos.
+Os degradês são aplicados sobre as margens cortadas das gravuras. A íris recebe uma transição elíptica. As matrizes e as assinaturas permanecem intactas.
+
+Na abertura, quatro traços indicam a cena e mantêm os nomes acessíveis. No observatório, a própria imagem alterna as duas representações ao toque, clique ou Enter. As setas inclinam a imagem e Home a centraliza.
+
+As cinco frentes apresentam três materiais do projeto escolhido. A composição dos cadernos reúne assinatura, cores e uma aplicação ou ilustração em duas páginas. A consulta integral permanece nos documentos respectivos.
