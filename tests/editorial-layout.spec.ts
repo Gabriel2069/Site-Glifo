@@ -56,7 +56,7 @@ test('the observatory controls remain separate from the entry links',async({page
   await page.setViewportSize({width,height:900});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
   expect(await page.locator('.hero-entry').evaluate(entry=>{
    const a=entry.getBoundingClientRect();
-   return Array.from(document.querySelectorAll('.hero .scene-controls,.hero .lens-angle')).every(control=>{const b=control.getBoundingClientRect();return a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom});
+   return Array.from(document.querySelectorAll('.hero .troca-grifo')).every(control=>{const b=control.getBoundingClientRect();return a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom});
   }),`entry controls at ${width}px`).toBe(true);
  }
 });

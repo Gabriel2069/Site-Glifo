@@ -84,9 +84,9 @@ export const process = [
 ];
 
 export const myth = [
- {title:'Ler o que está disperso',text:'No céu da Glifo, o olhar liga uma estrela à outra. Aos poucos, encontra uma figura onde antes via apenas pontos. Essa figura pode receber um nome e ser reconhecida por outra pessoa.\n\nA marca parte dessa imagem para pensar o desenho: reunir o que está disperso até que uma ideia possa ser compreendida.',note:'I / OS SINAIS'},
- {title:'A mensagem toma forma',text:'Um glifo é a forma desenhada de um sinal. Pode ser uma letra, um número ou um símbolo. É dessa relação entre desenho e significado que vem o nome Glifo.\n\nNo trabalho, isso aparece em escolhas concretas. A letra muda o tom de uma marca. O espaço entre os elementos ajuda a ler uma página. A ordem das informações orienta quem percorre um site. O desenho participa da mensagem.',note:'II / OS GLIFOS'},
- {title:'Uma figura nesse céu',text:'Escolhemos o grifo para representar a Glifo. A proximidade entre os nomes levou à figura mitológica; a asa, o bico e a cauda deram forma à assinatura. Neste céu, ele aparece como uma constelação.\n\nOutras mensagens pedem outros desenhos. Por isso, o imaginário da marca continua aberto: cada projeto pode encontrar seus próprios sinais e a maneira de ligá-los.',note:'III / O GRIFO'},
+ {title:'O desenho entre as estrelas',text:'Para mostrar o Cruzeiro do Sul a alguém, você aponta as estrelas e traça uma cruz no ar. Quem já conhece o desenho encontra a constelação em segundos.\n\nNa constelação da Glifo, liguei os pontos seguindo as curvas da asa, da cauda e do bico.',note:'I / O CÉU'},
+ {title:'Duas formas de escrever um a',text:'Veja o “a” deste parágrafo e compare com o que você escreve à mão. Um pode ter dois andares, o outro uma volta só. A letra é a mesma. Cada desenho é um glifo.\n\nNum projeto de identidade, às vezes é nesse detalhe que o nome ganha uma voz própria.',note:'II / A LETRA'},
+ {title:'De glifo a grifo',text:'Troque o L pelo R e o termo da tipografia vira uma criatura com cabeça de águia e corpo de leão.\n\nNa assinatura da Glifo, a asa sobe à esquerda e o bico se volta para a direita. Nas gravuras do Bestiário, dá para chegar mais perto e distinguir até as barbas de uma pena.',note:'III / O GRIFO'},
 ];
 
 export const services = [

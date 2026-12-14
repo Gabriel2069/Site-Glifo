@@ -16,7 +16,7 @@ test('TdV presents all supplied cover sheets and supports enlargement',async({pa
 });
 test('timed selection advances without moving focus and rests after manual use',async({page})=>{
  await page.goto('/');const scene=page.locator('.hero [data-griff]');await scene.scrollIntoViewIfNeeded();await page.mouse.move(0,0);await expect(scene).toHaveAttribute('data-auto-state','running');await expect(scene.getByRole('button',{name:'Emblema',exact:true})).toHaveAttribute('aria-pressed','true',{timeout:11000});
- await scene.getByRole('button',{name:'Constelação',exact:true}).click();await expect(scene.locator('[data-auto-toggle]')).toHaveCount(0);await expect(scene).toHaveAttribute('data-auto-state','paused');
+ await scene.getByRole('button',{name:'Emblema',exact:true}).click();await expect(scene.locator('[data-auto-toggle]')).toHaveCount(0);await expect(scene).toHaveAttribute('data-auto-state','paused');
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(page.locator('.hero [data-griff]')).toHaveAttribute('data-auto-state','paused');
 });
 test('brand document opens over the portfolio and closes after image viewer',async({page})=>{
@@ -72,7 +72,7 @@ test('reduced motion and narrow layout preserve the content',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:320,height:850});await page.goto('/');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('html')).toHaveClass(/motion-paused/);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('observatory changes representation with keyboard and interrupted input',async({page})=>{
- await page.goto('/');const scene=page.locator('.hero [data-griff]');const emblem=scene.getByRole('button',{name:'Emblema',exact:true});await emblem.focus();await emblem.press('Enter');await expect(emblem).toHaveAttribute('aria-pressed','true');await scene.getByRole('button',{name:'Constelação',exact:true}).click();await emblem.click();await expect(scene.locator('[data-scene-state]')).toHaveText('A FIGURA');await expect(scene.getByRole('button',{name:'Constelação',exact:true})).toHaveAttribute('aria-pressed','false');
+ await page.goto('/');const scene=page.locator('.hero [data-griff]');const emblem=scene.getByRole('button',{name:'Emblema',exact:true});await emblem.focus();await emblem.press('Enter');await expect(emblem).toHaveAttribute('aria-pressed','true');await emblem.click();await expect(emblem).toHaveAttribute('aria-pressed','false');await emblem.click();await expect(emblem).toHaveAttribute('aria-pressed','true');await expect(scene.locator('[data-scene-state]')).toHaveCount(0);
 });
 test('detail exploration works without pointer and with motion paused',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/trabalhos/glifo/');const slider=page.getByRole('slider',{name:'Ampliação do grifo'});await slider.focus();await slider.press('End');await expect(slider).toHaveValue('180');await expect(page.locator('[data-detail-value]')).toHaveText('1.8×');
@@ -84,7 +84,7 @@ test('archive can be dragged without triggering its chapter links',async({page})
  await page.goto('/trabalhos/glifo/');const track=page.locator('[data-archive-track]');await track.scrollIntoViewIfNeeded();const box=await track.boundingBox();if(!box)throw Error('Missing archive');const x=Math.min(box.width-30,box.width*.8),y=box.y+170;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x-240,y,{steps:12});await page.mouse.up();await expect.poll(()=>track.evaluate(el=>el.scrollLeft)).toBeGreaterThan(100);await expect(page).toHaveURL(/\/trabalhos\/glifo\/$/);
 });
 test('myth and archive remain readable when scripts are disabled',async({browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const page=await context.newPage();await page.goto('/');await expect(page.locator('.ensaio-capitulo')).toHaveCount(3);await expect(page.getByRole('heading',{name:'A mensagem toma forma'})).toBeVisible();await page.goto('/trabalhos/glifo/');await expect(page.locator('.archive-sheet')).toHaveCount(4);await expect(page.locator('.archive-sheet').first().getByRole('link')).toHaveAttribute('href','/trabalhos/glifo/#identidade');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await context.close();
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const page=await context.newPage();await page.goto('/');await expect(page.locator('.ensaio-capitulo')).toHaveCount(3);await expect(page.getByRole('heading',{name:'Duas formas de escrever um a'})).toBeVisible();await page.goto('/trabalhos/glifo/');await expect(page.locator('.archive-sheet')).toHaveCount(4);await expect(page.locator('.archive-sheet').first().getByRole('link')).toHaveAttribute('href','/trabalhos/glifo/#identidade');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await context.close();
 });
 test('system reduced motion restores whole prose and remains effective in the atelier',async({page})=>{
  await page.goto('/');await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('body')).toHaveClass(/motion-paused/);

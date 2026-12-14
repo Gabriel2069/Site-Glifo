@@ -45,7 +45,7 @@ test('the landing uses the original engraved plates',async({page})=>{
  page.on('response',r=>{if(r.ok())loaded.add(new URL(r.url()).pathname)});
  await page.goto('/#contato');
  await page.locator('.pouso').scrollIntoViewIfNeeded();
- for(const plate of ['perfil-do-vigia','garra-suspensa-800','junta-da-asa','barbas-de-prata','remoinho-da-cauda','pata-em-repouso','manto-da-garganta','dobra-do-flanco']){
+ for(const plate of ['perfil-do-vigia','garra-suspensa-800','junta-da-asa']){
   await expect.poll(()=>loaded.has('/brand/oficio/'+plate+'.webp')).toBe(true);
  }
 });

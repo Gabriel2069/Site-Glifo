@@ -109,3 +109,14 @@
  @keyframes fechar-caderno {to{transform:translateX(-9%) scale(.96);opacity:.68}}
  @keyframes abrir-caderno {from{clip-path:polygon(112% 0,112% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,112% 0,100% 100%,-12% 100%)}}
 }
+
+/* Navigation without a caption bar. Keep the touch targets larger than the strokes. */
+.impressao .impressao-campo .prova-seletor{width:fit-content;right:auto;gap:0;background:none}
+.impressao .prova-seletor::after{display:none}
+.impressao .prova-seletor button[data-vista]{width:48px;height:44px;padding:0}
+.impressao .prova-seletor button[data-vista]::before,.impressao .prova-seletor .tempo-cena{inset:50% 4px auto;width:auto}
+.impressao .prova-seletor button[aria-pressed=true]::before,.impressao .prova-seletor button:hover::before{background:#f9f5e59c}
+.hero .griff-scene[data-griff]{padding:0;aspect-ratio:1;height:auto}
+.hero .griff-scene .lens-assembly{position:absolute;inset:0;height:100%}
+.troca-grifo{position:absolute;inset:3%;z-index:5;cursor:pointer;border:0;background:none;border-radius:50%;touch-action:pan-y}
+.troca-grifo:focus-visible{outline:2px solid var(--lavender);outline-offset:3px}
