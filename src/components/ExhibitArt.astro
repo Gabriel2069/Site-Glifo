@@ -4,11 +4,11 @@ import type { Project } from '../data/site';
 interface Props { project:Project }
 const {project:p}=Astro.props;
 const pieces: Record<string, [string,string,string][]> = {
- 'christiano-tadeu':[['ct-web','/projects/christiano-home.webp','Site de Christiano Tadeu'],['ct-bolso','/projects/christiano-links.webp','Página de links do consultor']],
+ 'christiano-tadeu':[['ct-web','/provas/ct-site.webp','Site de Christiano Tadeu'],['ct-bolso','/provas/ct-links.webp','Página de links do consultor']],
  'tdv-editorial':[['tdv-folha','/acervo/gestos.webp','Estudos de fios de Tessitura do Vazio'],['tdv-capa',p.image,p.alt]],
- 'delfas-corpore':[['delfas-folha','/identities/delfas/manual-13.webp','Estudo de cor do manual'],['delfas-livro','/identities/delfas/manual-1.webp','Capa do manual da Delfas Corpore']],
+ 'delfas-corpore':[['delfas-folha','/provas/df-massagem.webp','Estudo de publicação da clínica'],['delfas-livro','/provas/df-capa.webp','Capa do catálogo da Delfas Corpore']],
  'acolher-comissao':[['acolher-poster','/identities/acolher/acolher-slide-1.webp','Apresentação ilustrada do Projeto Acolher'],['comissao-poster','/identities/acolher/comissao-slide-1.webp','Apresentação da Comissão Grão de Mostarda']],
- tadeon:[['tela-tadeon',p.image,p.alt]], orbit:[['tela-orbit',p.image,p.alt],['detalhe-acervo','/acervo/familia.webp','Aplicativos Orbit']],
+ tadeon:[['tela-tadeon',p.image,p.alt],['tela-personagem','/provas/tn-recursos.webp','Recursos da personagem no celular']], orbit:[['tela-orbit',p.image,p.alt],['detalhe-acervo','/provas/deck-painel.webp','O painel de música do Orbit Deck']],
  atrio:[['tela-atrio',p.image,p.alt],['detalhe-acervo','/acervo/atrio-tinta.webp','Assinatura horizontal do ÁTRIO']]
 };
 ---

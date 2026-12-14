@@ -175,3 +175,5 @@
  width:65%;left:5%;top:41%;transform:translateY(-50%) rotate(-6deg);border:1px solid #e1dddd5c;
 }
 .collection-panel[data-collection-project="atrio"] {--case-ink:#231425}
+.vitrine-tadeon .tela-tadeon{width:76%;left:5%}
+.vitrine-tadeon .tela-personagem{height:75%;width:auto;right:14%;bottom:4%;rotate:6deg;object-fit:contain}

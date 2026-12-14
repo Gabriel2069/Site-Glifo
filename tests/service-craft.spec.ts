@@ -5,7 +5,7 @@ test('services reveal one complete offer, keep keyboard focus and link to real w
  await expect(summaries).toHaveCount(6);await summaries.nth(1).click();
  await expect(summaries.nth(1)).toHaveAttribute('aria-expanded','true');await expect(summaries.nth(0)).toHaveAttribute('aria-expanded','false');
  const chosen=section.locator('details.is-current');await expect(chosen.getByRole('link',{name:'Explorar o projeto'})).toHaveAttribute('href','/trabalhos/christiano-tadeu/');
- await expect(chosen.locator('.service-example-art>img.peca-central')).toHaveAttribute('src','/projects/christiano-home.webp');
+ await expect(chosen.locator('.service-example-art>img.peca-central')).toHaveAttribute('src','/provas/ct-site.webp');
  await expect(chosen.getByRole('link',{name:'Conversar sobre este serviço'})).toHaveAttribute('href',/^https:\/\/wa.me\/5562983010176\?text=/);
  await summaries.nth(1).focus();await page.keyboard.press('ArrowDown');await expect(summaries.nth(2)).toBeFocused();await page.keyboard.press('Enter');await expect(summaries.nth(2)).toHaveAttribute('aria-expanded','true');
  await summaries.nth(4).click();await summaries.nth(0).click();await page.emulateMedia({reducedMotion:'reduce'});

@@ -3,11 +3,11 @@ import {projects} from '../data/site';
 import Icon from './Icon.astro';
 const set=[
  ['glifo','/brand/oficio/mesa-do-atelie-800.webp'],
- ['tdv-editorial','/acervo/urdidura.webp'],
- ['delfas-corpore','/identities/delfas/manual-1.webp'],
- ['orbit','/acervo/orbit.webp'],
- ['christiano-tadeu','/projects/christiano-home.webp'],
- ['tadeon','/projects/tadeon.webp'],
+ ['tdv-editorial','/projects/tdv-cover.webp'],
+ ['delfas-corpore','/provas/df-ondas.webp'],
+ ['orbit','/provas/orbit-hoje.webp'],
+ ['christiano-tadeu','/provas/ct-site.webp'],
+ ['tadeon','/provas/tn-entrada.webp'],
  ['atrio','/acervo/atrio.webp']
 ].map(([slug,src])=>({project:projects.find(p=>p.slug===slug)!,src}));
 ---

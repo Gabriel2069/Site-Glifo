@@ -92,3 +92,7 @@ Almendra e as novas famílias dos projetos são locais e acompanhadas das licen�
 A página de links atende em `/links/`, `/bio/` e `/redirecionamento/`. O endereço anterior de NexOS redireciona para `/trabalhos/orbit/`. O serviço de impressão 3D leva a `/trabalhos/glifo/#impressao-3d`. As três peças são simulações dos modelos STL do SIV Integral 04.
 
 As imagens de `public/acervo/` usam o manual v3 da Comissão e do Acolher, o kit do ÁTRIO revisão 03, Orbit Midnight Crivo 06 e Fio~Mestre 1.3. O trabalho social fica fora da seleção comercial e das ofertas de serviço.
+
+### Atualização das telas do Orbit
+
+A lista em `src/components/OrbitGallery.astro` associa cada aplicativo a um símbolo, captura, descrição e crédito. Substitua a captura WebP em `public/provas/` e atualize o crédito e a descrição correspondentes. Mantenha a indicação de arquivo apenas nas versões antigas. Atualize a expectativa de origem em `tests/acervo.spec.ts` quando chegarem as telas nativas. Confira a visualização ampliada e a navegação por teclado em celular e desktop.

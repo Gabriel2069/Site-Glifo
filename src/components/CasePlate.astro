@@ -6,12 +6,12 @@ interface Props { project:Project }
 const {project}=Astro.props;
 const proofs:Record<string,{src:string;label:string;tone:string}>={
  glifo:{src:'/brand/oficio/matriz-latao.webp',label:'O grifo em baixo-relevo',tone:'#66523c'},
- 'christiano-tadeu':{src:'/projects/christiano-home.webp',label:'A marca no site do consultor',tone:'#264a6d'},
- 'delfas-corpore':{src:'/identities/delfas/manual-13.webp',label:'As oito cores da Delfas Corpore',tone:'#684c60'},
- 'tdv-editorial':{src:'/acervo/sinais.webp',label:'Sinais da Malha',tone:'#615f50'},
+ 'christiano-tadeu':{src:'/provas/ct-site.webp',label:'A marca no site do consultor',tone:'#264a6d'},
+ 'delfas-corpore':{src:'/provas/df-ondas.webp',label:'As ondas da Delfas Corpore',tone:'#684c60'},
+ 'tdv-editorial':{src:'/projects/tdv-opening.webp',label:'Uma abertura dos livros',tone:'#615f50'},
  'acolher-comissao':{src:'/identities/acolher/acolher-slide-1.webp',label:'Uma página do Projeto Acolher',tone:'#ab6847'},
- tadeon:{src:project.image,label:'Detalhe da interface de Tadeon Nexus',tone:'#49433b'},
- orbit:{src:'/acervo/familia.webp',label:'Os aplicativos do Orbit',tone:'#315174'},
+ tadeon:{src:'/provas/tn-pessoa.webp',label:'Ficha no celular',tone:'#49433b'},
+ orbit:{src:'/provas/deck-painel.webp',label:'O painel do Orbit Deck',tone:'#315174'},
  atrio:{src:'/acervo/membranas.webp',label:'Membranas do ÁTRIO',tone:'#543447'}
 };
 const proof=proofs[project.slug];

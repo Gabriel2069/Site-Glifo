@@ -49,11 +49,12 @@ export const identities: IdentityBoard[] = [
       {title: "O bestiário", copy: "O bico, a garra e as penas ganharam gravuras próprias. A asa também aparece nos cantos das capas."}
     ],
     materials: [
-      {image: "/brand/oficio/portfolio.webp", title: "Abertura de portfólio", caption: "O recorte da asa ocupa o campo petróleo ao lado da assinatura."},
-      {image: "/brand/oficio/apresentacao.webp", title: "Direção visual", caption: "O campo violeta recebe um detalhe ampliado da cauda."},
-      {image: "/brand/oficio/lamina.webp", title: "Lâmina do bestiário", caption: "O Perfil do Vigia abre o estudo em prata e lunar."},
-      {image: "/acervo/placa.webp", title: "Placa de bancada", caption: "Simulação da assinatura em relevo."},
-      {image: "/acervo/matriz.webp", title: "Matriz de selar", caption: "Estudo em 3D do desenho circular da matriz."}
+      {image: "/provas/gl-grifo.webp", title: "Glifo e o grifo", caption: "A capa da série sobre o mascote."},
+      {image: "/provas/gl-letra.webp", title: "Uma letra", caption: "Os dois nomes lado a lado."},
+      {image: "/provas/gl-olho.webp", title: "Estampa", caption: "O olho do grifo se repete no tecido."},
+      {image: "/provas/gl-caderno.webp", title: "O estúdio", caption: "Capa da série de serviços."},
+      {image: "/provas/gl-editorial.webp", title: "Livros e apresentações", caption: "A página aberta como ponto de partida."},
+      {image: "/provas/gl-impressao.webp", title: "Impressão 3D", caption: "Uma aplicação do emblema em relevo."}
     ]
   },
   {
@@ -65,11 +66,7 @@ export const identities: IdentityBoard[] = [
     hero: "/identities/ct/logo-dark.webp",
     intro: "O nome de Christiano e o desenho do caminhão aparecem no site, nas publicações e nos materiais de atendimento.",
     marks: [
-      {
-        image: "/identities/ct/logo-light.webp",
-        title: "Assinatura sobre claro",
-        caption: "Nome, descritor e frase de assinatura na versão para fundo claro."
-      },
+      {image: "/identities/ct/logo-light.webp", title: "Assinatura sobre claro", caption: "Nome, descritor e frase de assinatura na versão para fundo claro."},
       {
         image: "/identities/ct/logo-dark.webp",
         title: "Assinatura sobre escuro",
@@ -112,17 +109,13 @@ export const identities: IdentityBoard[] = [
       }
     ],
     materials: [
-      {image: "/projects/christiano-home.webp", title: "O site completo", caption: "Apresentação pública do atendimento, das operações e das famílias de caminhões."},
-      {image: "/identities/ct/media-1.webp", title: "Capas para destaques", caption: "Estudos de mídia extraídos do catálogo de revisão do kit."},
-      {
-        image: "/identities/ct/media-2.webp",
-        title: "Perguntas antes da compra",
-        caption: "A mesma mensagem adaptada a formatos diferentes. Peças apresentadas como estudos do kit."
-      },
-      {image: "/identities/ct/media-3.webp", title: "Sequência de diagnóstico", caption: "O conteúdo acompanha a coleta das informações da operação."},
-      {image: "/identities/ct/manual-1.webp", title: "Manual de identidade", caption: "Documento que reúne a estratégia e os critérios visuais e verbais da marca."},
-      {image: "/identities/ct/editorial-1.webp", title: "Guia editorial", caption: "Organização da linguagem e dos textos de comunicação."},
-      {image: "/identities/ct/organization-1.webp", title: "Instagram e WhatsApp", caption: "Orientações de organização dos canais e da presença comercial."}
+      {image: "/provas/ct-perfil.webp", title: "Perfil profissional", caption: "A assinatura no centro de um campo de círculos."},
+      {image: "/provas/ct-formatos.webp", title: "Campanha", caption: "Uma sequência de publicações para redes sociais."},
+      {image: "/provas/ct-guias.webp", title: "Guia de compra", caption: "Perguntas sobre a escolha e a manutenção do caminhão."},
+      {image: "/provas/ct-cores.webp", title: "Cores da marca", caption: "As cores de base e os destaques do manual."},
+      {image: "/provas/ct-perguntas.webp", title: "Antes da compra", caption: "Capa de uma série de perguntas para o comprador."},
+      {image: "/provas/ct-rodoviario.webp", title: "Linha Meteor", caption: "A fotografia do caminhão abre a publicação."},
+      {image: "/provas/ct-links.webp", title: "Canais de atendimento", caption: "Os contatos e as fichas técnicas na página de links."}
     ]
   },
   {
@@ -173,13 +166,12 @@ export const identities: IdentityBoard[] = [
       }
     ],
     materials: [
-      {image: "/acervo/arden.webp", title: "Mundo de Arden", caption: "Capa em azul e bronze."},
-      {image: "/acervo/regras.webp", title: "Livro de Regras", caption: "O disco sobre fundo vermelho."},
-      {image: "/acervo/letras.webp", title: "Urdidura Display", caption: "A letra desenhada para os títulos da coleção."},
-      {image: "/acervo/instrumentos.webp", title: "Instrumentos", caption: "Estudos de trama e volume."},
-      {image: "/acervo/livros.webp", title: "Seis direções de composição", caption: "Capas e páginas de consulta do Fio~Mestre."},
-      {image: "/acervo/sinais.webp", title: "Sinais da Malha", caption: "Fio, Malha e Véu abrem a sequência de desenhos."},
-      {image: "/acervo/gestos.webp", title: "O movimento da linha", caption: "A curva se dobra, se cruza e volta a se abrir."}
+      {image: "/identities/tdv/collection-1.webp", title: "Os livros de Tessitura", caption: "As três capas originais do núcleo da coleção."},
+      {image: "/projects/tdv-opening.webp", title: "Abertura", caption: "O título ocupa o centro da página."},
+      {image: "/acervo/letras.webp", title: "Urdidura Display", caption: "O desenho das letras de título."},
+      {image: "/acervo/instrumentos.webp", title: "Tramas em volume", caption: "A linha dá uma volta sobre si mesma."},
+      {image: "/acervo/sinais.webp", title: "Sinais da Malha", caption: "Os sinais que acompanham a leitura e a consulta."},
+      {image: "/acervo/gestos.webp", title: "Gestos", caption: "Curvas, desvios e cruzamentos do fio."}
     ]
   },
   {
@@ -190,8 +182,8 @@ export const identities: IdentityBoard[] = [
     subtitle: "Orbit Midnight",
     intro: "O anel inclinado identifica o Orbit. Nos outros seis ícones, a pista em comum é a pequena interrupção no traço.",
     marks: [
-      {image: "/acervo/orbit.webp", title: "Orbit", caption: "A órbita atravessa o círculo em diagonal."},
-      {image: "/acervo/barra.webp", title: "Em uma cor", caption: "As aberturas nos contornos ajudam a distinguir os ícones em tamanho pequeno."}
+      {image: "/acervo/orbit.webp", title: "Orbit", caption: "O anel interrompe o círculo em diagonal."},
+      {image: "/acervo/barra.webp", title: "Na barra de menus", caption: "O espaço entre as linhas identifica cada desenho."}
     ],
     hero: "/acervo/orbit.webp",
     colors: [
@@ -207,9 +199,9 @@ export const identities: IdentityBoard[] = [
       {title: "Um conjunto", copy: "As curvas e as pontas arredondadas aproximam símbolos de proporções bem diferentes."}
     ],
     materials: [
-      {image: "/acervo/familia.webp", title: "Aplicativos para Mac", caption: "Deck, Dock e Peak na primeira fileira. Click, Sleek e Link na segunda."},
-      {image: "/acervo/barra.webp", title: "Em uma cor", caption: "As aberturas nos contornos ajudam a distinguir os ícones em tamanho pequeno."},
-      {image: "/acervo/crivo.webp", title: "Os sete símbolos", caption: "A mesma família em azul metálico, em uma cor e na escala da barra de menus."}
+      {image: "/provas/deck-atalhos.webp", title: "Atalhos do Deck", caption: "Os blocos coloridos dividem a área de comandos."},
+      {image: "/provas/orbit-claro.webp", title: "Aparência clara", caption: "O azul continua indicando a seleção sobre o fundo claro."},
+      {image: "/acervo/crivo.webp", title: "A família completa", caption: "Os sete ícones em azul, em uma cor e em miniatura."}
     ]
   },
   {
@@ -218,10 +210,10 @@ export const identities: IdentityBoard[] = [
     caseSlug: "atrio",
     name: "ÁTRIO",
     subtitle: "Arquitetura Viva",
-    intro: "A letra inicial forma um arco. A estrela e as membranas que nascem desse desenho reaparecem nos documentos e na tela.",
+    intro: "A letra A é também um arco. Olhando para as duas curvas junto à base, dá para reconhecer um coração de cabeça para baixo.",
     marks: [
-      {image: "/acervo/atrio.webp", title: "Assinatura vertical", caption: "A estrela ocupa o vão central do A."},
-      {image: "/acervo/atrio-tinta.webp", title: "Assinatura horizontal", caption: "O símbolo ao lado do nome em tinta berinjela sobre fundo osso."}
+      {image: "/provas/at-atrio.svg", title: "Símbolo", caption: "No centro do A, uma estrela de quatro pontas."},
+      {image: "/acervo/atrio-tinta.webp", title: "Em uma cor", caption: "Assinatura em berinjela sobre fundo osso."}
     ],
     hero: "/acervo/atrio.webp",
     colors: [
@@ -237,14 +229,15 @@ export const identities: IdentityBoard[] = [
       {name: "Sistema", family: "system-ui", weight: 400, sample: "Mesa de trabalho", role: "Textos de interface e navegação."}
     ],
     language: [
-      {title: "Ápice", copy: "As duas laterais do A se encontram em uma ponta."},
+      {title: "Um coração invertido", copy: "A ponta de cima pertence ao A. As duas curvas junto à base completam o coração de cabeça para baixo."},
       {title: "Estrela", copy: "Quatro pontas marcam o centro do arco e as divisões de página."},
       {title: "Membranas", copy: "Linhas muito próximas desenham uma superfície que parece transparente."}
     ],
     materials: [
-      {image: "/acervo/entrada.webp", title: "Mesa de trabalho", caption: "A abertura escura dá lugar à área clara de consulta."},
-      {image: "/acervo/atrio-tinta.webp", title: "Assinatura horizontal", caption: "O símbolo ao lado do nome em tinta berinjela sobre fundo osso."},
-      {image: "/acervo/membranas.webp", title: "Células da membrana", caption: "Quatro variações de cor para uma trama de linhas finas."}
+      {image: "/acervo/entrada.webp", title: "A entrada do arquivo", caption: "A área de consulta começa logo abaixo da abertura."},
+      {image: "/acervo/membranas.webp", title: "Quatro membranas", caption: "A mesma célula nas cores do sistema."},
+      {image: "/provas/at-filamento.svg", title: "Confluência", caption: "Linhas que se encontram no caminho."},
+      {image: "/provas/at-orbita.svg", title: "Órbita inclinada", caption: "Um arco para envolver o assunto da página."}
     ]
   },
   {
@@ -254,7 +247,7 @@ export const identities: IdentityBoard[] = [
     theme: "delfas",
     caseSlug: "delfas-corpore",
     hero: "/identities/delfas/wordmark.webp",
-    intro: "A figura em movimento e o nome da clínica foram preservados. Estrelas e curvas em champanhe se destacam sobre o roxo.",
+    intro: "O perfil dourado acompanha o nome da clínica. As aplicações reunidas aqui são estudos para o catálogo, as embalagens e as redes da Delfas.",
     marks: [
       {image: "/identities/delfas/wordmark.webp", title: "O nome preservado", caption: "Desenho das letras no manual, extraído sem redesenho."},
       {
@@ -292,11 +285,12 @@ export const identities: IdentityBoard[] = [
       }
     ],
     materials: [
-      {image: "/identities/delfas/manual-11.webp", title: "Composições da marca", caption: "Aplicação apresentada no manual consolidado."},
-      {image: "/identities/delfas/manual-13.webp", title: "As oito cores", caption: "Paleta e papéis definidos."},
-      {image: "/identities/delfas/manual-16.webp", title: "Estrelas, glitter e curvas", caption: "O repertório de elementos da identidade."},
-      {image: "/identities/delfas/editorial-1.webp", title: "Guia editorial", caption: "Organização da linguagem e dos textos."},
-      {image: "/identities/delfas/canais-1.webp", title: "Instagram e WhatsApp", caption: "Orientações para os canais de comunicação."}
+      {image: "/provas/df-capa.webp", title: "Catálogo", caption: "O gesto das mãos em dourado sobre ameixa."},
+      {image: "/provas/df-facial.webp", title: "Cuidados faciais", caption: "Os pequenos símbolos ajudam a consultar o catálogo."},
+      {image: "/provas/df-massagem.webp", title: "Massagens", caption: "Um estudo de publicação para a clínica."},
+      {image: "/provas/df-etiqueta.webp", title: "Etiqueta", caption: "A assinatura em formato circular."},
+      {image: "/provas/df-faixa.webp", title: "Faixa digital", caption: "Um recorte das ondas em duas cores."},
+      {image: "/provas/df-manifesto.webp", title: "Capa de apresentação", caption: "O filete dourado acompanha o nome."}
     ]
   },
   {
@@ -324,10 +318,7 @@ export const identities: IdentityBoard[] = [
         title: "Uma voz da Comissão",
         copy: "A Tan Nimbus marca títulos curtos nas aplicações. A Raleway organiza a informação e evita que a expressão decorativa ocupe toda a leitura."
       },
-      {
-        title: "A relação com o Acolher",
-        copy: "No material de formação, o selo da Comissão vem primeiro. No convite para o encontro, o destaque é do Acolher."
-      }
+      {title: "A relação com o Acolher", copy: "No material de formação, o selo da Comissão vem primeiro. No convite para o encontro, o destaque é do Acolher."}
     ],
     materials: [
       {image: "/identities/acolher/comissao-slide-1.webp", title: "Apresentação institucional", caption: "Abertura de uma apresentação da Comissão."},
@@ -358,10 +349,7 @@ export const identities: IdentityBoard[] = [
         title: "O desenho da capa",
         copy: "As mãos e o coração voltam como ilustrações nas páginas internas. Os horários e as instruções ficam em blocos de texto separados."
       },
-      {
-        title: "Uma voz própria",
-        copy: "A Leckerli One fica nos títulos e a Marykate nas notas curtas. Para horários e instruções, usamos a Raleway."
-      },
+      {title: "Uma voz própria", copy: "A Leckerli One fica nos títulos e a Marykate nas notas curtas. Para horários e instruções, usamos a Raleway."},
       {
         title: "Do convite à orientação",
         copy: "A apresentação acompanha a conversa da reunião. Para consultar as tarefas de cada equipe depois, os voluntários têm um guia."
@@ -420,15 +408,15 @@ export const identityEssences: Record<string,{title:string;copy:string;traits:st
   },
   'orbit': {
     title: "Abertos por um detalhe.",
-    copy: "O contorno quase se fecha. Esse pequeno intervalo se repete nos sete desenhos, da órbita ao monitor.",
+    copy: "Um pequeno intervalo interrompe o contorno dos sete ícones. No mouse do Click, ele aparece na lateral. No Link, entre os elos.",
     traits: ["Anel", "Abertura", "Curva"],
     word: "Hoje",
     note: "O calendário ao lado das tarefas."
   },
   'atrio': {
-    title: "Uma entrada para o arquivo.",
-    copy: "A curva do símbolo se repete nos cantos, nas molduras e nos pequenos divisores que separam trechos de um documento.",
-    traits: ["Arco", "Estrela", "Membrana"],
+    title: "A letra, o arco e o coração.",
+    copy: "Uma mesma linha desenha a entrada do arquivo e o contorno de um coração invertido. A estrela aparece no espaço entre as curvas.",
+    traits: ["Abertura", "Coração", "Estrela"],
     word: "Átrio",
     note: "Uma passagem entre documentos."
   }

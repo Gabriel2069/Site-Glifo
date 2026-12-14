@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+const screens=[
+ ['orbit','Orbit','orbit-claro','Agenda, tarefas e projetos no navegador. A tela Agora reúne os compromissos do dia.','Demonstração · Agora'],
+ ['deck','Deck','deck','No computador você escolhe o que o celular vai mostrar. Cada bloco pode virar um atalho, um relógio ou um controle de música.','Demonstração · Ajustes'],
+ ['link','Link','link','O controle do Link fica no painel do Deck. É ali que se pede para compartilhar o mouse e o teclado com o celular.','Prévia local · Controle desligado'],
+ ['dock','Dock','dock-previas','Ao passar o ponteiro pelo Dock, as janelas abertas aparecem lado a lado.','Arquivo do DockDoor · Prévia de janelas'],
+ ['click','Click','click-gestos','Um gesto no mouse pode mudar o zoom, girar a página ou acionar um atalho do teclado.','Arquivo do MagicClick · Ajustes de gestos'],
+ ['peak','Peak','peak-musica','A faixa em reprodução e os controles de áudio ocupam o espaço em volta da câmera do Mac.','Arquivo do Sapphire · Demonstração de música'],
+ ['sleek','Sleek','sleek-painel','No menu do Mac, quatro mostradores resumem o uso do processador, da memória, do disco e da bateria.','Arquivo do Mac Clean · Monitor de recursos']
+];
+---
+<section class="orbit-suite section wrap" aria-labelledby="suite-title">
+ <header>
+  <div><p class="eyebrow">Orbit Midnight</p><h2 id="suite-title">Uma família de<br/><em>sete símbolos.</em></h2></div>
+  <p>Escolha um ícone para conhecer a ferramenta. As imagens de arquivo mostram os aplicativos que deram origem às versões para Mac, antes da mudança de identidade.</p>
+ </header>
+ <div class="orbit-apps">
+  <nav aria-label="Telas da família Orbit">
+   {screens.map(([slug,name])=><a href={`#tela-${slug}`}><img src={`/provas/${slug}.svg`} width="64" height="64" alt="" loading="lazy"/><span>{name}</span></a>)}
+  </nav>
+  {screens.map(([slug,name,file,copy,credit])=><figure id={`tela-${slug}`}>
+    <button type="button" class="identity-image-trigger" data-board-image={`/provas/${file}.webp`} data-board-caption={`${name} · ${credit}`} aria-label={`Ampliar a tela de ${name}`}>
+     <img src={`/provas/${file}.webp`} alt={credit} loading="lazy" width="1440" height="900"/>
+     <span class="image-expand" aria-hidden="true"><Icon name="arrow"/></span>
+    </button>
+    <figcaption><h3>{name==='Orbit'?name:`Orbit ${name}`}</h3><p>{copy}</p><small>{credit}</small></figcaption>
+  </figure>)}
+ </div>
+</section>
+<script>
+ const suite=document.querySelector<HTMLElement>('.orbit-apps');
+ if(suite){
+  const nav=suite.querySelector('nav')!;
+  const tabs=Array.from(nav.querySelectorAll('a'));
+  const panes=Array.from(suite.querySelectorAll('figure'));
+  function choose(i:number){
+   tabs.forEach((link,n)=>{
+    link.setAttribute('aria-selected',String(i===n));
+    link.tabIndex=i===n?0:-1;
+    panes[n].hidden=i!==n;
+   });
+  }
+  nav.setAttribute('role','tablist');
+  tabs.forEach((link,i)=>{
+   link.id='app-'+i;
+   link.setAttribute('role','tab');
+   link.setAttribute('aria-controls',panes[i].id);
+   panes[i].setAttribute('role','tabpanel');
+   panes[i].setAttribute('aria-labelledby',link.id);
+   link.addEventListener('click',e=>{e.preventDefault();choose(i)});
+   link.addEventListener('keydown',e=>{
+    const dest:Record<string,number>={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1,Enter:i,' ':i};
+    if(!(e.key in dest))return;
+    e.preventDefault();
+    const k=(dest[e.key]+tabs.length)%tabs.length;
+    choose(k);tabs[k].focus({preventScroll:true});
+   });
+  });
+  choose(Math.max(0,panes.findIndex(el=>'#'+el.id===location.hash)));
+ }
+</script>
+<style>
+.orbit-suite header{display:grid;align-items:end;grid-template-columns:1.65fr 1fr;gap:3rem;margin-bottom:3rem}
+.orbit-suite header>p,.orbit-apps p{font:400 clamp(14px,1.12vw,18px)/1.75 var(--sans);color:var(--muted);max-width:45ch}
+.orbit-suite h2{font-size:clamp(3rem,6vw,7rem);line-height:1}
+.orbit-apps{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 23% 33%,#355783 0,transparent 50%),linear-gradient(135deg,#121d30,#080e18);border:1px solid #a8d1ff40}
+.orbit-apps:before,.orbit-apps:after{content:'';position:absolute;inset:11% -25% 10%;border:1px solid #a8d1ff26;border-radius:50%;rotate:-26deg;z-index:-1}
+.orbit-apps:after{inset:17% -25% 16%}
+nav{display:grid;grid-template-columns:repeat(7,1fr);padding:0 5%;border-bottom:1px solid #b9cdeb36;background:#08102175}
+nav a{min-width:0;text-align:center;padding:20px 0;border-bottom:2px solid transparent;color:#cbd7ea;font:600 clamp(11px,.92vw,15px)/1.6 var(--sans)}
+nav img{width:clamp(42px,5.3vw,82px);max-width:100%;height:auto;display:block;margin:auto}
+nav a:is([aria-selected=true],:hover,:focus-visible){color:white;background:linear-gradient(transparent,#6199f42e);border-color:#a8d1ff}
+figure:not([hidden]){display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:5%;align-items:center;padding:5%;margin:0;scroll-margin-top:6rem}
+button{position:relative;width:100%;aspect-ratio:1.58;display:grid;place-items:center;cursor:zoom-in;background:none;padding:0;border:0}
+button img{position:absolute;max-height:100%;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 16px #0005)}
+h3{font-size:clamp(2.4rem,4vw,5.5rem);line-height:1;margin:0 0 1.25rem}
+small{display:block;border-top:1px solid #a8d1ff42;margin-top:1.5rem;padding-top:1rem;color:#a8d1ff;font:500 12px/1.6 var(--sans)}
+@media(max-width:800px){.orbit-suite header,figure:not([hidden]){grid-template-columns:1fr;gap:1.5rem}figure:not([hidden]){padding:6% 5%}nav{padding:0 2%}nav a{font-size:clamp(9px,2.5vw,13px);padding:12px 0}figcaption{min-height:210px}button{aspect-ratio:1.34}}
+@media(prefers-reduced-motion:no-preference){nav img{transition:transform .38s var(--ease)}nav a:is(:hover,:focus-visible,[aria-selected=true]) img{transform:translateY(-5%) scale(1.12)}figure:not([hidden]){animation:abrir-tela .46s var(--ease) both}}
+@keyframes abrir-tela{from{opacity:0;transform:translateY(12px)}}
+</style>
