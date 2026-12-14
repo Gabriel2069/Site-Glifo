@@ -169,9 +169,9 @@
 .vitrine-atrio {background:linear-gradient(135deg,#50283c 0 39%,#1b3635 39%)}
 .vitrine-orbit {background:linear-gradient(35deg,#142236 0 57%,#355882 57%)}
 .vitrine-pecas:is(.vitrine-atrio,.vitrine-orbit) .detalhe-acervo {
- width:40%;bottom:5%;right:11%;transform:rotate(7deg);border:1px solid #f2e6cd52;
+ width:37%;bottom:6%;right:12%;transform:rotate(7deg);border:1px solid #f2e6cd52;
 }
 .vitrine-pecas:is(.vitrine-atrio,.vitrine-orbit) img:first-of-type {
- width:68%;left:6%;top:41%;transform:translateY(-50%) rotate(-6deg);border:1px solid #e1dddd5c;
+ width:65%;left:5%;top:41%;transform:translateY(-50%) rotate(-6deg);border:1px solid #e1dddd5c;
 }
 .collection-panel[data-collection-project="atrio"] {--case-ink:#231425}

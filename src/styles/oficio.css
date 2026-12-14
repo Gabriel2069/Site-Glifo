@@ -125,7 +125,7 @@
 .ct-web { width:73%;top:10%;left:4%;transform:rotate(-5deg) }
 .ct-bolso { width:39%;right:3%;bottom:8%;transform:rotate(5deg) }
 .mostra-tdv { background:#b1a997 }
-.tdv-capa { width:39%; left:13%;top:12%;transform:rotate(-9deg);border:1px solid #4a4541 }
+.tdv-capa { width:36%; max-height:84%; object-fit:contain; left:12%;top:8%;transform:rotate(-9deg);border:1px solid #4a4541 }
 .tdv-folha { width:39%;right:10%;top:8%;transform:rotate(8deg) }
 .editorial-home .brand-documents { background:var(--light); color:var(--night) }
 .editorial-home .brand-documents .section-heading :is(.eyebrow,h2,.section-description) { color:var(--night) }

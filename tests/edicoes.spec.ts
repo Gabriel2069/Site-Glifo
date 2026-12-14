@@ -38,7 +38,7 @@ test('each identity has its own chapter navigation',async({page})=>{
  }
 });
 
-test('the chapter artwork loads for all seven cases',async({page})=>{
+test('the chapter artwork loads for all eight cases',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const slug of ['glifo','christiano-tadeu','tdv-editorial','delfas-corpore','acolher-comissao','orbit','atrio','tadeon']){
   await page.goto('/trabalhos/'+slug+'/');

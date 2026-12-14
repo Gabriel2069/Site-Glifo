@@ -37,4 +37,9 @@ test('atalhos, links antigos e registro da participação social', async ({ page
   await page.goto('/trabalhos/acolher-comissao/');
   await expect(page.locator('.case-project-details')).toContainText('voluntária');
   await expect(page.locator('.case-end,.case-related')).toHaveCount(0);
+  for (const path of ['/trabalhos/acolher-comissao/', '/identidades/acolher/', '/identidades/comissao/']) {
+    await page.goto(path);
+    await expect(page.locator('.footer-contact')).toContainText('Participação voluntária');
+    await expect(page.locator('.site-footer a[href*="wa.me"]')).toHaveCount(0);
+  }
 });
