@@ -1,11 +1,11 @@
 // Native horizontal shelves keep reading and touch scrolling under browser control.
 export const phoneLayout=matchMedia('(max-width:760px)');
-export function keepSelectedTabVisible(tab:HTMLElement){
+export function keepSelectedTabVisible(tab:HTMLElement,behavior:ScrollBehavior='instant'){
  if(!phoneLayout.matches)return;
  const track=tab.parentElement;if(!track)return;
  const item=tab.getBoundingClientRect(),bounds=track.getBoundingClientRect();
  if(item.left<bounds.left||item.right>bounds.right){
-  track.scrollTo({left:track.scrollLeft+item.left-bounds.left-(bounds.width-item.width)/2,behavior:'instant'});
+  track.scrollTo({left:track.scrollLeft+item.left-bounds.left-(bounds.width-item.width)/2,behavior});
  }
 }
 export function initMobileShelves(isPaused:()=>boolean){

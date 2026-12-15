@@ -33,16 +33,37 @@
  .impressao .matriz-examinar {bottom:7%}
 }
 @media(max-width:760px){
- .impressao .impressao-campo[data-prova] {padding-top:clamp(340px,96vw,510px)}
+ /* Reserve the title and action before sizing the moving print. The small
+    viewport stays constant while the browser toolbar slides in and out. */
+ .impressao {padding-top:72px}
+ .impressao .impressao-campo[data-prova] {
+  --altura-prova:clamp(248px,min(100vw,100svh - 224px - 27.4vw),510px);
+  padding-top:var(--altura-prova)
+ }
+ .impressao .cena-folha::after {
+  background:linear-gradient(to bottom,#09132166,transparent 50px),
+   linear-gradient(to bottom,transparent calc(var(--altura-prova) * .75),var(--papel) var(--altura-prova))
+ }
+ [data-folha=simbolo] {--papel:var(--night)}
+ [data-folha=matriz] {--papel:var(--blue)}
+ [data-folha=mesa] {--papel:#30223d}
+ [data-folha=gravura] {--papel:var(--purple)}
+ .impressao .impressao-campo[data-prova=gravura] .impressao-garra {
+  width:min(104%,calc(var(--altura-prova) * 1.1));right:-9%;top:3%
+ }
  .impressao .prova-seletor {left:6%;right:6%;justify-content:space-between;gap:8px;width:auto;top:7px}
  .impressao .prova-seletor button {font-size:11px;text-shadow:0 1px 5px #000}
  .impressao .prova-seletor::after {content:'';position:absolute;inset:-8px -8vw -25px;background:linear-gradient(#091321ef,transparent);z-index:-1;pointer-events:none}
- .instrumento {top:clamp(182px,48vw,252px);left:50%;width:clamp(278px,83vw,455px)}
+ .instrumento {top:calc(var(--altura-prova) * .47);left:50%;width:calc(var(--altura-prova) * .78)}
  .tecido {background-image:linear-gradient(0deg,#091321 0%,#091321de 31%,#09132122 85%),url('/brand/inscricao/seda.webp')}
- .impressao .matriz-examinar {top:clamp(285px,79vw,436px);font-size:10px}
+ .impressao .matriz-examinar {top:calc(var(--altura-prova) - 56px);min-height:44px;font-size:10px}
  .impressao .impressao-campo[data-prova] .impressao-rodape {width:100%}
  .impressao .impressao-campo[data-prova] h1 {font-size:clamp(54px,16.5vw,106px)}
- .impressao .cena-folha .matriz-cena,.impressao .cena-folha .mesa-cena {height:clamp(338px,97vw,515px)}
+ .impressao .cena-folha .matriz-cena,.impressao .cena-folha .mesa-cena {height:var(--altura-prova)}
+ .editorial-home .process-panel .folha-processo {
+  grid-template: minmax(0,1fr) / minmax(0,1fr);height:clamp(200px,57vw,270px)
+ }
+ .editorial-home .folha-processo img {transform:rotate(-4deg);height:83%;min-height:0}
 }
 @media(min-width:761px){
  .instrumento {left:74%;width:min(45vw,73svh,800px)}
@@ -102,7 +123,7 @@
  .work-directory .work-intro-copy>p:not(.eyebrow){max-width:38ch}
 }
 .collection-panel>a {position:relative;overflow:hidden}
-.collection-panel>a .anterior {position:absolute;inset:0;min-height:0;height:100%;z-index:1;pointer-events:none;clip-path:inset(0% 0% 0% 0%)}
+.collection-panel>a .vitrine-pecas.selected-print.anterior {position:absolute;inset:0;min-height:0;height:100%;z-index:1;pointer-events:none;clip-path:inset(0% 0% 0% 0%)}
 @media(prefers-reduced-motion:no-preference){
  ::view-transition-old(root){animation:fechar-caderno .62s cubic-bezier(.65,0,.24,1) both;mix-blend-mode:normal}
  ::view-transition-new(root){animation:abrir-caderno .72s cubic-bezier(.65,0,.24,1) both;mix-blend-mode:normal}
@@ -120,3 +141,20 @@
 .hero .griff-scene .lens-assembly{position:absolute;inset:0;height:100%}
 .troca-grifo{position:absolute;inset:3%;z-index:5;cursor:pointer;border:0;background:none;border-radius:50%;touch-action:pan-y}
 .troca-grifo:focus-visible{outline:2px solid var(--lavender);outline-offset:3px}
+
+/* The six projects and the three steps share their own footprint on phones.
+   Hidden panels contribute intrinsic height only. Keep the no-script flow. */
+@media(max-width:760px) and (scripting:enabled){
+ .editorial-home :is(.collection-panels,.process-pages) {
+  display:grid;grid-template-columns:minmax(0,1fr)
+ }
+ .editorial-home :is(.collection-panel,.process-panel) {
+  display:grid;grid-area:1/1;grid-template-columns:minmax(0,1fr);min-width:0
+ }
+ .editorial-home :is(.collection-panel,.process-panel)[hidden] {
+  display:grid!important;visibility:hidden;pointer-events:none
+ }
+ .editorial-home .collection-panel {grid-template-rows:auto 1fr}
+ .editorial-home .collection-panel>a {grid-row:1}
+ .editorial-home .process-panel {align-content:start}
+}
