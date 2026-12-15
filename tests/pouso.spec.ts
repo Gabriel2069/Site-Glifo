@@ -17,7 +17,9 @@ test('the six printed examples and eight book spreads use decodable artwork',asy
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/#servicos');
  const images=page.locator('#servicos .service-example-art img,#identidades .livro-aberto img');
- await expect(images).toHaveCount(34);
+ await expect(page.locator('#servicos .service-example-art .peca-central')).toHaveCount(6);
+ await expect(page.locator('#identidades .livro-aberto')).toHaveCount(8);
+ await expect(images).toHaveCount(28);
  await images.evaluateAll(es=>Promise.all(es.map(async el=>{
   const img=el as HTMLImageElement;
   img.loading='eager';

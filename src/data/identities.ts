@@ -54,7 +54,7 @@ export const identities: IdentityBoard[] = [
       {image: "/provas/gl-olho.webp", title: "Estampa", caption: "O olho do grifo se repete no tecido."},
       {image: "/provas/gl-caderno.webp", title: "O estúdio", caption: "Capa da série de serviços."},
       {image: "/provas/gl-editorial.webp", title: "Livros e apresentações", caption: "A página aberta como ponto de partida."},
-      {image: "/provas/gl-impressao.webp", title: "Impressão 3D", caption: "Uma aplicação do emblema em relevo."}
+      {image: "/brand/oficio/junta-da-asa.webp", title: "Junta da asa", caption: "O encontro entre as duas fileiras de penas do grifo."}
     ]
   },
   {
@@ -199,8 +199,8 @@ export const identities: IdentityBoard[] = [
       {title: "Um conjunto", copy: "As curvas e as pontas arredondadas aproximam símbolos de proporções bem diferentes."}
     ],
     materials: [
-      {image: "/provas/deck-atalhos.webp", title: "Atalhos do Deck", caption: "Os blocos coloridos dividem a área de comandos."},
-      {image: "/provas/orbit-claro.webp", title: "Aparência clara", caption: "O azul continua indicando a seleção sobre o fundo claro."},
+      {image: "/provas/deck.svg", title: "Deck", caption: "Os pés do arco apontam para fora."},
+      {image: "/provas/link.svg", title: "Link", caption: "Dois elos na diagonal."},
       {image: "/acervo/crivo.webp", title: "A família completa", caption: "Os sete ícones em azul, em uma cor e em miniatura."}
     ]
   },
@@ -246,12 +246,12 @@ export const identities: IdentityBoard[] = [
     subtitle: "Beleza e bem-estar com cuidado e experiência.",
     theme: "delfas",
     caseSlug: "delfas-corpore",
-    hero: "/identities/delfas/wordmark.webp",
-    intro: "O perfil dourado acompanha o nome da clínica. As aplicações reunidas aqui são estudos para o catálogo, as embalagens e as redes da Delfas.",
+    hero: "/selecao/df-letras-champanhe.svg",
+    intro: "O perfil feminino e as letras da Delfas Corpore podem aparecer juntos ou separados. A proporção do espaço define qual versão usar.",
     marks: [
-      {image: "/identities/delfas/wordmark.webp", title: "O nome preservado", caption: "Desenho das letras no manual, extraído sem redesenho."},
+      {image: "/selecao/df-letras-champanhe.svg", title: "O nome preservado", caption: "Desenho das letras no manual, extraído sem redesenho."},
       {
-        image: "/identities/delfas/symbol.webp",
+        image: "/selecao/df-simbolo-champanhe.svg",
         title: "A figura em movimento",
         caption: "A figura preservada participa da direção consolidada. Estrelas e curvas ampliam o repertório sem substituir o símbolo."
       }
@@ -272,12 +272,10 @@ export const identities: IdentityBoard[] = [
     ],
     language: [
       {
-        title: "Presença e cuidado",
-        copy: "A apresentação põe Fátima e seu atendimento em evidência. A identidade acompanha a experiência com informação clara e uma expressão próxima."
+        title: "Letras e figura", copy: "O nome pode aparecer sozinho quando o perfil já estiver em destaque na mesma página."
       },
       {
-        title: "Profundidade e luz",
-        copy: "Roxo e ameixa dão presença. A estrela alongada e o glitter fino se concentram nas áreas de expressão; o marfim abre espaço para ler."
+        title: "Contraste", copy: "Ameixa sobre marfim nos fundos claros. Nos escuros, o champanhe destaca a figura."
       },
       {
         title: "Nome, figura e letras",
@@ -285,12 +283,9 @@ export const identities: IdentityBoard[] = [
       }
     ],
     materials: [
-      {image: "/provas/df-capa.webp", title: "Catálogo", caption: "O gesto das mãos em dourado sobre ameixa."},
-      {image: "/provas/df-facial.webp", title: "Cuidados faciais", caption: "Os pequenos símbolos ajudam a consultar o catálogo."},
-      {image: "/provas/df-massagem.webp", title: "Massagens", caption: "Um estudo de publicação para a clínica."},
-      {image: "/provas/df-etiqueta.webp", title: "Etiqueta", caption: "A assinatura em formato circular."},
-      {image: "/provas/df-faixa.webp", title: "Faixa digital", caption: "Um recorte das ondas em duas cores."},
-      {image: "/provas/df-manifesto.webp", title: "Capa de apresentação", caption: "O filete dourado acompanha o nome."}
+      {image: "/selecao/df-horizontal-champanhe.svg", title: "Horizontal", caption: "Perfil à esquerda e nome em duas linhas."},
+      {image: "/selecao/df-vertical-ameixa.svg", title: "Vertical", caption: "Sobre o fundo claro, a versão em ameixa."},
+      {image: "/selecao/df-compacta-marfim.svg", title: "Compacta", caption: "Uma alternativa para espaços mais estreitos."}
     ]
   },
   {
@@ -386,9 +381,9 @@ export const identityEssences: Record<string,{title:string;copy:string;traits:st
     note: "Um dos cenários de Tessitura do Vazio."
   },
   'delfas-corpore': {
-    title: "Uma estrela entre as curvas.",
-    copy: "O brilho da capa reaparece nas margens do catálogo. O centro da página fica livre para as informações de cada tratamento.",
-    traits: ["Elegante", "Próxima", "Experiente"],
+    title: "O perfil da clínica.",
+    copy: "A curva das costas volta em direção ao rosto. Na assinatura horizontal, esse gesto conduz o olhar para o nome da Delfas.",
+    traits: ["Perfil", "Curva", "Contraste"],
     word: "Presença",
     note: "Cuidado e experiência."
   },

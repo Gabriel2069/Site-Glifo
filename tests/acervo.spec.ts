@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('impressão 3D tem orçamento, modelos e ampliação', async ({ page }) => {
+test('impressão 3D prepara o pedido com medidas e quantidade para o WhatsApp', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const service = page.locator('#servicos details').filter({ hasText: 'Impressão 3D' });
@@ -8,10 +8,17 @@ test('impressão 3D tem orçamento, modelos e ampliação', async ({ page }) => 
   await expect(service.locator('.service-contact')).toHaveAttribute('href', /impress%C3%A3o%203d/i);
   await service.locator('.service-proof').click();
   await expect(page).toHaveURL(/glifo\/#impressao-3d$/);
-  const pieces = page.locator('#impressao-3d button');
-  await expect(pieces).toHaveCount(3);
-  await pieces.first().click();
-  await expect(page.locator('[data-board-full-image]')).toHaveAttribute('src','/acervo/matriz.webp');
+  const quote=page.locator('#impressao-3d');
+  await quote.getByLabel('Peça e uso previsto').fill('Suporte de mesa');
+  await quote.getByLabel('Medidas aproximadas').fill('8 cm');
+  await quote.getByLabel('Quantidade').fill('3');
+  await page.evaluate(()=>{ window.open=(url)=>{ document.body.dataset.preview=String(url);return null; }; });
+  await quote.getByRole('button').click();
+  const preview=new URL((await page.locator('body').getAttribute('data-preview'))!);
+  expect(preview.host).toBe('wa.me');
+  expect(preview.searchParams.get('text')).toContain('Suporte de mesa');
+  expect(preview.searchParams.get('text')).toContain('8 cm');
+  expect(preview.searchParams.get('text')).toContain('Quantidade · 3');
 });
 
 test('os dois novos cadernos voltam ao trabalho correspondente', async ({ page }) => {
@@ -44,7 +51,7 @@ test('atalhos, links antigos e registro da participação social', async ({ page
   }
 });
 
-test('Orbit exibe sete telas com origem, ampliação e navegação por teclado', async ({page}) => {
+test('Orbit exibe sete ícones com redução, ampliação e navegação por teclado', async ({page}) => {
   await page.goto('/trabalhos/orbit/');
   const gallery=page.locator('.orbit-apps');
   const tabs=gallery.getByRole('tab');
@@ -53,8 +60,9 @@ test('Orbit exibe sete telas com origem, ampliação e navegação por teclado',
     await tabs.nth(i).click();
     const panel=gallery.getByRole('tabpanel');
     await expect(panel).toHaveAttribute('id','tela-'+key);
-    await expect(panel.locator('small')).toContainText(i>=3?'Arquivo':i===2?'Prévia local':'Demonstração');
-    const src=await panel.locator('img').getAttribute('src');
+    await expect(panel.locator('small')).toHaveText(['64 px','32 px','16 px']);
+    await expect(panel.locator('button img')).toHaveAttribute('src','/provas/'+key+'.svg');
+    const src=await panel.locator('button img').getAttribute('src');
     await panel.getByRole('button').click();
     await expect(page.locator('[data-board-full-image]')).toHaveAttribute('src',src!);
     await page.keyboard.press('Escape');
@@ -67,7 +75,7 @@ test('Orbit exibe sete telas com origem, ampliação e navegação por teclado',
   await expect(tabs.first()).toBeFocused();
 });
 
-test('as capas publicadas são as originais e a tela do Orbit cabe na composição',async({page})=>{
+test('as capas publicadas são as originais e a família Orbit cabe na composição',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/trabalhos/');
   const plane=page.locator('[data-project-slug=orbit] .orbital-plane').first();
@@ -83,4 +91,43 @@ test('as capas publicadas são as originais e a tela do Orbit cabe na composiç�
   await page.goto('/trabalhos/tdv-editorial/');
   await expect(page.locator('[data-editorial-sheet] img')).toHaveCount(7);
   await expect(page.locator('.case-project-visual img').first()).toHaveAttribute('src','/projects/tdv-cover.webp');
+});
+
+test('cada trabalho comercial prepara uma conversa contextual e o voluntariado fica fora', async ({page})=>{
+  for(const slug of ['glifo','delfas-corpore','christiano-tadeu','tadeon','tdv-editorial','orbit','atrio','acolher-comissao']){
+    await page.goto('/trabalhos/'+slug+'/');
+    const contact=page.locator('.project-inquiry a');
+    if(slug==='acolher-comissao'){
+      await expect(contact).toHaveCount(0);
+      continue;
+    }
+    const url=new URL((await contact.getAttribute('href'))!);
+    expect(url.host).toBe('wa.me');
+    const title=slug==='glifo'?'Glifo':(await page.locator('h1').innerText()).replace(/\s+/g,' ');
+    expect(url.searchParams.get('text')).toContain(title);
+    if(slug==='atrio'){
+      const button=page.getByRole('button',{name:'Girar o símbolo'});
+      await button.click();
+      await expect(page.locator('.spread-0 .piece img')).toHaveCSS('rotate','180deg');
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed','false');
+    }
+  }
+});
+
+test('os seis destaques respeitam a área da composição e evitam prévias descartadas',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  for(const tab of await page.locator('[data-project-tab]').all()){
+    await tab.click();
+    const art=page.locator('.collection-panel:visible .selected-print');
+    const rect=await art.boundingBox();
+    expect(rect!.height/rect!.width).toBeLessThan(0.85);
+    await expect(art.locator('img').first()).toBeVisible();
+  }
+  for(const route of ['/','/trabalhos/','/identidades/','/links/','/trabalhos/orbit/','/identidades/orbit/','/trabalhos/delfas-corpore/','/identidades/delfas-corpore/','/trabalhos/glifo/']){
+    await page.goto(route);
+    const excluded=await page.evaluate(()=>Array.from(document.images).map(i=>i.getAttribute('src')).filter(src=>src&&/provas\/(?:peak-musica|click-gestos|dock-previas|sleek-painel|df-.*|link|deck|orbit-.*)\.webp|acervo\/(?:talho|matriz|placa)\.webp/.test(src)));
+    expect(excluded,route).toEqual([]);
+  }
 });

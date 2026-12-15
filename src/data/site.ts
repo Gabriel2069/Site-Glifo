@@ -15,14 +15,23 @@ export const projects: Project[] = [
     title: "Glifo",
     label: "Projeto autoral",
     year: "2026",
-    categories: ["Identidade", "Direção visual", "Digital"],
+    categories: [
+      "Identidade",
+      "Direção visual",
+      "Digital"
+    ],
     lead: "Uma letra separa o glifo do grifo.",
-    summary: "A identidade do estúdio, dos primeiros traços do grifo às peças desenhadas para impressão 3D.",
+    summary: "A identidade do estúdio nasce do encontro entre uma letra e um animal. A asa, o olho e a garra do grifo aparecem no logotipo, nas gravuras e no próprio site.",
     image: "/brand/oficio/assinatura-glifo-lunar.svg",
     board: "glifo",
     kind: "mark",
     theme: "glifo",
-    scope: ["Direção de arte", "Identidade visual", "Bestiário", "Site", "Modelagem para impressão 3D"],
+    scope: [
+      "Direção de arte",
+      "Identidade visual",
+      "Bestiário",
+      "Site"
+    ],
     status: "Projeto autoral em desenvolvimento",
     alt: "Assinatura final da Glifo, em cinza-azulado, com detalhes alados."
   },
@@ -30,42 +39,56 @@ export const projects: Project[] = [
     board: "tdv",
     slug: "tadeon",
     title: "Tadeon Nexus",
-    label: "Projeto autoral",
+    label: "Projeto autoral · Produto digital",
     year: "2026",
-    categories: ["Digital", "Direção visual"],
+    categories: [
+      "Digital",
+      "Direção visual"
+    ],
     theme: "tadeon",
     kind: "screen",
-    lead: "Uma ficha para usar em plena partida.",
-    summary: "No Tadeon Nexus, jogadores e mestres de Tessitura do Vazio guardam fichas, consultam anotações e acompanham a campanha.",
-    image: "/provas/tn-ficha.webp",
-    alt: "A ficha de Iria dos Testemunhos no Tadeon Nexus",
-    caption: "A ficha de Iria dos Testemunhos no Tadeon Nexus.",
-    status: "Aplicação em evolução",
-    scope: ["Interface e navegação", "Direção visual Véu & Trama", "Fichas e progressão", "Biblioteca e documentos", "Conhecimento em árvore e grafo", "Desenvolvimento web"],
+    lead: "A ficha muda com a partida.",
+    summary: "No Tadeon Nexus, a mesma ficha serve para criar uma personagem e jogar com ela. O desafio era deixar à mão o que o jogador consulta a cada rodada.",
+    image: "/provas/tn-entrada.webp",
+    alt: "Página pública do Tadeon Nexus",
+    caption: "Entrada pública do Tadeon Nexus.",
+    status: "Aplicação em desenvolvimento",
+    scope: [
+      "Arquitetura da informação",
+      "Interface da ficha",
+      "Versão para celular"
+    ],
     sections: [
       {
-        title: "Quem está na mesa?",
-        text: "A ficha de Iria dos Testemunhos começa com a descrição da personagem. O jogador encontra a feição, a âncora e o dossiê na primeira aba."
+        title: "Uma ficha para preencher",
+        text: "A criação começa pelo nome e pela descrição da personagem. Agrupei a história, os vínculos e as escolhas que explicam quem ela é. No celular, cada assunto ganha a largura da tela."
       },
       {
-        title: "A vez de jogar.",
-        text: "Na mesa, não dá para parar a cada rodada e procurar um valor no meio de uma página longa. A ficha reúne os recursos da personagem e permite abrir os detalhes de cada um."
-      },
-      {title: "O que ficou da sessão.", text: "A ficha guarda as mudanças da personagem. Os vínculos ajudam a lembrar de onde vieram e quem mais estava envolvido."}
+        title: "Uma ficha para jogar",
+        text: "No meio da sessão, interessa saber o que ainda se pode gastar e qual dado rolar. O modo de jogo aproxima os recursos e as ações. O resultado da rolagem aparece junto da escolha."
+      }
     ],
-    external: {url: "https://tadeon-nexus.gtadeusz.workers.dev", label: "Visitar o Tadeon Nexus"},
-    materialIntro: "As telas da ficha usam uma personagem de teste. A abertura é a do site público.",
+    external: {
+      url: "https://tadeon-nexus.gtadeusz.workers.dev",
+      label: "Visitar o Tadeon Nexus"
+    },
+    materialIntro: "Capturas do ambiente de testes do Tadeon com a personagem Iria dos Testemunhos.",
     materials: [
       {
-        image: "/provas/tn-entrada.webp",
-        title: "Entrada do Tadeon",
-        caption: "A campanha fica na área privada. Do lado de fora, o primeiro contato é com os fios do livro."
+        image: "/provas/tn-constituicao.webp",
+        title: "Constituição",
+        caption: "O gráfico aproxima os quatro valores da personagem para facilitar a comparação."
       },
-      {image: "/provas/tn-instrumentos.webp", title: "Instrumentos", caption: "O equipamento na ficha de celular."},
-      {image: "/provas/tn-celular.webp", title: "Pessoa", caption: "Na tela estreita, os campos de identificação ficam em uma coluna."},
-      {image: "/provas/tn-rolagem.webp", title: "Rolagem", caption: "A linha liga os resultados da jogada."},
-      {image: "/provas/tn-constituicao.webp", title: "Constituição", caption: "O gráfico aproxima os quatro valores da personagem para facilitar a comparação."},
-      {image: "/provas/tn-acao.webp", title: "Durante a partida", caption: "Os campos de ação ficam à mão quando a mesa começa a jogar."}
+      {
+        image: "/provas/tn-instrumentos.webp",
+        title: "Instrumentos",
+        caption: "O equipamento na ficha de celular."
+      },
+      {
+        image: "/provas/tn-rolagem.webp",
+        title: "Rolagem",
+        caption: "A linha liga os resultados da jogada."
+      }
     ]
   },
   {
@@ -74,36 +97,58 @@ export const projects: Project[] = [
     title: "Tessitura do Vazio",
     label: "Projeto autoral / Editorial",
     year: "2026",
-    categories: ["Editorial", "Identidade", "Direção visual"],
+    categories: [
+      "Editorial",
+      "Identidade",
+      "Direção visual"
+    ],
     theme: "tdv",
     kind: "book",
-    lead: "Livros para ler e para jogar.",
-    summary: "As capas de Tessitura do Vazio têm uma trama em comum. Nos livros de regras, a mesma linha ajuda a encontrar uma informação durante o jogo.",
+    lead: "Livros para consultar durante o jogo.",
+    summary: "Em Tessitura do Vazio, escrevi e diagramei uma coleção de RPG. Os fios distinguem os volumes na capa e guiam a leitura entre capítulos, regras e diagramas.",
     image: "/projects/tdv-cover.webp",
     alt: "Capa de Urdidura do Vazio",
     caption: "Urdidura do Vazio, capa da coleção.",
     status: "Coleção e identidade editoriais autorais",
-    scope: ["Escrita e organização", "Identidade editorial", "Hierarquia de leitura", "Direção artística"],
+    scope: [
+      "Escrita e organização",
+      "Identidade editorial",
+      "Hierarquia de leitura",
+      "Direção artística"
+    ],
     sections: [
       {
-        title: "Quando a partida para.",
-        text: "Quem abre um livro de regras no meio de uma partida costuma procurar uma resposta curta. Quem abre Urdidura do Vazio pode passar a tarde inteira lendo sobre a origem do mundo. Os dois livros pertencem ao mesmo RPG."
+        title: "Encontrar o livro certo",
+        text: "As capas partem do mesmo fundo preto. Cada volume tem uma trama própria, que muda de posição e de cor. Mesmo com os títulos pequenos, dá para procurar o livro pelo desenho."
       },
       {
-        title: "Fio~Mestre.",
-        text: "Nas capas originais, os fios atravessam a página em faixas de vermelho, verde e amarelo. Em Arden, dão lugar a arcos em azul e bronze. A posição do título ajuda a reconhecer a coleção."
-      },
-      {
-        title: "Do texto à mesa.",
-        text: "Nos capítulos de narrativa, o fio contorna a página. Nas fichas e nos quadros de consulta, ele divide campos para que o jogador encontre uma regra sem perder a vez."
+        title: "Depois da capa",
+        text: "No miolo, o fio fica mais fino. Ele contorna aberturas e separa trechos de texto. Os sinais que se repetem ao longo das páginas indicam onde começa outro assunto."
       }
     ],
     materialIntro: "Os grafismos do Fio~Mestre podem ocupar a largura de uma página ou caber entre dois parágrafos.",
     materials: [
-      {image: "/identities/tdv/collection-1.webp", title: "Três capas, três percursos", caption: "Fio~Mestre, Urdidura do Vazio e Livro de Regras."},
-      {image: "/identities/tdv/collection-3.webp", title: "Aberturas de parte", caption: "O jogador, a conexão e a prática."},
-      {image: "/identities/tdv/collection-2.webp", title: "Encerramentos", caption: "O título sai de cena e a trama acompanha a última frase."},
-      {image: "/identities/tdv/collection-4.webp", title: "Arden", label: "A expressão do cenário", caption: "Bronze e azul na capa do cenário."},
+      {
+        image: "/identities/tdv/collection-1.webp",
+        title: "Três capas, três percursos",
+        caption: "Fio~Mestre, Urdidura do Vazio e Livro de Regras."
+      },
+      {
+        image: "/identities/tdv/collection-3.webp",
+        title: "Aberturas de parte",
+        caption: "O jogador, a conexão e a prática."
+      },
+      {
+        image: "/identities/tdv/collection-2.webp",
+        title: "Encerramentos",
+        caption: "O título sai de cena e a trama acompanha a última frase."
+      },
+      {
+        image: "/identities/tdv/collection-4.webp",
+        title: "Arden",
+        label: "A expressão do cenário",
+        caption: "Bronze e azul na capa do cenário."
+      },
       {
         image: "/identities/tdv/collection-5.webp",
         title: "Transcendental e Bestial",
@@ -127,114 +172,138 @@ export const projects: Project[] = [
   {
     slug: "orbit",
     title: "Orbit",
-    label: "Projeto autoral",
+    label: "Projeto autoral · Ícones",
     year: "2026",
-    categories: ["Digital", "Identidade", "Direção visual"],
+    categories: [
+      "Digital",
+      "Identidade",
+      "Direção visual"
+    ],
     theme: "orbit",
     kind: "screen",
     board: "orbit",
-    lead: "Um dia no Orbit.",
-    summary: "Do calendário ao painel no celular, o Orbit reúne ferramentas para organizar o dia e trabalhar no computador.",
-    image: "/provas/orbit-agora.webp",
-    alt: "A tela Agora do Orbit, em modo escuro",
-    caption: "A tela Agora do Orbit, em modo escuro.",
-    status: "Projeto autoral em desenvolvimento",
-    scope: ["Identidade e ícones", "Interface web", "Aplicativos para Mac", "Painel para celular"],
+    lead: "Sete ícones na mesma barra.",
+    summary: "Em uma barra de menus, cada aplicativo tem poucos pixels para se distinguir dos outros. Desenhei os sete símbolos do Orbit para funcionar também em uma única cor.",
+    image: "/provas/orbit.svg",
+    alt: "Anel azul do Orbit",
+    caption: "Os sete símbolos do Orbit Midnight.",
+    status: "Orbit Midnight · Série de sete ícones",
+    scope: [
+      "Identidade visual",
+      "Família de ícones",
+      "Versões para a barra de menus"
+    ],
     sections: [
       {
-        title: "Antes do primeiro compromisso.",
-        text: "No Notion, a agenda e as tarefas ficavam em páginas diferentes. Ao desenhar o Orbit, quis poder olhar para o intervalo entre duas reuniões e já saber o que cabia ali."
-      },
-      {
-        title: "Uma segunda tela na mesa.",
-        text: "Com o Deck, um celular pode ficar ao lado do teclado mostrando o relógio, os controles de música e os atalhos. A escolha do que aparece ali fica nos ajustes do computador."
-      },
-      {
-        title: "Quando a cor desaparece.",
-        text: "O gradiente azul funciona bem no ícone grande. Na barra de menus do Mac, a identificação depende do intervalo entre os traços. É esse corte que os sete símbolos têm em comum."
+        title: "O que muda de um ícone para o outro",
+        text: "O elo do Link, a tela do Dock e o mouse do Click têm contornos bem diferentes. O peso da linha, as pontas arredondadas e os pequenos cortes fazem os três parecerem da mesma família."
       }
     ],
     materials: [
-      {image: "/provas/orbit-hoje.webp", title: "Hoje", caption: "Tarefas e compromissos dividem a tela com o progresso do dia."},
-      {image: "/provas/orbit-foco.webp", title: "Foco", caption: "O cronômetro e a tarefa da vez."},
-      {image: "/provas/orbit-projetos.webp", title: "Projetos", caption: "A lista de projetos e o detalhe da seleção lado a lado."}
+      {
+        image: "/acervo/crivo.webp",
+        title: "A família Midnight",
+        caption: "Os sete símbolos em cor, a uma tinta e em miniatura."
+      }
     ],
-    materialIntro: "O dia de trabalho em três telas do Orbit. Os dados são de demonstração."
+    materialIntro: "O traço precisa sobreviver à redução. Compare os ícones lado a lado em duas escalas."
   },
   {
     slug: "atrio",
     title: "ÁTRIO",
     label: "Projeto autoral",
     year: "2026",
-    categories: ["Digital", "Identidade", "Direção visual"],
+    categories: [
+      "Digital",
+      "Identidade",
+      "Direção visual"
+    ],
     theme: "atrio",
     kind: "screen",
     board: "atrio",
-    lead: "Onde ficou a última decisão?",
-    summary: "Um arquivo para retomar o trabalho de onde ele parou. No símbolo, o A também lembra um coração de cabeça para baixo.",
-    image: "/acervo/atrio.webp",
-    alt: "Assinatura do ÁTRIO entre membranas lilás e verde",
-    caption: "Assinatura do ÁTRIO entre membranas lilás e verde.",
+    lead: "Um A que também é uma entrada.",
+    summary: "O ÁTRIO guarda o histórico dos projetos. Desenhei o símbolo a partir de um arco, com a estrela no vão da letra e um coração de cabeça para baixo.",
+    image: "/provas/at-assinatura.svg",
+    alt: "Assinatura ÁTRIO",
+    caption: "Assinatura do ÁTRIO.",
     status: "Projeto autoral em desenvolvimento",
-    scope: ["Identidade visual", "Desenho da assinatura", "Biblioteca de elementos vetoriais", "Interface"],
+    scope: [
+      "Símbolo e logotipo",
+      "Composição da marca",
+      "Elementos vetoriais"
+    ],
     sections: [
       {
-        title: "Voltar a um trabalho.",
-        text: "Depois de algumas semanas longe de um projeto, encontrar o arquivo é só parte da tarefa. Ainda é preciso descobrir qual versão foi aprovada e por que uma ideia ficou de fora.\n\nO ÁTRIO nasceu para guardar essas decisões junto das fontes. Na mesa de trabalho, dá para retomar o que ficou em aberto."
+        title: "Um coração de cabeça para baixo",
+        text: "Siga o contorno da letra. A ponta do A é também a ponta do coração. As duas curvas ao pé da letra fecham o desenho em torno da estrela."
       },
       {
-        title: "Um coração de cabeça para baixo.",
-        text: "O vértice do A aponta para cima. As duas curvas na base lembram a parte de cima de um coração invertido. Entre elas, uma estrela de quatro pontas marca a entrada do ÁTRIO."
-      },
-      {
-        title: "Um detalhe que vira moldura.",
-        text: "As linhas das membranas se juntam nas pontas e se afastam no meio. Nos cantos de uma página, elas deixam o centro livre para o texto. Em escala maior, atravessam a abertura da interface."
+        title: "A curva sai da letra",
+        text: "Separei o arco e a estrela para que pudessem aparecer em outras partes do arquivo. Na abertura, o arco ocupa quase a página toda. No selo, ele cabe na palma da mão."
       }
     ],
     materials: [
-      {image: "/provas/at-assinatura.svg", title: "Nome e símbolo", caption: "A versão horizontal combina o lilás com o verde das folhas."},
-      {image: "/provas/at-selo.svg", title: "Selo orbital", caption: "Os arcos se fecham ao redor da estrela."},
-      {image: "/provas/at-portal.svg", title: "Portal bipartido", caption: "Duas metades emolduram o espaço da página."},
-      {image: "/provas/at-faixa.svg", title: "Faixa de membranas", caption: "As linhas se juntam nas pontas e se abrem ao longo da faixa."}
+      {
+        image: "/provas/at-selo.svg",
+        title: "Selo orbital",
+        caption: "Os arcos se fecham ao redor da estrela."
+      },
+      {
+        image: "/provas/at-portal.svg",
+        title: "Portal bipartido",
+        caption: "Duas metades emolduram o espaço da página."
+      },
+      {
+        image: "/provas/at-faixa.svg",
+        title: "Faixa de membranas",
+        caption: "As linhas se juntam nas pontas e se abrem ao longo da faixa."
+      }
     ],
-    materialIntro: "O desenho ocupa a tela inteira na abertura e cabe no canto de um documento na versão de uma cor."
+    materialIntro: "Os elementos da identidade também funcionam separados da assinatura."
   },
   {
     slug: "delfas-corpore",
     title: "Delfas Corpore",
-    label: "Identidade e comunicação",
-    year: "2024–2026",
-    categories: ["Identidade", "Comunicação"],
+    label: "Identidade de clínica",
+    year: "2024 a 2026",
+    categories: [
+      "Identidade",
+      "Comunicação"
+    ],
     theme: "delfas",
     kind: "mark",
-    lead: "O traço que acompanha o nome.",
-    summary: "O desenho da Delfas Corpore nas peças da clínica, do cartão de atendimento ao catálogo de cuidados.",
-    image: "/identities/delfas/wordmark.webp",
-    alt: "Assinatura Delfas Corpore em champanhe, preservada no manual",
-    caption: "Desenho da marca preservado na direção visual aprovada.",
-    status: "Identidade consolidada / Documentação v1.0",
-    scope: ["Estratégia e identidade", "Manual de marca", "Linguagem editorial", "Instagram e WhatsApp"],
-    materialIntro: "Estudos de aplicação da identidade da Delfas Corpore. As peças mostram como o desenho se comporta em papel, embalagem e tela.",
+    lead: "O que fica quando a marca muda?",
+    summary: "Na revisão da Delfas Corpore, preservei o perfil feminino e o desenho das letras que já identificavam a clínica. O trabalho começou pelo espaço entre os dois.",
+    image: "/selecao/df-horizontal-champanhe.svg",
+    alt: "Perfil e nome da Delfas Corpore na assinatura horizontal",
+    caption: "A assinatura horizontal da Delfas Corpore.",
+    status: "Identidade em desenvolvimento",
+    scope: [
+      "Identidade visual",
+      "Variações da assinatura",
+      "Paleta e tipografia"
+    ],
+    materialIntro: "Compare as proporções e a distância entre a figura e as letras.",
     materials: [
-      {image: "/provas/df-cartao.webp", title: "Cartão de visita", caption: "O perfil dourado ao lado da assinatura."},
-      {image: "/provas/df-envelope.webp", title: "Envelope", caption: "O padrão acompanha a dobra da aba."},
-      {image: "/provas/df-obrigada.webp", title: "Agradecimento", caption: "Uma moldura de curvas em volta da mensagem."},
-      {image: "/provas/df-vale.webp", title: "Vale-cuidado", caption: "O espaço para a dedicatória fica livre entre as bordas."},
-      {image: "/provas/df-sacola.webp", title: "Sacola", caption: "O desenho se repete nas laterais da embalagem."},
-      {image: "/provas/df-triplo.webp", title: "Tríptico", caption: "Os cuidados da clínica distribuídos entre três dobras."}
+      {
+        image: "/selecao/df-horizontal-ameixa.svg",
+        title: "Assinatura sobre fundo claro",
+        caption: "Perfil e nome em ameixa sobre marfim."
+      },
+      {
+        image: "/selecao/df-letras-champanhe.svg",
+        title: "O nome",
+        caption: "O desenho original das letras, sem a figura."
+      }
     ],
     sections: [
       {
-        title: "O que manter na marca da clínica?",
-        text: "Fátima já atendia pelo nome Delfas Corpore. Mantivemos a figura em movimento e as letras da assinatura. A mudança aparece no roxo mais profundo, no champanhe e nos pequenos pontos de luz."
+        title: "O mesmo nome em formatos diferentes",
+        text: "Quando há largura, o perfil fica à esquerda do nome. Num espaço estreito, ele sobe e os dois elementos se alinham pelo centro. Assim dá para manter as letras grandes sem apertar o desenho."
       },
       {
-        title: "O brilho faz parte do desenho.",
-        text: "Nas capas, as estrelas aparecem grandes. Nas páginas de leitura, o brilho se concentra nas margens e deixa o texto livre. A Arapey nos títulos contrasta com a Manrope das descrições."
-      },
-      {
-        title: "A comunicação acompanha o atendimento.",
-        text: "Que produtos entram em um tratamento? Quais podem ser levados para casa? O guia separa as informações sobre os produtos usados pela clínica das orientações para a revenda da Floervas."
+        title: "A cor do fundo muda a leitura",
+        text: "Sobre ameixa, o perfil aparece em champanhe. Sobre o marfim, usei o tom mais escuro da paleta para que os traços finos continuem visíveis."
       }
     ],
     board: "delfas-corpore"
@@ -243,88 +312,106 @@ export const projects: Project[] = [
     board: "christiano-tadeu",
     slug: "christiano-tadeu",
     title: "Christiano Tadeu",
-    label: "Marca profissional",
+    label: "Site e identidade profissional",
     year: "2026",
-    categories: ["Identidade", "Digital", "Comunicação"],
+    categories: [
+      "Identidade",
+      "Digital",
+      "Comunicação"
+    ],
     theme: "christiano",
     kind: "mark",
     lead: "Que carga você leva?",
-    summary: "Site, marca e materiais de atendimento de Christiano Tadeu, consultor de caminhões Volkswagen na Belcar.",
+    summary: "O cliente de Christiano Tadeu sabe o que precisa transportar. Nem sempre sabe o nome do caminhão. Criei um site que começa pela carga e leva o comprador até o consultor.",
     image: "/identities/ct/logo-dark.webp",
     alt: "Assinatura profissional de Christiano Tadeu",
-    caption: "A cabine do caminhão aparece entre o C e o T do nome.",
-    status: "Presença digital publicada",
-    scope: ["Estratégia e identidade", "Manual e guias editoriais", "Kit de mídia", "Site público e página de links", "Área restrita de gestão"],
+    caption: "Christiano Tadeu, consultor de caminhões Volkswagen na Belcar.",
+    status: "Site publicado",
+    scope: [
+      "Identidade visual",
+      "Site responsivo",
+      "Página de links",
+      "Conteúdo para redes sociais"
+    ],
     sections: [
       {
-        title: "Uma marca com o nome de quem atende.",
-        text: "O cliente encontra Christiano no site, volta a falar com ele pelo WhatsApp e recebe o material de uma proposta. O nome e o desenho do caminhão ajudam a reconhecer o contato nas três situações."
+        title: "Da carga ao modelo",
+        text: "Na entrada do site, o visitante escolhe o tipo de operação. Quem faz entregas na cidade e quem cruza o país chega a opções diferentes. No celular, a pergunta vem antes do catálogo."
       },
       {
-        title: "A informação acompanha a escolha.",
-        text: "Um caminhão de entregas urbanas e um que passa dias na estrada têm exigências bem diferentes. No site, o cliente pode começar pelo tipo de operação e depois consultar as fichas das famílias Delivery, Constellation e Meteor."
-      },
-      {
-        title: "As dúvidas de quem compra.",
-        text: "As perguntas mais frequentes sobre a escolha do caminhão viraram temas para publicações. A página de links reúne as fichas técnicas e os caminhos para falar com Christiano."
-      },
-      {
-        title: "O material de atendimento.",
-        text: "Nos bastidores do site, Christiano tem uma área privada para acompanhar os contatos e consultar o histórico de atendimento."
+        title: "A ficha à mão",
+        text: "Depois de escolher uma família, o comprador pode conferir as versões, consultar as fichas técnicas e levar a dúvida direto ao Christiano pelo WhatsApp."
       }
     ],
-    materialIntro: "As telas do site mostram como comparar modelos. Nas publicações, o ponto de partida é uma pergunta que o comprador costuma fazer.",
+    materialIntro: "Uma mesma pergunta pode começar no Instagram, passar pelo site e chegar à conversa com o consultor.",
     materials: [
-      {image: "/provas/ct-site.webp", title: "A página inicial", caption: "O primeiro caminho do site parte do tipo de operação."},
-      {image: "/provas/ct-telefone.webp", title: "No celular", caption: "A entrada do site em tela estreita."},
-      {image: "/provas/ct-links.webp", title: "Os canais de atendimento", caption: "A página de links reúne os atalhos para falar com Christiano."},
-      {image: "/provas/ct-fichas.webp", title: "Fichas técnicas e cores", caption: "Consulta por família de caminhões."},
-      {image: "/provas/ct-delivery.webp", title: "Delivery", caption: "A linha de caminhões para distribuição."},
-      {image: "/provas/ct-constellation.webp", title: "Constellation", caption: "A página da família Constellation."},
-      {image: "/provas/ct-meteor.webp", title: "Meteor", caption: "Um dos modelos para viagens de longa distância."},
-      {image: "/provas/ct-financiamento.webp", title: "Financiamento", caption: "O custo da compra para além da parcela."},
-      {image: "/provas/ct-comparacao.webp", title: "A escolha da família", caption: "Uma pergunta para começar a conversa com o consultor."}
+      {
+        image: "/provas/ct-constellation.webp",
+        title: "Constellation",
+        caption: "A página da família Constellation."
+      },
+      {
+        image: "/provas/ct-links.webp",
+        title: "Os canais de atendimento",
+        caption: "A página de links reúne os atalhos para falar com Christiano."
+      },
+      {
+        image: "/provas/ct-comparacao.webp",
+        title: "A escolha da família",
+        caption: "Uma pergunta para começar a conversa com o consultor."
+      }
     ],
-    external: {url: "https://caminhoes.christianotadeu.workers.dev", label: "Visitar o site completo"}
+    external: {
+      url: "https://caminhoes.christianotadeu.workers.dev",
+      label: "Visitar o site completo"
+    }
   },
   {
     slug: "acolher-comissao",
     board: "acolher",
     title: "Acolher e Grão de Mostarda",
     label: "Projeto social · Voluntariado",
-    year: "2025–2026",
-    categories: ["Identidade", "Editorial", "Comunicação"],
+    year: "2025 a 2026",
+    categories: [
+      "Identidade",
+      "Editorial",
+      "Comunicação"
+    ],
     theme: "acolher",
     kind: "mark",
-    lead: "Uma tarde com as crianças do Acolher.",
-    summary: "Participei como voluntário do Projeto Acolher. Minha contribuição incluiu os materiais que a Comissão Grão de Mostarda usou para orientar a equipe.",
+    lead: "Quem organiza e quem acolhe.",
+    summary: "Participei como voluntário do Projeto Acolher. Preparei os materiais para a equipe da Comissão Grão de Mostarda organizar o encontro com as crianças.",
     image: "/provas/acolher.webp",
     alt: "Marca circular do Projeto Acolher, com coração, mãos e cores vibrantes",
     caption: "Os símbolos do Projeto Acolher e da Comissão Grão de Mostarda.",
     status: "Participação voluntária, sem remuneração.",
-    scope: ["Identidade visual", "Manual de uso", "Apresentação para voluntários"],
+    scope: [
+      "Identidade visual",
+      "Manual de uso",
+      "Apresentação para voluntários"
+    ],
     sections: [
       {
-        title: "Quem preparou o encontro.",
-        text: "A Comissão Grão de Mostarda reúne alunos que ajudam a organizar as ações da Pastoral. Uma delas é o Acolher, uma tarde de atividades com crianças. Participei da equipe como voluntário."
+        title: "Duas assinaturas, duas funções",
+        text: "O broto identifica a Comissão Grão de Mostarda, que organiza o encontro. As mãos em volta do coração identificam o Acolher. Reuni as duas assinaturas em um manual para os voluntários."
       },
       {
-        title: "Qual marca vai na capa?",
-        text: "Nas orientações gerais da Comissão, aparece a semente. Na reunião de quem vai receber as crianças, entram as mãos e o coração do Acolher. O manual ajuda a equipe a escolher qual assinatura usar."
-      },
-      {
-        title: "Antes da chegada das crianças.",
-        text: "A apresentação da reunião explica a proposta do encontro e o que cabe a cada voluntário. Os títulos são curtos para que a equipe possa acompanhar a conversa e voltar às orientações depois."
+        title: "Antes do encontro",
+        text: "A apresentação para a equipe explica a proposta do Acolher e orienta quem vai receber as crianças. A sequência acompanha a pauta da reunião."
       }
     ],
-    materialIntro: "Estes são os desenhos e os materiais de orientação usados pela equipe de voluntários.",
+    materialIntro: "Duas páginas da apresentação interna para a equipe de voluntários.",
     materials: [
-      {image: "/acervo/comissao.webp", title: "Comissão Grão de Mostarda", caption: "O broto no centro do selo da Comissão."},
-      {image: "/acervo/acolher.webp", title: "Projeto Acolher", caption: "As mãos acompanham a curva do coração."},
-      {image: "/identities/acolher/comissao-slide-1.webp", title: "Apresentação institucional", caption: "Abertura de uma apresentação da Comissão."},
-      {image: "/identities/acolher/acolher-slide-1.webp", title: "Reunião de voluntários", caption: "Capa da reunião de voluntários do Acolher."},
-      {image: "/identities/acolher/acolher-slide-3.webp", title: "A apresentação do projeto", caption: "Página de introdução ao encontro."},
-      {image: "/identities/acolher/acolher-slide-4.webp", title: "Orientações da reunião", caption: "Orientações para quem vai receber as crianças."}
+      {
+        image: "/identities/acolher/acolher-slide-3.webp",
+        title: "A apresentação do projeto",
+        caption: "Página de introdução ao encontro."
+      },
+      {
+        image: "/identities/acolher/acolher-slide-4.webp",
+        title: "Orientações da reunião",
+        caption: "Orientações para quem vai receber as crianças."
+      }
     ]
   }
 ];
@@ -376,9 +463,9 @@ export const services = [
     title: "Identidade de marca",
     copy: "Desenho a marca e preparo versões para os lugares em que ela vai aparecer, do perfil nas redes à fachada.",
     example: "delfas-corpore",
-    proofImage: "/provas/df-capa.webp",
-    proofAlt: "Estudo de capa para o catálogo da Delfas",
-    proofNote: "Estudos de identidade da Delfas no catálogo, na etiqueta e na embalagem.",
+    proofImage: "/selecao/df-horizontal-champanhe.svg",
+    proofAlt: "Assinatura da Delfas Corpore",
+    proofNote: "Como manter a figura e o nome da clínica legíveis em formatos diferentes.",
     items: ["Logo e símbolo", "Paleta e tipografia", "Elementos e orientações de uso"]
   },
   {
@@ -412,8 +499,8 @@ export const services = [
     title: "Organização de marca",
     copy: "Reúno as versões da marca, reviso os arquivos e preparo um guia para quem vai usar o material.",
     example: "orbit",
-    proofImage: "/provas/deck-atalhos.webp",
-    proofAlt: "Painel de atalhos do Orbit Deck",
+    proofImage: "/provas/orbit.svg",
+    proofAlt: "Símbolo do Orbit Midnight",
     proofNote: "Os sete símbolos do Orbit têm versões para fundos claros e escuros e para a barra de menus.",
     items: ["Revisão das versões", "Biblioteca de arquivos", "Guia de uso"]
   },
@@ -421,9 +508,9 @@ export const services = [
     title: "Impressão 3D",
     copy: "Pode mandar um modelo pronto ou um desenho com as medidas. Antes de imprimir, combinamos o material e o acabamento de acordo com o uso da peça.",
     items: ["Ajuste do modelo e das medidas", "Protótipos e peças sob medida", "Objetos com a sua marca em relevo"],
-    proofImage: "/acervo/matriz.webp",
-    proofAlt: "Simulação da matriz de selar da Glifo em relevo dourado",
+    proofImage: "/brand/inscricao/06_impressao.svg",
+    proofAlt: "Símbolo de impressão 3D da Glifo",
     example: "glifo",
-    proofNote: "Simulações em 3D da matriz de selar, da placa de bancada e do módulo Talho."
+    proofNote: "Para pedir um orçamento, envie as medidas e a quantidade. Se tiver um modelo 3D, pode mandar o arquivo junto."
   }
 ];

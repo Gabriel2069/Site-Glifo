@@ -31,6 +31,7 @@ import '../styles/cadernos.css';
 import '../styles/inscricao.css';
 import '../styles/edicoes.css';
 import '../styles/pouso.css';
+import '../styles/curadoria.css';
 interface Props { title?: string; description?: string; bodyClass?: string; minimal?: boolean; noindex?: boolean; }
 const social=['/trabalhos/acolher-comissao','/identidades/acolher','/identidades/comissao'].includes(Astro.url.pathname.replace(/\/$/,''));
 const {title = 'Glifo · Estúdio de Gabriel Tadeu', description = site.description, bodyClass,minimal=false,noindex=false} = Astro.props;

@@ -1,30 +1,30 @@
 ---
 import Icon from './Icon.astro';
 const screens=[
- ['orbit','Orbit','orbit-claro','Agenda, tarefas e projetos no navegador. A tela Agora reúne os compromissos do dia.','Demonstração · Agora'],
- ['deck','Deck','deck','No computador você escolhe o que o celular vai mostrar. Cada bloco pode virar um atalho, um relógio ou um controle de música.','Demonstração · Ajustes'],
- ['link','Link','link','O controle do Link fica no painel do Deck. É ali que se pede para compartilhar o mouse e o teclado com o celular.','Prévia local · Controle desligado'],
- ['dock','Dock','dock-previas','Ao passar o ponteiro pelo Dock, as janelas abertas aparecem lado a lado.','Arquivo do DockDoor · Prévia de janelas'],
- ['click','Click','click-gestos','Um gesto no mouse pode mudar o zoom, girar a página ou acionar um atalho do teclado.','Arquivo do MagicClick · Ajustes de gestos'],
- ['peak','Peak','peak-musica','A faixa em reprodução e os controles de áudio ocupam o espaço em volta da câmera do Mac.','Arquivo do Sapphire · Demonstração de música'],
- ['sleek','Sleek','sleek-painel','No menu do Mac, quatro mostradores resumem o uso do processador, da memória, do disco e da bateria.','Arquivo do Mac Clean · Monitor de recursos']
+ ['orbit','Orbit','O anel atravessa a circunferência em diagonal. Esse corte reaparece nos outros seis desenhos.'],
+ ['deck','Deck','O arco e a base formam um único contorno. O espaço aberto embaixo separa o Deck do círculo do Orbit.'],
+ ['link','Link','Os dois elos se encontram na diagonal. As aberturas deixam o fundo passar entre as curvas.'],
+ ['dock','Dock','O contorno de uma janela reúne os quadrados. Na escala menor, o intervalo entre eles é tão importante quanto a espessura da linha.'],
+ ['click','Click','A divisão no alto do mouse marca o botão. Uma abertura na lateral interrompe o contorno.'],
+ ['peak','Peak','As duas camadas acompanham o ângulo do topo. A distância entre elas preserva a leitura da silhueta.'],
+ ['sleek','Sleek','O brilho no canto abre espaço na moldura da tela. A base curta mantém o desenho equilibrado.']
 ];
 ---
 <section class="orbit-suite section wrap" aria-labelledby="suite-title">
  <header>
-  <div><p class="eyebrow">Orbit Midnight</p><h2 id="suite-title">Uma família de<br/><em>sete símbolos.</em></h2></div>
-  <p>Escolha um ícone para conhecer a ferramenta. As imagens de arquivo mostram os aplicativos que deram origem às versões para Mac, antes da mudança de identidade.</p>
+  <div><p class="eyebrow">Orbit Midnight</p><h2 id="suite-title">Do ícone à<br/><em>miniatura.</em></h2></div>
+  <p>Escolha um aplicativo. Compare a versão em azul com o mesmo desenho em uma cor, de 64 a 16 pixels.</p>
  </header>
  <div class="orbit-apps">
-  <nav aria-label="Telas da família Orbit">
+  <nav aria-label="Símbolos da família Orbit">
    {screens.map(([slug,name])=><a href={`#tela-${slug}`}><img src={`/provas/${slug}.svg`} width="64" height="64" alt="" loading="lazy"/><span>{name}</span></a>)}
   </nav>
-  {screens.map(([slug,name,file,copy,credit])=><figure id={`tela-${slug}`}>
-    <button type="button" class="identity-image-trigger" data-board-image={`/provas/${file}.webp`} data-board-caption={`${name} · ${credit}`} aria-label={`Ampliar a tela de ${name}`}>
-     <img src={`/provas/${file}.webp`} alt={credit} loading="lazy" width="1440" height="900"/>
+  {screens.map(([slug,name,copy])=><figure id={`tela-${slug}`}>
+    <button type="button" class="identity-image-trigger" data-board-image={`/provas/${slug}.svg`} data-board-caption={`Orbit Midnight · ${name}`} aria-label={`Ampliar o ícone de ${name}`}>
+     <img src={`/provas/${slug}.svg`} alt={name} loading="lazy" width="1024" height="1024"/>
      <span class="image-expand" aria-hidden="true"><Icon name="arrow"/></span>
     </button>
-    <figcaption><h3>{name==='Orbit'?name:`Orbit ${name}`}</h3><p>{copy}</p><small>{credit}</small></figcaption>
+    <figcaption><h3>{name==='Orbit'?name:`Orbit ${name}`}</h3><p>{copy}</p><div class="reduction">{[64,32,16].map(size=><div><img src={`/selecao/${slug}.svg`} alt="" width={size} height={size}/><small>{size} px</small></div>)}</div></figcaption>
   </figure>)}
  </div>
 </section>
@@ -71,12 +71,16 @@ nav{display:grid;grid-template-columns:repeat(7,1fr);padding:0 5%;border-bottom:
 nav a{min-width:0;text-align:center;padding:20px 0;border-bottom:2px solid transparent;color:#cbd7ea;font:600 clamp(11px,.92vw,15px)/1.6 var(--sans)}
 nav img{width:clamp(42px,5.3vw,82px);max-width:100%;height:auto;display:block;margin:auto}
 nav a:is([aria-selected=true],:hover,:focus-visible){color:white;background:linear-gradient(transparent,#6199f42e);border-color:#a8d1ff}
-figure:not([hidden]){display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:5%;align-items:center;padding:5%;margin:0;scroll-margin-top:6rem}
+figure:not([hidden]){display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:5%;align-items:center;padding:5%;margin:0;scroll-margin-top:6rem}
 button{position:relative;width:100%;aspect-ratio:1.58;display:grid;place-items:center;cursor:zoom-in;background:none;padding:0;border:0}
-button img{position:absolute;max-height:100%;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 16px #0005)}
+button img{position:absolute;inset:0;max-height:100%;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 16px #0005)}
 h3{font-size:clamp(2.4rem,4vw,5.5rem);line-height:1;margin:0 0 1.25rem}
 small{display:block;border-top:1px solid #a8d1ff42;margin-top:1.5rem;padding-top:1rem;color:#a8d1ff;font:500 12px/1.6 var(--sans)}
 @media(max-width:800px){.orbit-suite header,figure:not([hidden]){grid-template-columns:1fr;gap:1.5rem}figure:not([hidden]){padding:6% 5%}nav{padding:0 2%}nav a{font-size:clamp(9px,2.5vw,13px);padding:12px 0}figcaption{min-height:210px}button{aspect-ratio:1.34}}
 @media(prefers-reduced-motion:no-preference){nav img{transition:transform .38s var(--ease)}nav a:is(:hover,:focus-visible,[aria-selected=true]) img{transform:translateY(-5%) scale(1.12)}figure:not([hidden]){animation:abrir-tela .46s var(--ease) both}}
 @keyframes abrir-tela{from{opacity:0;transform:translateY(12px)}}
+.reduction{display:flex;background:#e9f0fa;justify-content:space-evenly;align-items:flex-end;padding:16px 0;margin-top:24px;min-height:110px}
+.reduction div{display:grid;justify-items:center;gap:12px}
+.reduction small{margin:0;color:#23354d;border:0;font:600 12px var(--sans);padding:0}
+.reduction img{display:block;max-width:none}
 </style>

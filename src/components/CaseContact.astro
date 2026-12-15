@@ -1,0 +1,28 @@
+---
+import WhatsApp from './WhatsApp.astro';
+import {site,type Project} from '../data/site';
+interface Props{project:Project}
+const {project:p}=Astro.props;
+const questions:Record<string,[string,string]>={
+ christiano:['Como seus clientes escolhem o que comprar?','um site para o meu negócio'],
+ delfas:['O que você quer preservar na sua marca?','a renovação da minha marca'],
+ orbit:['Seu produto precisa de ícones próprios?','uma família de ícones para o meu produto'],
+ tadeon:['Qual tarefa a sua interface precisa facilitar?','o desenho de uma interface'],
+ tdv:['Já tem um livro em andamento?','o projeto gráfico de um livro'],
+ atrio:['Que ideia deu origem ao seu nome?','a criação de uma identidade visual'],
+ glifo:['Que nome vai na sua marca?','a identidade visual do meu projeto']
+};
+const [heading,subject]=questions[p.theme||'glifo'];
+---
+<section class="project-inquiry wrap">
+ <h2>{heading}</h2>
+ <a target="_blank" rel="noopener noreferrer" href={site.contact.whatsapp+'?text='+encodeURIComponent(`Olá, Tadeu! Vi o projeto ${p.title} e queria conversar sobre ${subject}.`)}><WhatsApp/>Conversar com Tadeu</a>
+</section>
+<style>
+.project-inquiry{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:clamp(54px,8vw,124px);border-block:1px solid var(--line)}
+.project-inquiry h2{font:500 clamp(38px,5vw,82px)/1.04 var(--serif);max-width:17ch;text-wrap:balance}
+.project-inquiry a{display:flex;align-items:center;gap:13px;text-decoration:none;font:600 15px var(--sans);background:#134548;padding:18px 27px;border:1px solid #77e6c56b;transition:background .3s;white-space:nowrap;color:white}
+.project-inquiry a:is(:hover,:focus-visible){background:#196059}
+.project-inquiry a :global(svg){width:24px;height:24px}
+@media(max-width:760px){.project-inquiry{flex-direction:column;align-items:start}}
+</style>

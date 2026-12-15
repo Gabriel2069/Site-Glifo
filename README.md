@@ -89,10 +89,14 @@ Almendra e as novas famílias dos projetos são locais e acompanhadas das licen�
 
 ## Acervo e impressão 3D
 
-A página de links atende em `/links/`, `/bio/` e `/redirecionamento/`. O endereço anterior de NexOS redireciona para `/trabalhos/orbit/`. O serviço de impressão 3D leva a `/trabalhos/glifo/#impressao-3d`. As três peças são simulações dos modelos STL do SIV Integral 04.
+A página de links atende em `/links/`, `/bio/` e `/redirecionamento/`. O endereço anterior de NexOS redireciona para `/trabalhos/orbit/`. O serviço de impressão 3D leva a `/trabalhos/glifo/#impressao-3d`. O formulário monta uma mensagem de orçamento com a descrição, as medidas opcionais e a quantidade. O cliente confere a mensagem antes de enviar pelo WhatsApp.
 
 As imagens de `public/acervo/` usam o manual v3 da Comissão e do Acolher, o kit do ÁTRIO revisão 03, Orbit Midnight Crivo 06 e Fio~Mestre 1.3. O trabalho social fica fora da seleção comercial e das ofertas de serviço.
 
-### Atualização das telas do Orbit
+### Curadoria do portfólio
 
-A lista em `src/components/OrbitGallery.astro` associa cada aplicativo a um símbolo, captura, descrição e crédito. Substitua a captura WebP em `public/provas/` e atualize o crédito e a descrição correspondentes. Mantenha a indicação de arquivo apenas nas versões antigas. Atualize a expectativa de origem em `tests/acervo.spec.ts` quando chegarem as telas nativas. Confira a visualização ampliada e a navegação por teclado em celular e desktop.
+Os materiais de cada projeto ficam em `src/data/site.ts`. A home usa seleções em `ExhibitArt.astro`, o índice usa `ProjectVisual.astro` e os estudos individuais ficam em `CaseStory.astro`. As composições se adaptam ao suporte. O exemplo de ficha do Tadeon identifica os dados de teste.
+
+Os arquivos em `public/selecao` vêm das matrizes da Delfas, do kit Orbit Midnight 06 e do ícone original do Tadeon. As telas de aplicativos de terceiros, os estudos de embalagem e as simulações de impressão foram retirados da apresentação. As origens e os originais foram preservados. Antes de acrescentar telas, conferir o aplicativo, a versão e os dados visíveis. Usar fotos autorizadas para mostrar uma peça como produzida.
+
+O teste em `tests/acervo.spec.ts` percorre os sete símbolos, as versões reduzidas, o pedido de impressão 3D, os contatos de cada caso e a separação do trabalho voluntário.

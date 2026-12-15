@@ -1,7 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import {type Project} from '../data/site';
+import type {Project} from '../data/site';
 interface Props {project:Project}
 const {project:p}=Astro.props;
+const verbs:Record<string,string>={orbit:'Comparar os ícones','tdv-editorial':'Folhear os livros',tadeon:'Ver a ficha','delfas-corpore':'Comparar assinaturas','christiano-tadeu':'Ver a navegação',atrio:'Examinar o símbolo','acolher-comissao':'Ver a participação'};
 ---
-<nav class="case-entry wrap" aria-label="Explorar este projeto">{p.board&&<a class="case-entry-document" href={`/identidades/${p.board}/`}><span>DOCUMENTO DA MARCA</span><strong>{p.slug==='acolher-comissao'?'Ver as duas identidades':'Ver a identidade visual'}</strong><span aria-hidden="true"><Icon name="arrow"/></span></a>}<a href="#construcao"><span>O PROJETO</span><strong>Ler sobre o projeto</strong><span aria-hidden="true"><Icon name="down"/></span></a><a href="#materiais"><span>AS APLICAÇÕES</span><strong>Ver os materiais</strong><span aria-hidden="true"><Icon name="down"/></span></a></nav>
+<nav class="case-entry wrap" aria-label="Explorar este projeto">
+ <a href="#construcao">{verbs[p.slug]||'Ver o processo'} <Icon name="down"/></a>
+ {p.board&&<a class="case-entry-document" href={`/identidades/${p.board}/`}>{p.slug==='acolher-comissao'?'Ver as duas identidades':p.slug==='tadeon'?'Identidade de Tessitura':'Ver a identidade visual'} <Icon name="arrow"/></a>}
+ {p.external?<a href={p.external.url} target="_blank" rel="noopener noreferrer">{p.external.label} <Icon name="arrow"/></a>:<a href="#materiais">Ver os materiais <Icon name="down"/></a>}
+</nav>

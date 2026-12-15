@@ -63,3 +63,4 @@ body.bio-page{background:#091321;color:var(--light);overflow-x:hidden}
 @keyframes celeste{to{rotate:1turn}}
 @keyframes cintilar{50%{opacity:.26}}
 @keyframes chegada{from{opacity:0;translate:0 12px}}
+.carta-glifo .bio-links .carta-peca>img{object-fit:contain;padding:6px;background:#172942}

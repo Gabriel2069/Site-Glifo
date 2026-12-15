@@ -1,34 +1,49 @@
 ---
-import Icon from './Icon.astro';
-const pieces=[
- ['matriz','Matriz de selar','O desenho fica espelhado para sair na posição certa no papel. A matriz tem 50 mm de diâmetro e 1,4 mm de relevo.'],
- ['placa','Placa de bancada','A assinatura ocupa 67 mm dos 85 mm de largura da placa. As letras sobem 0,8 mm acima da base.'],
- ['talho','Módulo Talho','O corte nas bordas permite repetir o desenho lado a lado. As curvas têm 0,7 mm de relevo.']
-];
+import WhatsApp from './WhatsApp.astro';
+import {site} from '../data/site';
 ---
-<section class="section wrap pecas" id="impressao-3d">
- <div class="section-heading">
-  <div><p class="eyebrow">Impressão 3D</p><h2>A linha em<br/><em>relevo.</em></h2></div>
-  <p class="section-description">Na tela, uma linha tem largura. Na impressora, ela também tem altura. Estas simulações mostram como a luz incide sobre três modelos da Glifo.</p>
+<section class="wrap quote-print" id="impressao-3d">
+ <div>
+  <img src="/brand/inscricao/06_impressao.svg" alt="" width="90" height="90" loading="lazy"/>
+  <p class="eyebrow">Impressão 3D</p><h2>O que você quer imprimir?</h2>
+  <p>Conte para que serve a peça. Se precisar encaixar em algo, inclua as medidas. Você pode mandar uma foto, um esboço ou o arquivo 3D pelo WhatsApp.</p>
  </div>
- <div class="estudos">{pieces.map(([id,title,description])=>
-  <figure>
-   <button type="button" class="identity-image-trigger" data-board-image={`/acervo/${id}.webp`} data-board-caption={description} aria-label={`Ampliar: ${title}`}>
-    <img src={`/acervo/${id}.webp`} alt={title} width="1080" height="810" loading="lazy"/>
-    <span class="image-expand" aria-hidden="true"><Icon name="arrow"/></span>
-   </button>
-   <figcaption><h3>{title}</h3><p>{description}</p></figcaption>
-  </figure>)}</div>
+ <form action={site.contact.whatsapp} data-print-quote>
+  <label>Peça e uso previsto<textarea rows="3" name="text" placeholder="Ex. Um suporte de mesa para o celular" maxlength="480" required></textarea></label>
+  <div class="sizing">
+   <label>Medidas aproximadas<input type="text" placeholder="Ex. 10 × 6 × 8 cm" maxlength="65"/></label>
+   <label>Quantidade<input type="number" min="1" value="1" required/></label>
+  </div>
+  <button type="submit"><WhatsApp/>Pedir orçamento pelo WhatsApp</button>
+  <small>Você confere a mensagem antes de enviar.</small>
+ </form>
 </section>
+<script>
+ const quote=document.querySelector<HTMLFormElement>('[data-print-quote]')!;
+ const description=quote.querySelector('textarea')!;
+ description.addEventListener('input',()=>description.setCustomValidity(''));
+ quote.addEventListener('submit',event=>{
+  event.preventDefault();
+  const item=description.value.trim();
+  if(!item){description.setCustomValidity('Descreva a peça que você precisa.');description.reportValidity();return}
+  const [size,amount]=quote.querySelectorAll('input');
+  const link=new URL(quote.action);
+  link.searchParams.set('text',['Olá, Tadeu! Queria um orçamento de impressão 3D.',item,size.value.trim()&&'Medidas aproximadas · '+size.value.trim(),'Quantidade · '+amount.value].filter(Boolean).join('\n'));
+  window.open(link.href,'_blank','noopener,noreferrer');
+ });
+</script>
 <style>
-.pecas{scroll-margin-top:6rem}
-.estudos{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,4vw,70px)}
-figure{margin:0;min-width:0}
-figure:first-child{grid-row:span 2;align-self:center}
-button{display:block;position:relative;overflow:hidden;background:none;border:0;padding:0;width:100%;cursor:zoom-in}
-img{width:100%;height:auto;display:block}
-h3{font-size:clamp(1.6rem,3vw,3rem);margin:1rem 0 .3rem}
-figcaption p{opacity:.8;max-width:42ch}
-@media (prefers-reduced-motion:no-preference){img{transition:transform .7s ease}button:is(:hover,:focus-visible) img{transform:scale(1.055)}}
-@media(max-width:680px){.estudos{grid-template-columns:1fr;gap:3rem}}
+.quote-print{scroll-margin-top:110px;padding-block:clamp(50px,8vw,138px);border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
+.quote-print h2{font:500 clamp(42px,5vw,90px)/1.04 var(--serif);max-width:13ch;margin:17px 0}
+.quote-print p:not(.eyebrow){font:400 16px/1.6 var(--sans);max-width:46ch;color:var(--muted)}
+.quote-print form{display:grid;gap:22px;padding:clamp(22px,3.5vw,72px);background:linear-gradient(115deg,#1a4449,#102731)}
+.quote-print label{display:grid;gap:10px;font:600 14px/1.5 var(--sans);min-width:0}
+.sizing{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+.quote-print :is(input,textarea){padding:13px;min-width:0;width:100%;background:#07141eaa;border:1px solid #b6d7df73;color:white;font:400 15px/1.5 var(--sans)}
+.quote-print :is(input,textarea)::placeholder{color:#bac9ca}
+.quote-print button{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:600 15px var(--sans);cursor:pointer;background:#f2f2e9;color:#102731;border:none}
+.quote-print button:hover{background:#d8ffea}
+.quote-print small{font:400 13px var(--sans)}
+@media(max-width:820px){.quote-print{grid-template-columns:100%}}
+@media(max-width:485px){.sizing{grid-template-columns:1fr}}
 </style>

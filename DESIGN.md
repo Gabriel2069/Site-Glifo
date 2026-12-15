@@ -282,3 +282,13 @@ As imagens de public/provas são reproduções para a web. Os originais permanec
 * Delfas Corpore mantém as aplicações como estudos. Acolher e Comissão registram participação voluntária, sem oferta comercial.
 * Tessitura do Vazio conserva as capas e sete pranchas da coleção original. O kit Fio~Mestre fornece fios, molduras e ornamentos. As capas de demonstração ficam fora da vitrine.
 * A estrela, o arco e o coração invertido do ÁTRIO acompanham os vetores originais do kit. A Glifo usa as peças da série Instagram 02.
+
+## Revisão de curadoria · portfólio
+
+Esta revisão substitui os critérios de seleção de imagens acima. As capas identificam cada trabalho. Na home, uma peça complementar abre a conversa. O caso explica a necessidade, mostra a decisão com uma peça ampliável e informa a contribuição do estúdio. O contato é específico para aquele serviço. A participação na Comissão Grão de Mostarda e no Acolher permanece fora das ofertas e das sugestões comerciais.
+
+* Christiano Tadeu reúne a assinatura, o site público no computador e no celular e a sequência entre as famílias de caminhões, as fichas e o atendimento.
+* Delfas usa apenas as matrizes do perfil e das letras. As versões vieram de 01_Matrizes da coleção da Delfas. A escolha dessas assinaturas não equivale à aprovação integral do manual.
+* O Orbit apresenta sete símbolos oficiais e a redução a uma tinta em 64, 32 e 16 pixels. Ficam fora da seleção os aplicativos de origem e os painéis simulados.
+* A ficha do Tadeon é um exemplo documentado de teste. A entrada é a página pública. No ÁTRIO, o visitante pode girar a letra A para ver a segunda leitura do desenho.
+* Tessitura do Vazio apresenta a coleção original e separa a navegação dos livros do estudo de fios. Os modelos digitais de impressão deixam de ilustrar entregas da Glifo. O serviço tem um formulário para preparar o pedido.
