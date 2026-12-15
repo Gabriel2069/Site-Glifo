@@ -1,4 +1,5 @@
 import {initPouso} from './pouso';
+import {phoneLayout} from './mobile';
 import gsap from 'gsap';
 import {openPortfolio} from './frontispicio';
 
@@ -19,8 +20,12 @@ export function initImpression() {
  const lines=['O sentido de um traço.','A força de um sinal.','A forma de uma ideia.','A marca de um gesto.'];
  function lettering(i:number){
   const words=title.querySelectorAll('.reveal-word');
-  if(!words.length)return;
   const names=lines[i].split(' ');
+  // Reduced motion preserves the original two-line markup, without word masks.
+  if(!words.length){
+   title.firstChild!.textContent=names.slice(0,2).join(' ');
+   title.querySelector('em')!.textContent=names.slice(2).join(' ');
+  }
   words.forEach((word,j)=>{word.textContent=names[j]});
   title.setAttribute('aria-label',lines[i]);
  }
@@ -66,12 +71,13 @@ export function initImpression() {
   frames.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
   const meter=frames[next].querySelector('.tempo-cena');
   const camera=images[next];
+  const phone=phoneLayout.matches;
   const lead=!animate&&intro?1.97:0;
   const duration=next===0?lead+5.65:4.75;
   scene=gsap.timeline({paused:true,defaults:{duration,ease:'none'},onComplete:()=>select((index+1)%frames.length,true)});
   scene.fromTo(meter,{scaleX:0},{scaleX:1});
   if(!reduced.matches && next===0){
-   scene.fromTo(axis,{scale:3.15,rotation:-38},{scale:1,rotation:0,duration:1.95,ease:'expo.out'},lead)
+   scene.fromTo(axis,{scale:phone?1.65:3.15,rotation:-38},{scale:1,rotation:0,duration:1.95,ease:'expo.out'},lead)
     .fromTo(camera,{rotationY:82,rotationX:-27,scale:.45},{rotationY:0,rotationX:0,scale:1,duration:1.62,ease:'power3.out'},lead)
     .fromTo(rings[0],{rotation:-112},{rotation:32,duration:2.25,ease:'power3.out'},lead)
     .to(rings[0],{rotation:75,duration:3.4},lead+2.25)
@@ -79,14 +85,14 @@ export function initImpression() {
     .fromTo(to.querySelector('.tecido'),{scale:1.3},{scale:1,duration},0)
     .fromTo(gleam,{opacity:.84,backgroundPosition:'100% 50%'},{backgroundPosition:'0% 50%',duration:1.22,ease:'sine.inOut'},lead+1.31)
     .set(gleam,{opacity:0},lead+2.54)
-    .to(axis,{scale:1.09,rotation:5,duration:2.75,ease:'sine.inOut'},lead+1.85)
-    .to(axis,{scale:2.4,rotation:26,duration:1.05,ease:'power3.in'},lead+4.6);
+    .to(axis,{scale:phone?1.045:1.09,rotation:5,duration:2.75,ease:'sine.inOut'},lead+1.85)
+    .to(axis,{scale:phone?1.19:2.4,rotation:phone?13:26,duration:1.05,ease:'power3.in'},lead+4.6);
   }else if(!reduced.matches){
    const wide=to.dataset.folha==='mesa';
    const detail=to.dataset.folha==='matriz';
-   scene.fromTo(camera,{scale:wide?1.45:1.26,xPercent:wide?-10:7,rotation:detail?-4:3},
+   scene.fromTo(camera,{scale:phone?1.15:wide?1.45:1.26,xPercent:phone?0:wide?-10:7,rotation:detail?-4:3},
     {scale:1.02,xPercent:0,rotation:0,duration:1.6,ease:'power3.out'},0)
-    .to(camera,{scale:wide?1.12:1.17,xPercent:wide?2:-2,duration:duration-1.6,ease:'sine.inOut'},1.6);
+    .to(camera,{scale:phone?1.08:wide?1.12:1.17,xPercent:phone?0:wide?2:-2,duration:duration-1.6,ease:'sine.inOut'},1.6);
   }
   if(reduced.matches)lettering(next);
   if(animate&&!reduced.matches){
@@ -110,7 +116,7 @@ export function initImpression() {
  }
  async function select(next:number,advance=false){
   const request=++pending;
-  if(next===index){waitingForImage=false;scene.restart();syncSequence();return}
+  if(next===index){waitingForImage=false;syncSequence();return}
   waitingForImage=true;
   syncSequence();
   while(!await ready(sheets[next])){

@@ -46,3 +46,68 @@ test('desktop retains complete grids and hides phone shelf controls',async({page
  await expect(page.locator('.mobile-shelf-navigation').first()).not.toBeVisible();
  for(const id of ['document-shelf'])expect(await page.locator('#'+id).evaluate(e=>getComputedStyle(e).display)).toBe('grid');
 });
+
+test('phone project changes keep the cover, caption and next section in place',async({page})=>{
+ await page.setViewportSize({width:393,height:852});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/#trabalhos');
+ await page.evaluate(()=>document.fonts.ready);
+ const samples=await page.evaluate(()=>{
+  const measure=()=>{
+   const panel=document.querySelector('.collection-panel:not([hidden])')!;
+   const cover=panel.querySelector('.selected-print')!.getBoundingClientRect();
+   const previous=panel.querySelector('.anterior')?.getBoundingClientRect();
+   return [
+    panel.querySelector('.collection-caption')!.getBoundingClientRect().top-cover.bottom,
+    (previous?.top??cover.top)-cover.top,
+    document.querySelector('#glifo')!.getBoundingClientRect().top-cover.top
+   ].map(Math.round);
+  };
+  const results=[measure()];
+  for(const tab of document.querySelectorAll<HTMLButtonElement>('[data-project-tab]')){
+   tab.click();results.push(measure());
+  }
+  return results;
+ });
+ for(const [gap,offset,height] of samples){
+  expect(gap).toBe(0);expect(offset).toBe(0);expect(height).toBe(samples[0][2]);
+ }
+ await expect(page.locator('.collection-panels .anterior')).toHaveCount(0);
+ await expect(page.locator('.collection-panel:visible')).toHaveCount(1);
+});
+
+test('phone opening fits short screens and reduced motion follows each chosen print',async({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await page.evaluate(()=>document.fonts.ready);
+ for(const name of await page.locator('#processo .process-step-name').all()){
+  const fits=await name.evaluate(el=>{
+   const range=document.createRange();range.selectNodeContents(el);
+   const label=range.getBoundingClientRect(),button=el.closest('button')!.getBoundingClientRect();
+   return label.left>=button.left&&label.right<=button.right;
+  });
+  expect(fits).toBe(true);
+ }
+ const headings=['O sentido de um traço.','A força de um sinal.','A forma de uma ideia.','A marca de um gesto.'];
+ for(const [i,name] of headings.entries()){
+  await page.locator('[data-vista]').nth(i).click();
+  await expect(page.locator('#hero-title')).toHaveAccessibleName(name);
+  await expect(page.locator('.impressao-rodape a')).toBeInViewport({ratio:1});
+ }
+});
+
+test('switching mobile services leaves the chosen heading below the fixed header',async({page})=>{
+ await page.setViewportSize({width:393,height:852});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/#servicos');
+ const summary=page.locator('#servicos summary').nth(1);
+ await summary.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
+ await summary.click();
+ await expect(page.locator('#servicos details[open]')).toHaveCount(1);
+ await expect(summary).toHaveAttribute('aria-expanded','true');
+ await expect.poll(()=>summary.evaluate(e=>{
+  const r=e.getBoundingClientRect();
+  return r.top>=document.querySelector('.site-header')!.getBoundingClientRect().bottom-1&&r.bottom<innerHeight/2;
+ })).toBe(true);
+});

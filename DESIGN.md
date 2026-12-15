@@ -292,3 +292,9 @@ Esta revisão substitui os critérios de seleção de imagens acima. As capas id
 * O Orbit apresenta sete símbolos oficiais e a redução a uma tinta em 64, 32 e 16 pixels. Ficam fora da seleção os aplicativos de origem e os painéis simulados.
 * A ficha do Tadeon é um exemplo documentado de teste. A entrada é a página pública. No ÁTRIO, o visitante pode girar a letra A para ver a segunda leitura do desenho.
 * Tessitura do Vazio apresenta a coleção original e separa a navegação dos livros do estudo de fios. Os modelos digitais de impressão deixam de ilustrar entregas da Glifo. O serviço tem um formulário para preparar o pedido.
+
+## Página inicial no celular
+
+* A abertura reserva espaço para o título e o link de trabalhos antes de dimensionar o grifo. As quatro vistas compartilham a mesma área de imagem, mesmo quando a barra do navegador se recolhe.
+* A troca de projeto desloca a capa inteira, preservando a composição das peças. O texto começa sempre abaixo da imagem. As abas do portfólio e as etapas do processo reservam a altura do maior conteúdo de cada grupo.
+* Ao trocar de serviço, o título escolhido permanece visível abaixo do cabeçalho. Com movimento reduzido, a seleção é imediata.

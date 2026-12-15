@@ -353,19 +353,24 @@ const settleCollection=()=>{
 };
 rotationRefresh.push(()=>{if(paused||reduced.matches)settleCollection();});
 function selectProject(index:number,focus=false){
- settleCollection();
  const previous=projectTabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');
+ if(previous===index){
+  keepSelectedTabVisible(projectTabs[index]);
+  return;
+ }
+ settleCollection();
  const former=document.querySelector('.collection-panel:not([hidden]) .vitrine-pecas');
  projectTabs.forEach((tab,i)=>{
   const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
   const panel=document.getElementById(tab.getAttribute('aria-controls')!);if(panel)panel.hidden=!active;
-  if(active){keepSelectedTabVisible(tab);if(focus)tab.focus({preventScroll:true});}
+  if(active){keepSelectedTabVisible(tab,paused||reduced.matches||focus?'instant':'smooth');if(focus)tab.focus({preventScroll:true});}
  });
  const panel=document.getElementById(projectTabs[index]?.getAttribute('aria-controls')||'');
  if(panel&&!paused&&!reduced.matches){
   const cover=panel.querySelector<HTMLElement>('.vitrine-pecas')!;
   const art=cover.querySelectorAll('img');
-  const direction=(index-previous+projectTabs.length)%projectTabs.length===projectTabs.length-1?-1:1;
+  const delta=index-previous;
+  const direction=Math.abs(delta)===projectTabs.length-1?-Math.sign(delta):Math.sign(delta);
   const previousArt=former&&former!==cover?former.cloneNode(true) as HTMLElement:null;
   if(previousArt){
    previousArt.setAttribute('aria-hidden','true');
@@ -376,6 +381,14 @@ function selectProject(index:number,focus=false){
    previousArt?.remove();
    gsap.set(panel.querySelectorAll('.vitrine-pecas img,.collection-caption>*'),{clearProps:'opacity,transform,clipPath'});
   }});
+  if(phoneLayout.matches){
+   // Slide the assembled cover as one print, including the original rotations.
+   if(previousArt)collectionTransition.to(previousArt,{xPercent:-100*direction,duration:.54,ease:'power2.inOut'},0);
+   collectionTransition
+    .fromTo(cover,{xPercent:direction*22},{xPercent:0,duration:.54,ease:'power2.inOut',clearProps:'transform'},0)
+    .fromTo(panel.querySelectorAll('.collection-caption>*'),{y:9,opacity:0},{y:0,opacity:1,duration:.38,stagger:.06},.08);
+   return;
+  }
   if(previousArt)collectionTransition.to(previousArt,{clipPath:direction===1?'inset(0% 100% 0% 0%)':'inset(0% 0% 0% 100%)',duration:.78,ease:'power3.inOut'},0);
   collectionTransition
    .fromTo(art,{rotationY:direction*-38,xPercent:direction*26,yPercent:8,scale:.83,transformPerspective:1050},{rotationY:0,xPercent:0,yPercent:0,scale:1,duration:1.08,stagger:.11,clearProps:'transform'},.1)
