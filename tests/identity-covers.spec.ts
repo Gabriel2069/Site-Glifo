@@ -21,5 +21,5 @@ test('identity covers remain contained at every supported width',async({page})=>
  }
 });
 test('paired project and identity document carry the confirmed period',async({page})=>{
- await page.goto('/trabalhos/acolher-comissao/');await expect(page.locator('.page-intro')).toContainText('2025–2026');await page.goto('/identidades/acolher/');await expect(page.locator('.paired-identity-header')).toContainText('2025–2026');await expect(page.locator('.identity-acolher .identity-document-colophon')).toContainText('2025–2026');await expect(page.locator('.identity-comissao .identity-document-colophon')).toContainText('2025–2026');
+ await page.goto('/trabalhos/acolher-comissao/');await expect(page.locator('.first-read')).toContainText('2025 a 2026');await page.goto('/identidades/acolher/');await expect(page.locator('.paired-identity-header')).toContainText('2025 a 2026');await expect(page.locator('.identity-acolher .identity-document-colophon')).toContainText('2025 a 2026');await expect(page.locator('.identity-comissao .identity-document-colophon')).toContainText('2025 a 2026');
 });

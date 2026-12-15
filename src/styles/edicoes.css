@@ -294,39 +294,7 @@ html[data-identity-document] .identity-board>.identity-local-nav{top:0}
 .identity-directory .acervo-vivo .identity-index-item>.identity-directory-copy :is(h2,p,.fontes-indice){text-align:left;align-self:stretch}
 .identity-directory .acervo-vivo .identity-directory-copy .quiet-link{align-self:start}
 
-/* Peças de tela, gravuras e papelaria em suas proporções de origem. */
-.case-study .estampa.tela .estampa-planos{box-shadow:none}
-.case-study .estampa.tela img:only-child{object-fit:contain;scale:1;filter:drop-shadow(0 18px 18px #0006)}
-.case-orbit .estampa-fundo{background:radial-gradient(ellipse at 65% 72%,#5178a7,#101826 72%);inset:9% 2%;border-radius:50%;clip-path:none}
-.case-tadeon .estampa img{width:50%;height:90%;left:8%;top:1%;rotate:-5deg}
-.case-tadeon .estampa img+img{left:45%;top:10%;rotate:5deg}
-.case-atrio .estampa-1 .estampa-planos img:first-child{width:98%;height:98%;left:1%;top:1%;rotate:-10deg}
-.case-atrio .estampa-1 .estampa-planos img+img{width:54%;height:54%;left:23%;top:23%;rotate:0deg;transform:none}
-.case-atrio .estampa-2 .estampa-planos img+img{width:22%;top:53%;right:11%;height:26%;rotate:0deg}
-.case-atrio .estampa-2 .estampa-planos img:first-child{width:85%}
-.case-tdv .estampa-planos img[src$=".svg"]{background:#0a0d11;padding:4%;height:54%;top:29%;border:1px solid #d4c7a45e}
-.case-tdv .estampa-1 img+img{width:47%}
-.case-study .case-material-grid figure{min-width:0}
-.case-study .case-material-image img{object-fit:contain;max-height:100%;max-width:100%;min-height:0;min-width:0}
-.case-study .case-material-image{width:100%;grid-template-rows:minmax(0,1fr);isolation:isolate}
-.materials-tdv .case-material-grid figure:not(:first-child) button{background:radial-gradient(ellipse at 50% 90%,#253643,#0b1017 80%);padding:10%;height:auto;aspect-ratio:1.65}
-.case-atrio .case-material-image,.identity-atrio .identity-material{background:radial-gradient(ellipse at 20% 10%,#553444,#231425 53%,#102a27)}
-.case-atrio .case-material-image{padding:9%}
-.case-orbit .case-material-image{background:linear-gradient(140deg,#213854,#101826)}
-.case-delfas .case-material-image{background:linear-gradient(133deg,#4a163e,#290a31)}
-.case-delfas .case-material-grid figure:nth-child(2n) button{background:linear-gradient(123deg,#baa0ad,#f6ede3)}
-.case-delfas .case-material-grid img{filter:drop-shadow(2px 12px 16px #17081c4a)}
-.case-christiano .case-material-grid figure:nth-child(2) img,.case-christiano .case-material-grid figure:nth-child(3) img{filter:drop-shadow(0 9px 12px #03091070)}
-.case-christiano .case-material-grid figure:nth-child(2) button,.case-christiano .case-material-grid figure:nth-child(3) button{background:linear-gradient(128deg,#0a3d78 58%,#071a2f 58%)}
-@media(min-width:850px){
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:52px 2vw}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure{grid-column:span 6}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure:first-child{grid-column:span 8}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure:nth-child(2){grid-column:span 4}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure:nth-child(3){grid-column:span 4}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure:nth-child(4){grid-column:span 8}
- .case-study .materials-atrio .case-material-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 2vw}
- .case-study .materials-atrio .case-material-grid>figure:not(:first-child) button{height:auto;aspect-ratio:1.08}
- .case-study .materials-christiano .case-material-grid>figure:nth-child(n+7){grid-column:span 4}
- .case-study :is(.materials-delfas,.materials-tadeon,.materials-christiano) .case-material-grid>figure .case-material-image{height:clamp(315px,33vw,525px);padding:clamp(20px,2.25vw,40px)}
-}
+/* Identidades vetoriais em seus fundos próprios. */
+.identity-atrio .identity-material{background:radial-gradient(ellipse at 20% 10%,#553444,#231425 53%,#102a27)}
+.identity-delfas .identity-material-grid figure:nth-child(2) .identity-material,.indice-papeis img[src*="vertical-ameixa"],.frente-livro img[src*="vertical-ameixa"]{background:#f7f3ed}
+.identity-delfas .linguagem-peca,.identity-delfas .identity-mosaic-mark{background:#290a31}

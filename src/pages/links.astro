@@ -5,10 +5,10 @@ import Icon from '../components/Icon.astro';
 import {site} from '../data/site';
 import '../styles/bio-celestial.css';
 const destinations=[
- ['Trabalhos','Explorar os trabalhos','/trabalhos/','/provas/ct-estrada.webp','/provas/orbit-agora.webp'],
- ['Identidades','Abrir os cadernos de identidade','/identidades/','/provas/df-ondas.webp','/acervo/atrio.webp'],
- ['Serviços','Conhecer os serviços','/#servicos','/provas/gl-impressao.webp','/acervo/talho.webp'],
- ['O estúdio','Conhecer a Glifo','/','/provas/gl-grifo.webp','/brand/oficio/mesa-do-atelie-800.webp']
+ ['Trabalhos','Explorar os trabalhos','/trabalhos/','/provas/ct-site.webp','/provas/ct-telefone.webp'],
+ ['Identidades','Abrir os cadernos de identidade','/identidades/','/selecao/df-compacta-marfim.svg','/acervo/atrio.webp'],
+ ['Serviços','Conhecer os serviços','/#servicos','/provas/gl-editorial.webp','/projects/tdv-cover.webp'],
+ ['O estúdio','Conhecer a Glifo','/','/provas/gl-grifo.webp','/brand/oficio/perfil-do-vigia.webp']
 ];
 const budget=site.contact.whatsapp+'?text='+encodeURIComponent('Olá, Tadeu! Quero um orçamento para impressão 3D.');
 ---
@@ -40,7 +40,7 @@ const budget=site.contact.whatsapp+'?text='+encodeURIComponent('Olá, Tadeu! Que
      <span>{label}</span><Icon name="right"/>
     </a>)}
    <a class="carta-peca" href={budget} target="_blank" rel="noopener noreferrer">
-    <img src="/acervo/matriz.webp" alt="" width="150" height="112"/>
+    <img src="/brand/inscricao/06_impressao.svg" alt="" width="150" height="112"/>
     <span>Impressão 3D<small>Pedir orçamento <WhatsApp/></small></span><Icon name="arrow"/>
    </a>
   </nav>

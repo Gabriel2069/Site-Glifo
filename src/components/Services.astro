@@ -3,12 +3,12 @@ import WhatsApp from './WhatsApp.astro';
 import Icon from './Icon.astro';
 // Actual project materials, ordered from background to foreground.
 const prints=[
- ['/provas/df-sacola','/provas/df-capa','/provas/df-etiqueta'],
+ [],
  ['/provas/ct-fichas','/provas/ct-site','/provas/ct-telefone'],
  ['/identities/tdv/collection-3','/projects/tdv-cover','/projects/tdv-opening'],
  ['/provas/ct-financiamento','/provas/ct-perguntas','/provas/ct-comparacao'],
- ['/acervo/crivo','/provas/deck-atalhos','/acervo/barra'],
- ['/acervo/placa','/acervo/matriz','/acervo/talho']
+ [],
+ []
 ];
 import {services,site,projects} from '../data/site';
 const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie_de_conteudo','05_acervo','06_impressao'];
@@ -25,8 +25,8 @@ const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie
      <div id={`service-detail-${i}`} class="service-detail">
       <div class="service-detail-inner"><div class="service-description"><p>{service.copy}</p><p class="service-delivery-label">O QUE VOCÊ PODE PEDIR</p><ul>{service.items.map(item=><li>{item}</li>)}</ul></div>
        <a class="glifo-action service-contact" href={`${site.contact.whatsapp}?text=${encodeURIComponent(`Olá, Tadeu! Quero conversar sobre ${service.title.toLowerCase()} para meu projeto.`)}`} target="_blank" rel="noopener noreferrer"><WhatsApp/><span>Conversar sobre este serviço</span><span class="action-arrow" aria-hidden="true"><Icon name="arrow"/></span></a>
-       <figure class="service-example" data-proof={i}><div class="service-example-art"><img class="peca-central" src={service.proofImage||prints[i][1]+'.webp'} alt={service.proofAlt||project.title} loading="lazy"/>
-        {[0,2].map(j=><img class={j?'peca-detalhe':'peca-fundo'} src={prints[i][j]+'.webp'} alt="" loading="lazy"/>)}</div><figcaption><span class="service-example-index">0{i+1} / 0{services.length}</span><h4>{project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/${service.title==="Impressão 3D"?"#impressao-3d":""}`}>{service.title==="Impressão 3D"?"Ver as peças":"Explorar o projeto"} <Icon name="arrow"/></a></figcaption></figure>
+       <figure class="service-example" data-proof={i}><div class="service-example-art"><img class="peca-central" src={service.proofImage} alt={service.proofAlt||project.title} loading="lazy"/>
+        {prints[i].length>0&&[0,2].map(j=><img class={j?'peca-detalhe':'peca-fundo'} src={prints[i][j]+'.webp'} alt="" loading="lazy"/>)}</div><figcaption><span class="service-example-index">0{i+1} / 0{services.length}</span><h4>{i===5?'Impressão sob medida':project.title}</h4><p>{service.proofNote}</p><a class="service-proof" href={`/trabalhos/${project.slug}/${service.title==="Impressão 3D"?"#impressao-3d":""}`}>{service.title==="Impressão 3D"?"Preparar o pedido":"Explorar o projeto"} <Icon name="arrow"/></a></figcaption></figure>
       </div>
      </div>
     </details>

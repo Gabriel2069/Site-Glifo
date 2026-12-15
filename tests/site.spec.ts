@@ -5,7 +5,7 @@ test('services and prepared messages point to the confirmed WhatsApp',async({pag
 });
 test('new identities and paired project preserve distinct systems',async({page})=>{
  for(const slug of ['delfas-corpore','comissao','acolher']){await page.goto(`/identidades/${slug}/`);await expect(page.locator('.identity-vision').first()).toBeVisible();await expect(page.locator('.identity-color')).not.toHaveCount(0);await expect(page.locator('.identity-material-grid figure')).not.toHaveCount(0);}
- await page.goto('/trabalhos/acolher-comissao/');await expect(page.locator('.case-material-grid figure')).toHaveCount(6);await expect(page.getByRole('link',{name:/Ver a identidade da Comissão/})).toHaveAttribute('href','/identidades/comissao/');
+ await page.goto('/trabalhos/acolher-comissao/');await expect(page.locator('.case-material-grid figure')).toHaveCount(2);await expect(page.getByRole('link',{name:/Ver a identidade da Comissão/})).toHaveAttribute('href','/identidades/comissao/');
 });
 test('documents have visible home entries and cases share the reading sequence',async({page})=>{
  await page.goto('/');await expect(page.locator('#identidades .brand-document-card')).toHaveCount(8);await page.locator('#identidades a[href="/identidades/tdv/"]').click();await expect(page.getByRole('dialog',{name:'Documento de identidade da marca'})).toBeVisible();await page.getByRole('button',{name:'Fechar documento da marca'}).click();
@@ -99,6 +99,6 @@ test('portfolio filtering keeps the correct case links',async({page})=>{
  await page.goto('/trabalhos/');await expect(page.locator('.index-work')).toHaveCount(8);await page.getByRole('button',{name:'Editorial',exact:true}).click();await expect(page.locator('.index-work:not([hidden])')).toHaveCount(2);await expect(page.locator('[data-project-filter-count]')).toHaveText('2 trabalhos');await page.locator('.index-work:not([hidden])').first().click();await expect(page).toHaveURL(/tdv-editorial\/$/);
 });
 test('all new case routes have local imagery and explicit project context',async({page})=>{
- for(const slug of ['tadeon','tdv-editorial','orbit','atrio','delfas-corpore','christiano-tadeu']){await page.goto('/trabalhos/'+slug+'/');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.case-project-details')).toBeVisible();const layers=page.locator('.case-project-visual .project-art img');await expect(layers).toHaveCount(slug==='orbit'?8:1);for(const layer of await layers.all())expect(await layer.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);}
+ for(const slug of ['tadeon','tdv-editorial','orbit','atrio','delfas-corpore','christiano-tadeu']){await page.goto('/trabalhos/'+slug+'/');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.case-project-details')).toBeVisible();const layers=page.locator('.case-project-visual .project-art img');await expect(layers).toHaveCount(slug==='orbit'?7:1);for(const layer of await layers.all())expect(await layer.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);}
  await expect(page.getByRole('link',{name:'Visitar o site completo'})).toHaveAttribute('href','https://caminhoes.christianotadeu.workers.dev');
 });

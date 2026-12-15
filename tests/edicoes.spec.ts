@@ -42,8 +42,8 @@ test('the chapter artwork loads for all eight cases',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const slug of ['glifo','christiano-tadeu','tdv-editorial','delfas-corpore','acolher-comissao','orbit','atrio','tadeon']){
   await page.goto('/trabalhos/'+slug+'/');
-  const plates=page.locator('.estampa img');
-  expect(await plates.count()).toBeGreaterThan(2);
+  const plates=page.locator('.estampa img, .spread-art img');
+  expect(await plates.count()).toBeGreaterThanOrEqual(slug==='acolher-comissao'?2:3);
   await plates.evaluateAll(images=>Promise.all(images.map(element=>{const image=element as HTMLImageElement;image.loading='eager';return image.decode()})));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  }

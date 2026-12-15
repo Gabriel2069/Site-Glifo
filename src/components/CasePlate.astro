@@ -1,28 +1,19 @@
 ---
 import ProjectVisual from './ProjectVisual.astro';
 import Icon from './Icon.astro';
-import type { Project } from '../data/site';
-interface Props { project:Project }
-const {project}=Astro.props;
-const proofs:Record<string,{src:string;label:string;tone:string}>={
- glifo:{src:'/brand/oficio/matriz-latao.webp',label:'O grifo em baixo-relevo',tone:'#66523c'},
- 'christiano-tadeu':{src:'/provas/ct-site.webp',label:'A marca no site do consultor',tone:'#264a6d'},
- 'delfas-corpore':{src:'/provas/df-ondas.webp',label:'As ondas da Delfas Corpore',tone:'#684c60'},
- 'tdv-editorial':{src:'/projects/tdv-opening.webp',label:'Uma abertura dos livros',tone:'#615f50'},
- 'acolher-comissao':{src:'/identities/acolher/acolher-slide-1.webp',label:'Uma página do Projeto Acolher',tone:'#ab6847'},
- tadeon:{src:'/provas/tn-pessoa.webp',label:'Ficha no celular',tone:'#49433b'},
- orbit:{src:'/provas/deck-painel.webp',label:'O painel do Orbit Deck',tone:'#315174'},
- atrio:{src:'/acervo/membranas.webp',label:'Membranas do ÁTRIO',tone:'#543447'}
-};
-const proof=proofs[project.slug];
+import type {Project} from '../data/site';
+interface Props {project:Project}
+const {project:p}=Astro.props;
+const source=p.slug==='christiano-tadeu'?'/provas/ct-site.webp':p.slug==='orbit'?'/acervo/crivo.webp':p.image;
+const caption=p.slug==='christiano-tadeu'?'Site de Christiano Tadeu':p.caption||p.alt;
 ---
-<figure id="case-cover" class={`case-project-visual wrap plate plate-${project.slug}`} style={`--plate-tone:${proof.tone}`}>
- <div class="plate-spread">
-  <ProjectVisual project={project} eager/>
-  <button type="button" class="plate-detail" data-board-image={proof.src} data-board-caption={proof.label} aria-label={`Ampliar: ${proof.label}`}>
-   <img src={proof.src} alt="" width="960" height="650"/>
-   <span>{proof.label} <Icon name="arrow"/></span>
-  </button>
- </div>
- <figcaption>{project.caption}</figcaption>
+<figure id="case-cover" class="case-project-visual">
+ <ProjectVisual project={p} eager/>
+ <button type="button" class="look" data-board-image={source} data-board-caption={caption} aria-label={`Ampliar: ${caption}`}><Icon name="arrow"/></button>
 </figure>
+<style>
+figure.case-project-visual{position:relative;margin:0;min-width:0;width:100%;padding:0;align-self:center}
+figure.case-project-visual :global(.folio-art){width:100%;height:auto;min-height:0;aspect-ratio:1.3}
+.look{position:absolute;inset:auto 12px 12px auto;display:grid;place-items:center;width:44px;height:44px;color:white;border:1px solid #fff5;background:#071121cf;border-radius:100%;cursor:zoom-in;z-index:4}
+.look:hover,.look:focus-visible{color:#071121;background:white}
+</style>

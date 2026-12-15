@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import type {Project} from '../data/site';
+interface Props {project:Project}
+const {project:p}=Astro.props;
+const pictures:Record<string,string[][]>={
+ christiano:[['ct-delivery.webp','ct-meteor.webp'],['ct-fichas.webp']],
+ tadeon:[['tn-pessoa.webp','tn-vinculos.webp','tn-recursos.webp'],['tn-acao.webp']],
+ tdv:[['/acervo/fio.webp'],['/projects/tdv-opening.webp','selo-editorial.svg']],
+ atrio:[['at-atrio.svg'],['at-orbita.svg','at-estrela.svg']],
+ delfas:[['/selecao/df-vertical-ameixa.svg','/selecao/df-compacta-marfim.svg'],['/selecao/df-simbolo-champanhe.svg','/selecao/df-simbolo-ameixa.svg']],
+ orbit:[['link.svg','dock.svg','click.svg']],
+ acolher:[['/identities/acolher/comissao-slide-1.webp'],['/identities/acolher/acolher-slide-1.webp']]
+};
+const labels:Record<string,string[][]>={
+ christiano:[['Família Delivery','Família Meteor'],['Consulta de fichas técnicas']],
+ tadeon:[['Pessoa','Vínculos','Recursos'],['Campos de ação na partida']],
+ tdv:[['Fio~Mestre'],['Abertura de capítulo','Selo editorial']],
+ atrio:[['O A e o coração'],['Órbita','Estrela']],
+ delfas:[['Assinatura vertical','Assinatura compacta'],['Perfil sobre ameixa','Perfil sobre marfim']],
+ orbit:[['Link','Dock','Click']],
+ acolher:[['Apresentação da Comissão'],['Reunião de voluntários']]
+};
+const theme=p.theme!;
+---
+<div class={`sequence sequence-${theme}`}>
+ {theme==='tadeon'&&<p class="demo-note wrap">A ficha de Iria dos Testemunhos vem do ambiente de testes do Tadeon. Os dados da personagem são fictícios.</p>}
+ {p.sections?.map(({title,text},i)=>
+  <section class={`spread spread-${i}`}>
+   <div class="spread-copy"><h2>{title}</h2><p>{text}</p>
+    {theme==='atrio'&&i===0&&<button type="button" class="invert-mark" aria-pressed="false">Girar o símbolo <span aria-hidden="true">↻</span></button>}
+   </div>
+   <div class="spread-art">
+    {pictures[theme][i].map((file,k)=>{
+     const src=file.startsWith('/')?file:'/provas/'+file;
+     const caption=labels[theme][i][k];
+     return <button type="button" class="piece" data-board-image={src} data-board-caption={caption} aria-label={`Ampliar: ${caption}`}><img src={src} alt={caption} loading="lazy"/><span aria-hidden="true"><Icon name="arrow"/></span></button>
+    })}
+   </div>
+  </section>)}
+</div>
+<script>
+ document.querySelector('.invert-mark')?.addEventListener('click',({currentTarget})=>{
+  const button=currentTarget as HTMLButtonElement;
+  button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+ });
+</script>
