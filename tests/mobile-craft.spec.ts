@@ -81,6 +81,14 @@ test('phone opening fits short screens and reduced motion follows each chosen pr
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
  await page.evaluate(()=>document.fonts.ready);
+ for(const name of await page.locator('#processo .process-step-name').all()){
+  const fits=await name.evaluate(el=>{
+   const range=document.createRange();range.selectNodeContents(el);
+   const label=range.getBoundingClientRect(),button=el.closest('button')!.getBoundingClientRect();
+   return label.left>=button.left&&label.right<=button.right;
+  });
+  expect(fits).toBe(true);
+ }
  const headings=['O sentido de um traço.','A força de um sinal.','A forma de uma ideia.','A marca de um gesto.'];
  for(const [i,name] of headings.entries()){
   await page.locator('[data-vista]').nth(i).click();

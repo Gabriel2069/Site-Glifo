@@ -60,6 +60,10 @@
  .impressao .impressao-campo[data-prova] .impressao-rodape {width:100%}
  .impressao .impressao-campo[data-prova] h1 {font-size:clamp(54px,16.5vw,106px)}
  .impressao .cena-folha .matriz-cena,.impressao .cena-folha .mesa-cena {height:var(--altura-prova)}
+ #processo .process-tabs button {padding-inline:clamp(5px,1.65vw,11px)}
+ #processo .process-step-name {font-size:clamp(21px,6.6vw,39px)}
+ #processo .process-coordinate {gap:clamp(6px,2.1vw,12px)}
+ #processo .method-sign {width:clamp(32px,9vw,40px);height:auto;aspect-ratio:1}
  .editorial-home .process-panel .folha-processo {
   grid-template: minmax(0,1fr) / minmax(0,1fr);height:clamp(200px,57vw,270px)
  }
