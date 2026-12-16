@@ -12,3 +12,8 @@ test('Spoolman adapter and label',()=>{assert.deepEqual(domain.parseSpoolCode('W
 import {meshTools} from '../worker/atelier-mesh.mjs';
 test('local binary STL geometry and corrupt input',()=>{const b=new ArrayBuffer(134),v=new DataView(b);v.setUint32(80,1,true);[0,0,0,10,0,0,0,20,3].forEach((n,i)=>v.setFloat32(96+i*4,n,true));const m=meshTools.parseSTL(b);assert.equal(m.faces,1);assert.deepEqual(m.dimensions,[10,20,3]);assert.throws(()=>meshTools.parseSTL(new ArrayBuffer(84)));});
 test('local ASCII STL geometry',()=>{const b=new TextEncoder().encode('solid t\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 10 0 0\nvertex 0 20 3\nendloop\nendfacet\nendsolid t').buffer;assert.deepEqual(meshTools.parseSTL(b).dimensions,[10,20,3]);});
+
+import {matrixTools} from '../worker/atelier-matrix.mjs';
+import {sanitizeSnapshot} from '../worker/atelier-telemetry.mjs';
+test('parametric matrix rejects invalid dimensions and exposes SVG',()=>{const p={kind:'tag',w:60,h:30,radius:4,hole:4,margin:4};assert.ok(matrixTools.svg(p).includes('<circle'));assert.throws(()=>matrixTools.geometry({...p,radius:50}));assert.equal(matrixTools.geometry({...p,kind:'disc'}).h,60)});
+test('telemetry snapshot filters unknown fields and rejects duplicates',()=>{const s={status:'printing',progress:40,remainingMinutes:60,nozzle:210,bed:60,ams:[{slot:1,material:'PLA',color:'#ffffff',remaining:90}],password:'never store'};const n=sanitizeSnapshot(s,0);assert.equal(n.progress,40);assert.equal(n.password,undefined);assert.throws(()=>sanitizeSnapshot({...s,ams:[s.ams[0],s.ams[0]]}));assert.throws(()=>sanitizeSnapshot({...s,progress:110}));});

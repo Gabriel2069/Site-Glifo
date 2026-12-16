@@ -5,10 +5,16 @@ Never place secrets in this file. No printer commands are issued.
 """
 import json, os, time, urllib.request, urllib.error, urllib.parse
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+opener = urllib.request.build_opener(NoRedirect())
+
 def get_json(url, token, payload=None):
     body = None if payload is None else json.dumps(payload).encode()
     req = urllib.request.Request(url, data=body, headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as res:
+    with opener.open(req, timeout=15) as res:
         return json.load(res)
 
 def main():

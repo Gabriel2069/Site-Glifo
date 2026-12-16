@@ -8,5 +8,5 @@ export function matrixStudy(data){
  const x=(b.width-g.w)/2,y=(b.height-g.h)/2;
  b.nodes.push(node('rect',{name:'Contorno da peça',x,y,w:g.w,h:g.h,radius:g.r,fillRole:'',fill:'#E8EBE9',stroke:'#18212C',strokeWidth:.2,text:''}));
  if(g.hole)b.nodes.push(node('circle',{name:'Marca de furo (não é subtração booleana)',x:x+g.cx-g.hole/2,y:y+g.cy-g.hole/2,w:g.hole,h:g.hole,fillRole:'',fill:'#F5F4F0',stroke:'#18212C',strokeWidth:.2,text:''}));
- d.boards.push(b);s.lastBoardId=b.id;s.lastTool='canvas';s.description='Matriz proveniente do Atelier. Prancha de referência, não arquivo CAD ou operação booleana.';if(!validateStudy(s))throw Error('Matriz inválida para o Studio.');return s;
+ d.boards.push(b);s.lastBoardId=b.id;s.lastTool='artboards';s.description='Matriz proveniente do Atelier. Prancha de referência, não arquivo CAD ou operação booleana.';if(!validateStudy(s))throw Error('Matriz inválida para o Studio.');return s;
 }

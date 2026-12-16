@@ -77,7 +77,7 @@ function projectWorkspace(id){
  append(summary,el('p',project.stage||'Planejamento','eyebrow'),el('p',project.client||'Projeto autoral','muted'));
  if(project.scope)summary.append(el('p',project.scope));
  const linkedTasks=state.tasks.filter(t=>t.projectId===id),checks=state.checklists.filter(c=>c.projectId===id),responses=state.responses.filter(r=>r.projectId===id);
- append(summary,el('p',[shortDate(project.due),project.service].filter(Boolean).join(' · '),'muted'),append(el('div',undefined,'actions'),btn('Editar projeto',()=>edit('projects',id)),btn('Nova tarefa',()=>edit('tasks',undefined,{projectId:id}),'primary'),btn('Adicionar checklist',()=>checklistPicker(id)),btn('Abrir no Glifo Studio',()=>{studioProjectContext=id;dialog.close();navigate('studio');})));
+ append(summary,el('p',[shortDate(project.due),project.service].filter(Boolean).join(' · '),'muted'),append(el('div',undefined,'actions'),btn('Editar projeto',()=>edit('projects',id)),btn('Nova tarefa',()=>edit('tasks',undefined,{projectId:id}),'primary'),btn('Adicionar checklist',()=>checklistPicker(id)),btn('Abrir no Glifo Studio',()=>{studioProjectContext=id;dialog.close();navigate('studio');}),link('Produção no Atelier','/admin/atelier/?project='+encodeURIComponent(id),'button')));
  body.append(summary);
  const tasks=el('section',undefined,'workspace-section');tasks.append(el('h3','Ações do projeto'));if(!linkedTasks.length)empty(tasks,'Nenhuma tarefa vinculada. A próxima ação pode começar aqui.');else linkedTasks.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).forEach(t=>tasks.append(taskRow(t)));body.append(tasks);
  const resources=el('section',undefined,'workspace-section');resources.append(el('h3','Respostas e conferências'));
