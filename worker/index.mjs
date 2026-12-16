@@ -1,3 +1,5 @@
+import {atelierApi} from './atelier.mjs';
+import {atelierView} from './atelier-view.mjs';
 import {StudioStore} from './studio.mjs';
 import {studioRuntime} from './studio-runtime.mjs';
 import {ClientForms} from './forms.mjs';
@@ -54,6 +56,7 @@ export class GlifoWorkspace{
     return json({ok:true},200,{'Set-Cookie':cookie(token)});
    }
    const session=await this.session(request);if(!session)return json({error:'Entre novamente para continuar.'},401);
+   if(path==='/api/admin/atelier')return await atelierApi(request,this.ctx.storage,json,body);
    if(path==='/api/admin/session'&&method==='GET')return json({ok:true,expires:session.expires});
    if(path==='/api/admin/logout'&&method==='POST'){await this.ctx.storage.delete(session.key);return json({ok:true},200,{'Set-Cookie':cookie('',true)});}
    if(path==='/api/admin/studio/runtime'&&method==='GET')return new Response(studioRuntime,{headers:{...privateHeaders,'Content-Type':'application/javascript; charset=utf-8'}});
@@ -94,6 +97,9 @@ export default{async fetch(request,env){
  }
  if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
  if(formPage)return view(formView);
- if(path!=='/admin'&&path!=='/admin/')return new Response('Não encontrado',{status:404,headers:privateHeaders});
- const session=await stub.fetch(new Request(new URL('/api/admin/session',request.url),request));return view(session.ok?adminView:loginView);
+ if(path!=='/admin'&&path!=='/admin/'&&path!=='/admin/atelier/'&&path!=='/admin/atelier')return new Response('Não encontrado',{status:404,headers:privateHeaders});
+ const session=await stub.fetch(new Request(new URL('/api/admin/session',request.url),request));
+ if(!session.ok)return view(loginView);
+ if(path.startsWith('/admin/atelier'))return view(atelierView);
+ return view(adminView.replace('<p class="nav-group-label">Acervo</p>','<a class="button" href="/admin/atelier/">Atelier · produção 3D</a><p class="nav-group-label">Acervo</p>'));
 }};

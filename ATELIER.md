@@ -1,0 +1,15 @@
+# Atelier · produção 3D
+
+Base: ae308c309cfa7dfc06956bf136786756985d415c. Escopo isolado da vitrine e Glifo Studio. A rota privada /admin/atelier/ reutiliza autenticação e CSP do Worker, com registro separado atelier:production:v1 e If-Match. Nenhum binding, serviço pago ou mudança de namespace. Dados vazios no início.
+
+## Referências e adoção
+
+- [Spoolman](https://github.com/Donkie/Spoolman) (MIT): inventário por bobina, peso e custo; importação manual do JSON de /api/v1/spool. Formato ainda precisa de prova com instância real.
+- [Manyfold](https://github.com/manyfold3d/manyfold) (AGPL-3.0): catálogo nativo de metadados, formato, origem e licença; sem código copiado, armazenamento de STL/3MF ou visualizador 3D.
+- [3DMRP](https://github.com/MKloberg/3dmrp): referência funcional de fila, orçamento e baixa de consumo. Licença não confirmada, nenhum código copiado.
+- [HA Bambu Lab](https://github.com/greghesp/ha-bambulab) (MIT): registro manual de estado A1; telemetria MQTT/HA requer ponte local autenticada, não implementada. Não publicar IP, token ou comandos de máquina.
+- [Graphite](https://github.com/GraphiteEditor/Graphite) (Apache-2.0): matriz retangular SVG paramétrica nativa, não o motor Graphite. Nenhum código externo copiado.
+
+## Limites e crivo
+
+Uma bobina por pedido nesta primeira versão; consumo total registrado manualmente. Potência e tarifa são fornecidas pelo operador; energia estimada, não medida. Receita acordada não equivale a pagamento recebido. Exportação JSON sem restauração neste incremento. Nenhum dado real predefinido. A interface mantém a paleta do DESIGN.md, Almendra, assinatura oficial e separação de funções. Não há preview renderizado, teste autenticado ou publicação comprovados. Testes unitários: node --test tests/atelier-unit.test.mjs. Rodar também npm run check, npm run build, testes admin isolados e inspecionar desktop/mobile antes de integrar. O cálculo e baixa são reproduzidos no cliente; o endpoint valida estrutura e usa concorrência otimista. Testar conflito, origem, sessão, estoque e importação. Pendências: multi-material/AMS, consumo real de energia, arquivos e preview 3D, importações adicionais, restauração, integração real Bambu, revisão visual independente.
