@@ -1,3 +1,5 @@
+import {bridgeAdmin,receiveTelemetry} from './atelier-telemetry.mjs';
+import {matrixStudy} from './atelier-studio.mjs';
 import {atelierApi} from './atelier.mjs';
 import {atelierView} from './atelier-view.mjs';
 import {StudioStore} from './studio.mjs';
@@ -42,6 +44,7 @@ export class GlifoWorkspace{
  async fetch(request){
   const path=new URL(request.url).pathname,method=request.method;
   try{
+   if(path==='/api/atelier/telemetry')return await receiveTelemetry(request,this.ctx.storage,json,body);
    if(path.startsWith('/api/forms/'))return await this.forms.public(request);
    if(path==='/api/admin/login'&&method==='POST'){
     const data=await body(request);if(typeof data.password!=='string'||data.password.length>128)return json({error:'Confira a senha.'},400);
@@ -56,6 +59,8 @@ export class GlifoWorkspace{
     return json({ok:true},200,{'Set-Cookie':cookie(token)});
    }
    const session=await this.session(request);if(!session)return json({error:'Entre novamente para continuar.'},401);
+   if(path==='/api/admin/atelier/bridge')return await bridgeAdmin(request,this.ctx.storage,json);
+   if(path==='/api/admin/atelier/matrix'&&method==='POST'){const d=await body(request,8192);let s;try{s=matrixStudy(d)}catch(e){return json({error:e.message},400)}if(s.projectId){const w=await this.ctx.storage.get('workspace');if(!w?.state?.projects?.some(p=>p.id===s.projectId))return json({error:'Projeto não encontrado.'},400)}const url=new URL('/api/admin/studio/studies/'+s.id,request.url);return this.studio.fetch(new Request(url,{method:'PUT',headers:{'Content-Type':'application/json','If-Match':'0'},body:JSON.stringify({data:s})}));}
    if(path==='/api/admin/atelier')return await atelierApi(request,this.ctx.storage,json,body);
    if(path==='/api/admin/session'&&method==='GET')return json({ok:true,expires:session.expires});
    if(path==='/api/admin/logout'&&method==='POST'){await this.ctx.storage.delete(session.key);return json({ok:true},200,{'Set-Cookie':cookie('',true)});}
@@ -86,10 +91,11 @@ function view(html){const nonce=random();return new Response(html.replaceAll('NO
 export default{async fetch(request,env){
  const url=new URL(request.url);let path;try{path=decodeURIComponent(url.pathname);}catch{return new Response('Pedido inválido',{status:400});}
  const formPage=/^\/responder\/[A-Za-z0-9_-]{43}\/?$/.test(path);
- const protectedPath=formPage||path==='/admin'||path.startsWith('/admin/')||path.startsWith('/api/admin/')||path.startsWith('/api/forms/');
+ const protectedPath=path==='/api/atelier/telemetry'||formPage||path==='/admin'||path.startsWith('/admin/')||path.startsWith('/api/admin/')||path.startsWith('/api/forms/');
  if(!protectedPath)return env.ASSETS.fetch(request);
  if(!env.WORKSPACE)return json({error:'O espaço interno ainda não foi habilitado nesta publicação.'},503);
  const stub=env.WORKSPACE.get(env.WORKSPACE.idFromName('glifo-workspace-v1'));
+ if(path==='/api/atelier/telemetry'){if(request.method!=='POST')return json({error:'Método não permitido.'},405);if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Formato não permitido.'},415);return stub.fetch(request);}
  if(path.startsWith('/api/admin/')||path.startsWith('/api/forms/')){
   if(request.method!=='GET'&&request.headers.get('Origin')!==url.origin)return json({error:'Origem não permitida.'},403);
   if(request.method!=='GET'&&!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Formato não permitido.'},415);
