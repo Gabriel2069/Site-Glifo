@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
-    "build": "astro build",
+    "build": "npm run prepare:admin && astro build",
     "preview": "astro preview --host 0.0.0.0",
     "check": "astro check",
     "deploy": "npm run build && wrangler deploy",
     "test": "playwright test",
     "prepare:admin": "node worker/prepare-views.mjs",
-    "test:admin": "node tests/run-admin.mjs"
+    "test:admin": "node --test tests/atelier-unit.test.mjs && node tests/run-admin.mjs"
   },
   "dependencies": {
     "@astrojs/check": "0.9.10",

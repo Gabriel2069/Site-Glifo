@@ -11,6 +11,7 @@
       "/admin",
       "/admin/*",
       "/api/admin/*",
+      "/api/atelier/telemetry",
       "/api/forms/*",
       "/responder/*"
     ]
