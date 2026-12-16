@@ -33,3 +33,9 @@ Ajuste de continuidade: atalhos de projeto abrem pedidos filtrados; pranchas che
 Visão geral usa a mesma telemetria da bancada; posições AMS têm representação vetorial com cor reportada e progresso quando disponível. Edição de bobinas preserva localização/lote e material importado; validação de reserva, exportação CSV de custos e descarte do token da janela ao fechar. Teste integrado inclui consumo de duas bobinas e rejeição de revisão antiga. Escopo da biblioteca permanece secundário. A verificação física e a instalação da ponte não foram realizadas.
 
 Correção de empacotamento após falha de abertura no CI: runtime do Atelier passa pelo mesmo esbuild/IIFE do Studio e é entregue sob CSP nonce, sem serialização de funções transformadas pelo Wrangler. Rota de entrada de telemetria incluída explicitamente em run_worker_first. Teste registra diagnóstico real de página e erros de script.
+
+## Refinamento editorial pós-merge
+
+CSS e marcação de navegação apenas; domínio, APIs, armazenamento e runtime preservados. Abertura com a fotografia oficial carta.webp da mesa Glifo, tipografia Almendra e Manrope, ícones lineares de navegação, composição assimétrica, bancada AMS em quadrantes, cores de trilhas discretas, custos em colunas responsivas, matriz em papel quadriculado e tratamentos de foco. Capturas automatizadas adicionais para comparar as seções em desktop e celular. Sem alegar revisão visual humana antes de inspecionar a prova.
+
+Segunda rodada visual: ritmo real dos pedidos por etapa, leitura de bobinas com saldo livre e reservado, indicadores de custo de pedidos concluídos, painel de telemetria com números destacados e matriz ampliada. Nenhuma alteração nas APIs, persistência ou cálculos do domínio. Fotografia da mesa oficial de ateliê. Revisão local de sintaxe concluída; novo CI necessário.
