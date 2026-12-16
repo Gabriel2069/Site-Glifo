@@ -18,9 +18,9 @@ export function finish(state,orderId,actual){
 export async function atelierApi(request,storage,json,body){
  const key='atelier:production:v1', method=request.method;
  if(method==='GET')return json(await storage.get(key)||{version:0,state:initial()});
- if(method!=='PUT')return json({error:'Método não permitido.'},405);
+ if(!['PUT','POST'].includes(method))return json({error:'Método não permitido.'},405);
  const data=await body(request,128*1024),header=request.headers.get('if-match'),expected=Number(header);
  if(header===null||!Number.isSafeInteger(expected)||expected<0)return json({error:'Recarregue a versão antes de salvar.'},428);
- if(!validate(data.state))return json({error:'Registros inválidos ou limite de armazenamento excedido.'},400);
- return storage.transaction(async tx=>{const old=await tx.get(key)||{version:0,state:initial()};if(old.version!==expected)return json({error:'Outra sessão alterou o Atelier. Recarregue antes de editar.'},409);const record={version:old.version+1,state:data.state};await tx.put(key,record);return json(record)});
+ if(method==='PUT'&&!validate(data.state))return json({error:'Registros inválidos ou limite de armazenamento excedido.'},400);
+ return storage.transaction(async tx=>{const old=await tx.get(key)||{version:0,state:initial()};if(old.version!==expected)return json({error:'Outra sessão alterou o Atelier. Recarregue antes de editar.'},409);let next=data.state;if(method==='POST'){try{next=finish(old.state,data.orderId,data.actual)}catch(e){return json({error:e.message},400)}}if(!validate(next))return json({error:'Registros inválidos.'},400);const record={version:old.version+1,state:next};await tx.put(key,record);return json(record)});
 }
