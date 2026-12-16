@@ -9,3 +9,6 @@ await writeFile(new URL('./views.mjs',import.meta.url),'export const loginView='
 
 const result=await build({entryPoints:[new URL('studio/app.mjs',dir).pathname],bundle:true,format:'iife',platform:'browser',minify:true,write:false,target:'es2022'});
 await writeFile(new URL('./studio-runtime.mjs',import.meta.url),'export const studioRuntime='+JSON.stringify(result.outputFiles[0].text)+';\n');
+
+const atelier=await build({entryPoints:[new URL('atelier-client.mjs',dir).pathname],bundle:true,format:'iife',platform:'browser',minify:true,write:false,target:'es2022'});
+await writeFile(new URL('./atelier-runtime.mjs',import.meta.url),'export const atelierRuntime='+JSON.stringify(atelier.outputFiles[0].text)+';\n');

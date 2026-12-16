@@ -31,3 +31,5 @@ Ajuste de continuidade: atalhos de projeto abrem pedidos filtrados; pranchas che
 ## Fechamento do escopo
 
 Visão geral usa a mesma telemetria da bancada; posições AMS têm representação vetorial com cor reportada e progresso quando disponível. Edição de bobinas preserva localização/lote e material importado; validação de reserva, exportação CSV de custos e descarte do token da janela ao fechar. Teste integrado inclui consumo de duas bobinas e rejeição de revisão antiga. Escopo da biblioteca permanece secundário. A verificação física e a instalação da ponte não foram realizadas.
+
+Correção de empacotamento após falha de abertura no CI: runtime do Atelier passa pelo mesmo esbuild/IIFE do Studio e é entregue sob CSP nonce, sem serialização de funções transformadas pelo Wrangler. Rota de entrada de telemetria incluída explicitamente em run_worker_first. Teste registra diagnóstico real de página e erros de script.
