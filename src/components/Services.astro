@@ -14,10 +14,10 @@ import {services,site,projects} from '../data/site';
 const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie_de_conteudo','05_acervo','06_impressao'];
 ---
 <section class="service-offer services-studio section wrap" id="servicos" aria-labelledby="services-title">
- <div class="section-heading"><div><p class="eyebrow">Serviços</p><h2 id="services-title">O que a Glifo<br/><em>faz.</em></h2></div><div class="ofertas-papeis" aria-hidden="true"><img src="/brand/edicao/aplicacoes.webp" alt="" loading="lazy"/><img src="/brand/edicao/editorial.webp" alt="" loading="lazy"/><img src="/brand/edicao/frentes.webp" alt="" loading="lazy"/></div><p class="section-description">Você pode trazer uma ideia, uma marca que já usa ou um arquivo pronto para imprimir.</p></div>
+ <div class="section-heading"><div><p class="eyebrow">Serviços</p><h2 id="services-title">O que a Glifo<br/><em>faz.</em></h2></div><div class="ofertas-papeis" aria-hidden="true"><img src="/brand/edicao/aplicacoes.webp" alt="" loading="lazy"/><img src="/brand/edicao/editorial.webp" alt="" loading="lazy"/><img src="/brand/edicao/frentes.webp" alt="" loading="lazy"/></div><p class="section-description">Você pode me procurar para criar uma marca do zero ou para resolver algo pontual, como adaptar um catálogo para o celular.</p></div>
  <div class="service-workbench" data-services>
   <div class="service-standby" aria-hidden="true"><img src="/brand/symbol.png" alt="" width="1254" height="1254" loading="lazy"/><span>IDEIA · FORMA · PRESENÇA</span></div>
-  <div class="service-register"><h3>As frentes <em>do estúdio.</em></h3></div>
+  <div class="service-register"><h3>Áreas <em>de trabalho.</em></h3></div>
   <div class="service-accordion">
    {services.map((service,i)=>{const project=projects.find(p=>p.slug===service.example)!;return <article>
     <details data-service open={i===0}>
@@ -33,5 +33,5 @@ const icons=['01_matriz_de_identidade','02_pagina_digital','03_edicao','04_serie
    </article>})}
   </div>
  </div>
- <p class="service-offer-note">Antes de começar, combinamos o que você vai receber, o prazo e o valor.</p>
+ <p class="service-offer-note">Para pedir um orçamento, me diga o que precisa e para quando. Se faltar alguma informação, eu te pergunto.</p>
 </section>

@@ -298,3 +298,9 @@ Esta revisão substitui os critérios de seleção de imagens acima. As capas id
 * A abertura reserva espaço para o título e o link de trabalhos antes de dimensionar o grifo. As quatro vistas compartilham a mesma área de imagem, mesmo quando a barra do navegador se recolhe.
 * A troca de projeto desloca a capa inteira, preservando a composição das peças. O texto começa sempre abaixo da imagem. As abas do portfólio e as etapas do processo reservam a altura do maior conteúdo de cada grupo.
 * Ao trocar de serviço, o título escolhido permanece visível abaixo do cabeçalho. Com movimento reduzido, a seleção é imediata.
+
+## Voz do site público
+
+O texto apresenta o trabalho de Gabriel Tadeu em primeira pessoa, com exemplos que o visitante pode conferir nas peças. Ao falar da trajetória, a referência é a experiência prática. Cada serviço explica o que se pode pedir e cada projeto mostra uma escolha concreta. Nas Cartas de Ofício, as perguntas partem de situações que o cliente pode reconhecer.
+
+O lema, os nomes das marcas e os termos próprios dos projetos permanecem como foram aprovados. Acolher e Comissão Grão de Mostarda aparecem no contexto da participação voluntária, sem convite comercial.

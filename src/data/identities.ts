@@ -17,18 +17,18 @@ export const identities: IdentityBoard[] = [
       {
         image: "/brand/oficio/assinatura-glifo-lunar.svg",
         title: "O nome desenhado",
-        caption: "Assinatura nominal final. A asa e a cauda aproximam o nome da figura escolhida pela marca."
+        caption: "Na palavra Glifo, a primeira curva é a da asa. A última é a da cauda."
       },
       {
         image: "/brand/oficio/emblema-do-grifo-lunar.svg",
-        title: "Um glifo representativo",
-        caption: "O grifo é o emblema da Glifo e uma das figuras de seu imaginário. Ele pode aparecer sozinho quando o nome já estiver conhecido."
+        title: "O grifo",
+        caption: "Uso o emblema sozinho em espaços pequenos, como a aba do navegador."
       }
     ],
     colors: [
       {name: "Azul-tinta", hex: "#091321", role: "Fundo principal."},
-      {name: "Violeta", hex: "#351F53", role: "Capas e campos de expressão."},
-      {name: "Petróleo", hex: "#123F49", role: "Planos de apoio."},
+      {name: "Violeta", hex: "#351F53", role: "Capas e fundos."},
+      {name: "Petróleo", hex: "#123F49", role: "Fundos de seção."},
       {name: "Prata", hex: "#C5CFD2", role: "Legendas e detalhes."},
       {name: "Lunar", hex: "#E8EBE9", role: "Páginas claras e assinaturas."},
       {name: "Latão", hex: "#C4AA78", role: "Marcas de atenção e pequenos sinais."}
@@ -37,7 +37,7 @@ export const identities: IdentityBoard[] = [
       {name: "Almendra", sample: "O sentido de um traço.", family: "Almendra", weight: 500, role: "Títulos, aberturas e passagens narrativas."},
       {
         name: "Manrope",
-        sample: "Identidade, páginas e materiais para aquilo que você precisa comunicar.",
+        sample: "O desenho do grifo começa na curva da asa.",
         family: "Manrope",
         weight: 400,
         role: "Texto de uso, navegação e informações do projeto."
@@ -70,7 +70,7 @@ export const identities: IdentityBoard[] = [
       {
         image: "/identities/ct/logo-dark.webp",
         title: "Assinatura sobre escuro",
-        caption: "A versão negativa mantém a leitura do nome e do caminhão sobre o azul profundo."
+        caption: "No fundo azul, o caminhão e as letras aparecem em branco."
       },
       {image: "/identities/ct/symbol-light.webp", title: "Isotipo sobre claro", caption: "As iniciais e o caminhão formam uma assinatura compacta."},
       {image: "/identities/ct/symbol-dark.webp", title: "Isotipo sobre escuro", caption: "Variação para aplicações em fundo escuro."}
@@ -97,11 +97,11 @@ export const identities: IdentityBoard[] = [
     language: [
       {
         title: "A pessoa à frente da marca",
-        copy: "O nome de Christiano organiza a comunicação. A apresentação o situa como consultor vinculado à Belcar Caminhões e preserva a diferença entre seu canal profissional e os canais institucionais."
+        copy: "Christiano é consultor da Belcar Caminhões. O nome dele vem em destaque para que o cliente reconheça o canal de atendimento pessoal do consultor."
       },
       {
-        title: "Uma peça, uma leitura",
-        copy: "A fotografia real aproxima o produto da operação. A tipografia forte localiza a informação principal; o detalhe técnico e as condições recebem espaço para serem lidos."
+        title: "O caminhão na página",
+        copy: "A foto mostra o modelo. Ao lado dela, o título identifica a linha e o texto menor traz as especificações e condições para o comprador consultar."
       },
       {
         title: "Do contato à organização",
@@ -146,23 +146,23 @@ export const identities: IdentityBoard[] = [
         sample: "A palavra permanece entre os fios.",
         family: "EB Garamond",
         weight: 600,
-        role: "Base editorial. As assinaturas do Fio-Mestre têm desenho próprio e não são reproduzidas pela fonte isolada."
+        role: "Fonte dos livros. O título Fio~Mestre tem letras desenhadas à parte."
       },
-      {name: "Inter", sample: "A organização acompanha a função de cada livro.", family: "Inter", weight: 400, role: "Informação técnica, regras, legendas e interface."},
+      {name: "Inter", sample: "Consulte as regras durante a partida.", family: "Inter", weight: 400, role: "Informação técnica, regras, legendas e interface."},
       {name: "PT Mono", sample: "ARQ-VS / ÍNDICE / REGISTRO", family: "PT Mono", weight: 400, role: "Códigos, índices e informações de arquivo."}
     ],
     language: [
       {
         title: "Fios com origem e destino",
-        copy: "Uma linha contínua sugere uma relação preservada. A inflexão e a convergência mudam o que o desenho permite ler. Os fios participam da estrutura da composição."
+        copy: "Nas capas, os fios se cruzam até formar uma figura. Nos diagramas, dá para seguir cada um de uma ponta à outra e ver quais pontos ele liga."
       },
       {
         title: "Livros que pertencem ao mesmo mundo",
-        copy: "TdV, Arden e Orbis Ardex têm funções e temperaturas diferentes. O título, a grade e o sistema de sinais mantêm o parentesco enquanto papel, acento e imagem acompanham cada linha editorial."
+        copy: "Arden apresenta o cenário do jogo. Os volumes de Orbis Ardex servem para consulta. Em todos eles, a posição do título e os sinais nas páginas ajudam a reconhecer a coleção."
       },
       {
         title: "A leitura continua na tela",
-        copy: "O Tadeon Nexus leva parte desse universo à consulta e ao jogo. A direção Véu & Trama aproxima fios, tinta e planos de navegação, preservando leitura e edição."
+        copy: "Levei os fios dos livros para a ficha de personagem do Tadeon Nexus. Ali, as linhas também ligam os resultados de uma jogada."
       }
     ],
     materials: [
@@ -180,7 +180,7 @@ export const identities: IdentityBoard[] = [
     caseSlug: "orbit",
     name: "Orbit",
     subtitle: "Orbit Midnight",
-    intro: "O anel inclinado identifica o Orbit. Nos outros seis ícones, a pista em comum é a pequena interrupção no traço.",
+    intro: "O primeiro desenho é um anel inclinado em volta de um círculo. Para os outros seis aplicativos do Orbit, parti de objetos como o mouse e os elos de uma corrente.",
     marks: [
       {image: "/acervo/orbit.webp", title: "Orbit", caption: "O anel interrompe o círculo em diagonal."},
       {image: "/acervo/barra.webp", title: "Na barra de menus", caption: "O espaço entre as linhas identifica cada desenho."}
@@ -196,7 +196,7 @@ export const identities: IdentityBoard[] = [
     language: [
       {title: "Um corte na linha", copy: "A abertura se desloca de um símbolo para o outro. No Click, fica na lateral do mouse. No Link, separa os elos."},
       {title: "Duas escalas", copy: "Nos ícones grandes, a passagem entre os azuis sugere metal. Em miniatura, basta o traço."},
-      {title: "Um conjunto", copy: "As curvas e as pontas arredondadas aproximam símbolos de proporções bem diferentes."}
+      {title: "Curvas e pontas", copy: "As curvas e as pontas arredondadas aproximam símbolos de proporções bem diferentes."}
     ],
     materials: [
       {image: "/provas/deck.svg", title: "Deck", caption: "Os pés do arco apontam para fora."},
@@ -210,7 +210,7 @@ export const identities: IdentityBoard[] = [
     caseSlug: "atrio",
     name: "ÁTRIO",
     subtitle: "Arquitetura Viva",
-    intro: "A letra A é também um arco. Olhando para as duas curvas junto à base, dá para reconhecer um coração de cabeça para baixo.",
+    intro: "A inicial do ÁTRIO forma um arco em volta de uma estrela. Vire o desenho de cabeça para baixo e procure o coração.",
     marks: [
       {image: "/provas/at-atrio.svg", title: "Símbolo", caption: "No centro do A, uma estrela de quatro pontas."},
       {image: "/acervo/atrio-tinta.webp", title: "Em uma cor", caption: "Assinatura em berinjela sobre fundo osso."}
@@ -247,17 +247,17 @@ export const identities: IdentityBoard[] = [
     theme: "delfas",
     caseSlug: "delfas-corpore",
     hero: "/selecao/df-letras-champanhe.svg",
-    intro: "O perfil feminino e as letras da Delfas Corpore podem aparecer juntos ou separados. A proporção do espaço define qual versão usar.",
+    intro: "Na versão horizontal da Delfas Corpore, o nome fica ao lado do perfil feminino. Para espaços mais estreitos, usei uma versão com o perfil acima do nome.",
     marks: [
-      {image: "/selecao/df-letras-champanhe.svg", title: "O nome preservado", caption: "Desenho das letras no manual, extraído sem redesenho."},
+      {image: "/selecao/df-letras-champanhe.svg", title: "As letras da Delfas", caption: "A versão em champanhe para fundos escuros."},
       {
         image: "/selecao/df-simbolo-champanhe.svg",
         title: "A figura em movimento",
-        caption: "A figura preservada participa da direção consolidada. Estrelas e curvas ampliam o repertório sem substituir o símbolo."
+        caption: "As curvas e as estrelas acompanham o perfil feminino nas peças da clínica."
       }
     ],
     colors: [
-      {name: "Roxo Delfas", hex: "#570159", role: "Presença e reconhecimento."},
+      {name: "Roxo Delfas", hex: "#570159", role: "Cor principal da clínica."},
       {name: "Ameixa", hex: "#290A31", role: "Fundos profundos e capas."},
       {name: "Noite", hex: "#01001B", role: "Contraste intenso."},
       {name: "Ouro fosco", hex: "#A4752F", role: "Linhas e acabamento."},
@@ -279,7 +279,7 @@ export const identities: IdentityBoard[] = [
       },
       {
         title: "Nome, figura e letras",
-        copy: "A figura e o desenho do nome foram preservados. Arapey e Manrope têm funções próprias nas novas peças, sem substituir a assinatura gráfica."
+        copy: "As letras do nome Delfas Corpore são as do desenho original. Nos outros textos, usei Arapey nos títulos e Manrope nos parágrafos."
       }
     ],
     materials: [
@@ -307,11 +307,11 @@ export const identities: IdentityBoard[] = [
     language: [
       {
         title: "A semente e o crescimento",
-        copy: "Sementinhas, Botões, Ramos e Frutos dão nomes às etapas da formação. Elementos botânicos acompanham esse percurso nos materiais."
+        copy: "Sementinhas, Botões, Ramos e Frutos são as etapas da formação. O broto que aparece no selo da Comissão faz parte dessa história."
       },
       {
         title: "Uma voz da Comissão",
-        copy: "A Tan Nimbus marca títulos curtos nas aplicações. A Raleway organiza a informação e evita que a expressão decorativa ocupe toda a leitura."
+        copy: "A Tan Nimbus aparece nos títulos curtos. Para os textos que explicam as atividades, usamos a Raleway."
       },
       {title: "A relação com o Acolher", copy: "No material de formação, o selo da Comissão vem primeiro. No convite para o encontro, o destaque é do Acolher."}
     ],
@@ -344,10 +344,10 @@ export const identities: IdentityBoard[] = [
         title: "O desenho da capa",
         copy: "As mãos e o coração voltam como ilustrações nas páginas internas. Os horários e as instruções ficam em blocos de texto separados."
       },
-      {title: "Uma voz própria", copy: "A Leckerli One fica nos títulos e a Marykate nas notas curtas. Para horários e instruções, usamos a Raleway."},
+      {title: "As letras do Acolher", copy: "A Leckerli One fica nos títulos e a Marykate nas notas curtas. Para horários e instruções, usamos a Raleway."},
       {
         title: "Do convite à orientação",
-        copy: "A apresentação acompanha a conversa da reunião. Para consultar as tarefas de cada equipe depois, os voluntários têm um guia."
+        copy: "A apresentação serve de apoio à reunião. Depois, cada equipe pode consultar suas tarefas no guia dos voluntários."
       }
     ],
     materials: [
@@ -361,7 +361,7 @@ export const identities: IdentityBoard[] = [
 export const identityEssences: Record<string,{title:string;copy:string;traits:string[];word:string;note:string}> = {
   'glifo': {
     title: "Glifo, com L. Grifo, com R.",
-    copy: "O encontro das duas palavras levou o grifo à assinatura. No bestiário, dá para observar as penas e as garras que o emblema resume em poucos traços.",
+    copy: "O emblema mostra o grifo inteiro. No Bestiário, a asa, o bico e a garra têm gravuras próprias.",
     traits: ["Asa", "Bico", "Cauda"],
     word: "Glifo",
     note: "A curva de uma pena reaparece nas letras."
@@ -382,7 +382,7 @@ export const identityEssences: Record<string,{title:string;copy:string;traits:st
   },
   'delfas-corpore': {
     title: "O perfil da clínica.",
-    copy: "A curva das costas volta em direção ao rosto. Na assinatura horizontal, esse gesto conduz o olhar para o nome da Delfas.",
+    copy: "O traço que desenha as costas se curva em direção ao rosto. A abertura dessa curva fica voltada para o nome da clínica.",
     traits: ["Perfil", "Curva", "Contraste"],
     word: "Presença",
     note: "Cuidado e experiência."
@@ -402,15 +402,15 @@ export const identityEssences: Record<string,{title:string;copy:string;traits:st
     note: "Um encontro preparado por voluntários."
   },
   'orbit': {
-    title: "Abertos por um detalhe.",
-    copy: "Um pequeno intervalo interrompe o contorno dos sete ícones. No mouse do Click, ele aparece na lateral. No Link, entre os elos.",
+    title: "Os ícones na barra de menus.",
+    copy: "Com 16 pixels, dá para reconhecer o Click pela silhueta do mouse e o Link pelos dois elos. Nessa escala, uso só o contorno dos ícones.",
     traits: ["Anel", "Abertura", "Curva"],
     word: "Hoje",
     note: "O calendário ao lado das tarefas."
   },
   'atrio': {
     title: "A letra, o arco e o coração.",
-    copy: "Uma mesma linha desenha a entrada do arquivo e o contorno de um coração invertido. A estrela aparece no espaço entre as curvas.",
+    copy: "O mesmo traço desenha o arco e o coração invertido. A estrela fica no espaço livre entre as curvas.",
     traits: ["Abertura", "Coração", "Estrela"],
     word: "Átrio",
     note: "Uma passagem entre documentos."
