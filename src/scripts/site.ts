@@ -129,9 +129,9 @@ document.querySelectorAll<HTMLElement>('.featured-frame,.bio-links>a').forEach(e
 });
 
 const atlasDetails:Record<string,{title:string;copy:string}>={
- identidade:{title:'Identidade',copy:'A asa atravessa o nome; a cauda devolve o olhar ao início. Logotipo e emblema conservam esse parentesco.'},
- linguagem:{title:'Linguagem',copy:'A luz aparece sobre o azul profundo. A letra conduz a leitura, enquanto pontos e órbitas sugerem relações entre as partes.'},
- presenca:{title:'Presença',copy:'O sinal deixa o desenho e ocupa uma página. Neste site, sua construção pode ser lida, percorrida e examinada.'},
+ identidade:{title:'Identidade',copy:'A asa abre a palavra Glifo. A cauda faz a curva no fim do nome.'},
+ linguagem:{title:'Linguagem',copy:'Nos títulos, as pontas das letras lembram as penas do grifo. Nos parágrafos, usei a Manrope.'},
+ presenca:{title:'Presença',copy:'A abertura passa do grifo em latão para a capa de um caderno e termina na gravura da garra.'},
 };
 document.querySelectorAll<HTMLElement>('[data-atlas]').forEach(point=>{
  const reveal=()=>{const key=point.dataset.atlas!,detail=atlasDetails[key];if(!detail)return;const title=document.querySelector('[data-atlas-title]');const copy=document.querySelector('[data-atlas-copy]');const link=document.querySelector<HTMLAnchorElement>('[data-atlas-link]');if(title)title.textContent=detail.title;if(copy)copy.textContent=detail.copy;if(link)link.href=`/trabalhos/glifo/#${key}`;document.querySelectorAll('[data-atlas]').forEach(p=>p.classList.toggle('is-active',p===point));};

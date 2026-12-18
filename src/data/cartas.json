@@ -2,67 +2,67 @@
   {
     "name": "Avistar",
     "sign": "/brand/oficio/avistar.svg",
-    "question": "Qual detalhe só poderia pertencer a este projeto?",
-    "body": "Na primeira conversa, anote a expressão que a pessoa repetiu e a situação em que ela apareceu. Um bom ponto de partida cabe em uma frase específica."
+    "question": "Por que esse nome?",
+    "body": "Se o nome veio de um apelido, de um lugar ou de uma brincadeira, me conte. Na Glifo, a troca de uma letra acabou dando ao estúdio um mascote."
   },
   {
     "name": "Recolher",
     "sign": "/brand/oficio/recolher.svg",
-    "question": "Quais referências carregam a mesma intenção?",
-    "body": "Aproxime três referências. Escreva ao lado de cada uma o que vale estudar: o ritmo de leitura, o tipo de contraste ou a relação entre texto e figura."
+    "question": "O que chamou sua atenção?",
+    "body": "Quando me mandar uma referência, diga o que você gostou nela. Pode ser a cor do papel, a letra do título ou até o espaço que sobrou em branco."
   },
   {
     "name": "Inscrever",
     "sign": "/brand/oficio/inscrever.svg",
-    "question": "Que parte da história se reconhece em uma tinta?",
-    "body": "Passe a ideia para um contorno simples. Reduza o desenho e observe a primeira forma que se perde. Esse detalhe revela o que ainda depende de explicação."
+    "question": "E se o desenho fosse um carimbo?",
+    "body": "Imagine a marca em uma cor só, no tamanho de um selo. O que ainda dá para reconhecer? Esse teste ajuda a escolher quais detalhes manter."
   },
   {
     "name": "Aferir",
     "sign": "/brand/oficio/aferir.svg",
-    "question": "A peça continua legível onde será usada?",
-    "body": "Imprima no tamanho final ou abra na tela de destino. Compare as duas menores contraformas e registre a dimensão em que começam a se fechar."
+    "question": "Dá para ler no celular?",
+    "body": "Abra o convite no WhatsApp, sem ampliar. Quanto tempo você leva para encontrar o horário e o endereço?"
   },
   {
     "name": "Preparar",
     "sign": "/brand/inscricao/preparar.svg",
-    "question": "O suporte muda alguma decisão de desenho?",
-    "body": "Marque a face de leitura, o sentido da fibra ou das camadas e a área que ficará escondida na montagem. Posicione a arte sobre essas condições."
+    "question": "Onde a peça vai encaixar?",
+    "body": "Para fazer um suporte sob medida, preciso saber o que vai nele. Uma capinha de celular ou a saída de um cabo já muda o desenho."
   },
   {
     "name": "Conferir",
     "sign": "/brand/inscricao/conferir.svg",
-    "question": "A saída preservou a intenção da matriz?",
-    "body": "Sobreponha matriz e exportação. Depois veja a peça sozinha. Uma comparação encontra deslocamentos; a outra mostra se a composição ainda tem um foco."
+    "question": "O que mudou no arquivo final?",
+    "body": "Abra o PDF que vai para a gráfica. Uma fonte trocada pode levar a última linha de um parágrafo para a página seguinte."
   },
   {
     "name": "Desdobrar",
     "sign": "/brand/inscricao/desdobrar.svg",
-    "question": "O que ganha destaque quando o formato muda?",
-    "body": "Leve a mesma ideia de uma capa para uma fita estreita. Escolha qual parte merece sobreviver inteira e onde a repetição pode assumir a leitura."
+    "question": "A marca cabe na foto de perfil?",
+    "body": "Experimente colocar o nome inteiro dentro do círculo. Se as letras ficarem pequenas demais, talvez seja hora de usar só o símbolo."
   },
   {
     "name": "Confiar",
     "sign": "/brand/inscricao/confiar.svg",
-    "question": "Quem recebe consegue continuar o trabalho?",
-    "body": "Entregue um modelo com fontes, matrizes e um exemplo preenchido. Peça que outra pessoa troque o título e localize a exportação correspondente."
+    "question": "Quem vai editar o modelo?",
+    "body": "Se outra pessoa da equipe vai fazer as próximas publicações, vale testar o arquivo com ela. Peça que troque a foto e escreva um título mais longo."
   },
   {
     "name": "Levar",
     "sign": "/brand/inscricao/levar.svg",
-    "question": "Em que ordem o destinatário descobre a entrega?",
-    "body": "Simule a abertura. O nome deve aparecer no momento certo; o conteúdo seguinte deve se explicar pela posição, pela dobra ou pela legenda."
+    "question": "O que aparece primeiro?",
+    "body": "Dobre o convite e abra como quem acabou de recebê-lo. Às vezes, a dobra esconde justamente o nome de quem está convidando."
   },
   {
     "name": "Costurar",
     "sign": "/brand/oficio/costurar.svg",
-    "question": "O encontro entre duas partes ajuda a leitura?",
-    "body": "Encoste duas páginas, módulos ou materiais. Observe onde a linha muda de peso e onde o intervalo parece acidental. Resolva primeiro o ponto de encontro."
+    "question": "O que ficou no meio do livro?",
+    "body": "Abra duas páginas lado a lado. Se uma foto atravessa a dobra, confira se a encadernação vai esconder algum detalhe importante."
   },
   {
     "name": "Selar",
     "sign": "/brand/oficio/selar.svg",
-    "question": "Qual versão vai ficar como referência?",
-    "body": "Identifique a matriz, o suporte e a data da prova aceita. Guarde a amostra junto do arquivo que a produziu. O selo encerra uma edição específica."
+    "question": "Qual foi a versão aprovada?",
+    "body": "Guarde a prova de impressão junto do arquivo usado para imprimir. Quando precisar de outra tiragem, vai ser mais fácil conferir a cor e o tamanho."
   }
 ]

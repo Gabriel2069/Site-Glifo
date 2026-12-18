@@ -2,13 +2,13 @@
 import Icon from './Icon.astro';
 const sheets = [
  {image:'emblema-do-grifo-lunar.svg',title:'O emblema',copy:'Asa, cabeça e cauda formam o grifo em uma só tinta.'},
- {image:'portfolio.webp',title:'Abertura de portfólio',copy:'O recorte da asa ocupa uma página inteira e dá escala à plumagem.'},
+ {image:'portfolio.webp',title:'Abertura de portfólio',copy:'A asa ocupa a página inteira. Dá para ver as duas fileiras de penas.'},
  {image:'apresentacao.webp',title:'Direção visual',copy:'A curva da cauda atravessa o campo violeta na abertura da apresentação.'},
  {image:'lamina.webp',title:'Antes do sinal',copy:'Na lâmina do bestiário, o perfil aparece ao lado das anotações do estudo.'}
 ];
 ---
 <section class="archive-section" aria-labelledby="archive-title">
- <div class="archive-header wrap"><div><p class="eyebrow">Caderno do estúdio</p><h2 id="archive-title">A identidade<br/><em>em uso.</em></h2></div><div class="archive-guide"><p>O desenho deixa vestígios no papel, na tela, no modo de ler. Abra o caderno e percorra suas páginas.</p><div class="archive-navigation"><button type="button" data-archive-prev aria-label="Estudo anterior"><Icon name="left"/></button><span data-archive-count aria-live="polite">01 / 04</span><button type="button" data-archive-next aria-label="Próximo estudo"><Icon name="right"/></button></div></div></div>
+ <div class="archive-header wrap"><div><p class="eyebrow">Caderno do estúdio</p><h2 id="archive-title">A identidade<br/><em>em uso.</em></h2></div><div class="archive-guide"><p>Da asa inteira ao recorte de uma pena, estas páginas mostram os desenhos que usei nas capas e na papelaria do estúdio.</p><div class="archive-navigation"><button type="button" data-archive-prev aria-label="Estudo anterior"><Icon name="left"/></button><span data-archive-count aria-live="polite">01 / 04</span><button type="button" data-archive-next aria-label="Próximo estudo"><Icon name="right"/></button></div></div></div>
  <div class="archive-track" data-archive-track tabindex="0" role="region" aria-label="Caderno de estudos, arraste ou use as setas">{sheets.map((sheet,i)=><article class="archive-sheet" data-sheet>
   <div class="sheet-art oficio-sheet"><img src={`/brand/oficio/${sheet.image}`} alt={sheet.title} loading="lazy"/></div>
   <div class="sheet-caption"><span>GLIFO · 0{i+1}</span><h3>{sheet.title}</h3><p>{sheet.copy}</p><a class="quiet-link" href={i===0?"/trabalhos/glifo/#identidade":"/identidades/glifo/#materiais"}>{i===0?"Examinar a assinatura":"Abrir a prancha"} <Icon name="arrow"/></a></div>

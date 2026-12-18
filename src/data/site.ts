@@ -21,7 +21,7 @@ export const projects: Project[] = [
       "Digital"
     ],
     lead: "Uma letra separa o glifo do grifo.",
-    summary: "Glifo é o nome do estúdio; grifo, por uma coincidência de uma letra, é seu mascote. O desenho da criatura inspirou o logotipo, as gravuras do Bestiário e a apresentação do site.",
+    summary: "Desenhei a asa do grifo à esquerda do nome e deixei a cauda fechar a palavra. Depois, fui separando as partes da criatura. O olho virou estampa e as penas ganharam páginas inteiras no Bestiário.",
     image: "/brand/oficio/assinatura-glifo-lunar.svg",
     board: "glifo",
     kind: "mark",
@@ -47,8 +47,8 @@ export const projects: Project[] = [
     ],
     theme: "tadeon",
     kind: "screen",
-    lead: "Uma ficha que acompanha o jogo.",
-    summary: "O Tadeon Nexus reúne a criação de personagens e as ferramentas de jogo de um RPG. Desenvolvi a interface para que o jogador possa consultar a ficha, tomar decisões e rolar os dados sem perder o ritmo da sessão.",
+    lead: "A ficha muda quando o jogo começa.",
+    summary: "Criar um personagem de RPG pede tempo para escolher habilidades e escrever sua história. Na hora de jogar, você quer encontrar uma ação em segundos. Desenhei dois modos para a mesma ficha no Tadeon Nexus.",
     image: "/provas/tn-entrada.webp",
     alt: "Página pública do Tadeon Nexus",
     caption: "Entrada pública do Tadeon Nexus.",
@@ -61,11 +61,11 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Uma ficha para preencher",
-        text: "A criação começa pelo nome e pela descrição da personagem. Agrupei a história, os vínculos e as escolhas que explicam quem ela é. No celular, cada assunto ganha a largura da tela."
+        text: "Ao criar um personagem, você escreve a história dele e escolhe com quem ele tem vínculos. Deixei essas informações juntas. No celular, cada seção ocupa a largura da tela."
       },
       {
         title: "Uma ficha para jogar",
-        text: "Durante a partida, os recursos disponíveis e as ações ficam juntos. O jogador pode conferir o que ainda tem para gastar e ver o resultado da rolagem sem procurar a informação em outra seção."
+        text: "Já no meio de uma rodada, o que importa é saber se ainda dá para agir. Por isso, deixei o custo da ação perto dos recursos disponíveis e o resultado dos dados na mesma tela."
       }
     ],
     external: {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
       {
         image: "/provas/tn-constituicao.webp",
         title: "Constituição",
-        caption: "O gráfico aproxima os quatro valores da personagem para facilitar a comparação."
+        caption: "O gráfico permite comparar as quatro Matrizes de Iria."
       },
       {
         image: "/provas/tn-instrumentos.webp",
@@ -104,8 +104,8 @@ export const projects: Project[] = [
     ],
     theme: "tdv",
     kind: "book",
-    lead: "Uma coleção de RPG com identidade própria.",
-    summary: "Tessitura do Vazio é um sistema de RPG que escrevi e diagramei. O projeto gráfico reúne livros com funções diferentes numa mesma coleção, pensada tanto para a leitura quanto para a consulta durante as partidas.",
+    lead: "De qual livro era essa regra?",
+    summary: "Escrevi e diagramei os livros de Tessitura do Vazio, meu sistema de RPG. Durante uma partida, às vezes basta uma olhada na capa para saber onde procurar uma regra. Foi pensando nisso que desenhei uma trama diferente para cada volume.",
     image: "/projects/tdv-cover.webp",
     alt: "Capa de Urdidura do Vazio",
     caption: "Urdidura do Vazio, capa da coleção.",
@@ -118,15 +118,15 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: "Encontrar o livro certo",
-        text: "As capas compartilham o fundo preto, mas cada volume tem uma trama de cor e desenho próprios. Assim, a coleção permanece reconhecível sem que todos os livros pareçam iguais."
+        title: "De longe, as capas",
+        text: "O fundo preto se repete na coleção. Na capa de Arden, os fios são azuis e bronze. Nos volumes de Orbis Ardex, uma faixa colorida identifica a disciplina."
       },
       {
-        title: "Depois da capa",
-        text: "No miolo, o fio fica mais fino. Ele contorna aberturas e separa trechos de texto. Os sinais que se repetem ao longo das páginas indicam onde começa outro assunto."
+        title: "De perto, os fios",
+        text: "Nas aberturas de capítulo, a trama ocupa a página. Entre dois parágrafos, uma linha fina marca a mudança de assunto. Nos diagramas, ele indica quais pontos estão ligados."
       }
     ],
-    materialIntro: "Os grafismos do Fio~Mestre podem ocupar a largura de uma página ou caber entre dois parágrafos.",
+    materialIntro: "Alguns dos desenhos que usei nas páginas de Fio~Mestre.",
     materials: [
       {
         image: "/identities/tdv/collection-1.webp",
@@ -182,8 +182,8 @@ export const projects: Project[] = [
     theme: "orbit",
     kind: "screen",
     board: "orbit",
-    lead: "Uma família de aplicativos para macOS.",
-    summary: "O Orbit reúne aplicativos para macOS. No projeto Orbit Midnight, desenhei uma família de sete símbolos que compartilham o mesmo traço e continuam reconhecíveis quando reduzidos à barra de menus.",
+    lead: "O Orbit em 16 pixels.",
+    summary: "Na barra de menus do Mac, o desenho de um aplicativo cabe em poucos pixels. Para o Orbit Midnight, fiz sete ícones em azul e uma versão de cada um em uma só cor para a barra.",
     image: "/provas/orbit.svg",
     alt: "Anel azul do Orbit",
     caption: "Os sete símbolos do Orbit Midnight.",
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     sections: [
       {
         title: "O que muda de um ícone para o outro",
-        text: "O elo do Link, a tela do Dock e o mouse do Click têm contornos bem diferentes. O peso da linha, as pontas arredondadas e os pequenos cortes fazem os três parecerem da mesma família."
+        text: "No Click, o traço se interrompe na lateral do mouse. No Link, a abertura separa os elos. Mantive a espessura e as pontas arredondadas nos sete desenhos, mas escolhi onde fazer o corte em cada um."
       }
     ],
     materials: [
@@ -206,7 +206,7 @@ export const projects: Project[] = [
         caption: "Os sete símbolos em cor, a uma tinta e em miniatura."
       }
     ],
-    materialIntro: "Os símbolos foram desenhados para funcionar tanto como ícones de aplicativos quanto em tamanho reduzido."
+    materialIntro: "No conjunto abaixo, compare os pontos em que o traço de cada ícone se abre."
   },
   {
     slug: "atrio",
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     kind: "screen",
     board: "atrio",
     lead: "Um A que também é uma entrada.",
-    summary: "O ÁTRIO é o sistema que uso para organizar projetos, decisões e referências. Sua identidade parte de um A que reúne o desenho de um arco, uma estrela e um coração invertido.",
+    summary: "Uso o ÁTRIO para guardar referências e registrar as decisões de cada projeto. Quis que a inicial lembrasse a entrada de um arquivo. O arco do A também esconde um coração de cabeça para baixo.",
     image: "/provas/at-assinatura.svg",
     alt: "Assinatura ÁTRIO",
     caption: "Assinatura do ÁTRIO.",
@@ -235,11 +235,11 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Um coração de cabeça para baixo",
-        text: "A ponta do A coincide com a ponta do coração invertido. As curvas inferiores contornam a estrela e fazem as duas formas compartilharem a mesma estrutura."
+        text: "Se você virar o símbolo, as duas curvas que ficam junto à base do A passam para cima. A ponta da letra vira a ponta do coração, com a estrela no meio."
       },
       {
         title: "A curva sai da letra",
-        text: "Separei o arco e a estrela para que pudessem aparecer em outras partes do arquivo. Na abertura, o arco ocupa quase a página toda. No selo, ele cabe na palma da mão."
+        text: "Usei o arco em duas escalas. Na abertura, ele emoldura a página inteira. No selo, os arcos se fecham em volta da estrela."
       }
     ],
     materials: [
@@ -259,7 +259,7 @@ export const projects: Project[] = [
         caption: "As linhas se juntam nas pontas e se abrem ao longo da faixa."
       }
     ],
-    materialIntro: "Os elementos da identidade também funcionam separados da assinatura."
+    materialIntro: "Variações do arco que usei no selo e nas páginas do ÁTRIO."
   },
   {
     slug: "delfas-corpore",
@@ -272,8 +272,8 @@ export const projects: Project[] = [
     ],
     theme: "delfas",
     kind: "mark",
-    lead: "Uma nova apresentação para uma marca já conhecida.",
-    summary: "A Delfas Corpore já tinha uma identidade reconhecível. Na renovação, mantive o perfil feminino e o desenho original das letras e desenvolvi novas proporções, cores e versões para os diferentes materiais da clínica.",
+    lead: "O perfil da Delfas.",
+    summary: "O rosto de perfil e as letras do nome já faziam parte da história da clínica. Mantive os dois na nova identidade da Delfas Corpore e ajustei a proporção entre eles para a marca caber tanto numa faixa quanto num cartão.",
     image: "/selecao/df-horizontal-champanhe.svg",
     alt: "Perfil e nome da Delfas Corpore na assinatura horizontal",
     caption: "A assinatura horizontal da Delfas Corpore.",
@@ -283,7 +283,7 @@ export const projects: Project[] = [
       "Variações da assinatura",
       "Paleta e tipografia"
     ],
-    materialIntro: "Variações da assinatura que preservam o perfil feminino e o desenho original do nome.",
+    materialIntro: "O perfil e as letras da Delfas em versões que também podem ser usadas separadamente.",
     materials: [
       {
         image: "/selecao/df-horizontal-ameixa.svg",
@@ -321,8 +321,8 @@ export const projects: Project[] = [
     ],
     theme: "christiano",
     kind: "mark",
-    lead: "Um site para ajudar na escolha do caminhão.",
-    summary: "Criei a identidade profissional e o site de Christiano Tadeu, consultor de caminhões Volkswagen. A navegação começa pelo tipo de operação do comprador e apresenta os modelos que ele pode discutir diretamente com o consultor.",
+    lead: "Que carga você leva?",
+    summary: "Quem procura um caminhão costuma saber o que vai transportar, mesmo sem conhecer os modelos. Criei a identidade e o site de Christiano Tadeu, consultor de caminhões Volkswagen, com essa primeira conversa em mente.",
     image: "/identities/ct/logo-dark.webp",
     alt: "Assinatura profissional de Christiano Tadeu",
     caption: "Christiano Tadeu, consultor de caminhões Volkswagen na Belcar.",
@@ -336,14 +336,14 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Da carga ao modelo",
-        text: "O site começa pela necessidade de transporte. Um comprador que faz entregas urbanas tem necessidades diferentes de quem trabalha com longas distâncias. Organizei a navegação em torno dessa escolha, antes de apresentar o catálogo."
+        text: "Entregar mercadorias na cidade e passar dias na estrada são trabalhos bem diferentes. No site, a pessoa escolhe o tipo de transporte antes de comparar os caminhões das linhas Delivery, Constellation e Meteor."
       },
       {
         title: "A ficha à mão",
-        text: "Depois de escolher uma família, o comprador pode conferir as versões, consultar as fichas técnicas e levar a dúvida direto ao Christiano pelo WhatsApp."
+        text: "Nas páginas de cada linha, dá para comparar versões, abrir a ficha técnica e perguntar ao Christiano pelo WhatsApp sobre o modelo escolhido."
       }
     ],
-    materialIntro: "O site, a página de links e as publicações nas redes fazem parte da mesma identidade profissional.",
+    materialIntro: "O caminhão e as iniciais de Christiano aparecem também na página de links e nas publicações que ele usa no atendimento.",
     materials: [
       {
         image: "/provas/ct-constellation.webp",
@@ -379,8 +379,8 @@ export const projects: Project[] = [
     ],
     theme: "acolher",
     kind: "mark",
-    lead: "Identidade para um projeto de voluntariado.",
-    summary: "Como voluntário do Projeto Acolher, desenvolvi materiais de identidade e comunicação para a Comissão Grão de Mostarda, responsável pela organização do encontro com as crianças.",
+    lead: "Nos preparativos do Acolher.",
+    summary: "Participei do Projeto Acolher como voluntário. Preparei materiais para a Comissão Grão de Mostarda e para a equipe que receberia as crianças no dia do encontro.",
     image: "/provas/acolher.webp",
     alt: "Marca circular do Projeto Acolher, com coração, mãos e cores vibrantes",
     caption: "Os símbolos do Projeto Acolher e da Comissão Grão de Mostarda.",
@@ -393,11 +393,11 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Duas assinaturas, duas funções",
-        text: "O broto identifica a Comissão Grão de Mostarda, que organiza o encontro. As mãos em volta do coração identificam o Acolher. Reuni as duas assinaturas em um manual para os voluntários."
+        text: "O broto identifica a Comissão Grão de Mostarda. As mãos em volta do coração são o símbolo do Acolher. Reuni as duas marcas em um manual para os voluntários consultarem na hora de preparar cada material."
       },
       {
         title: "Antes do encontro",
-        text: "A apresentação para a equipe explica a proposta do Acolher e orienta quem vai receber as crianças. A sequência acompanha a pauta da reunião."
+        text: "Preparei a apresentação para a reunião dos voluntários. Ela explica a proposta do Acolher e orienta a equipe que vai receber as crianças."
       }
     ],
     materialIntro: "Duas páginas da apresentação interna para a equipe de voluntários.",
@@ -420,40 +420,40 @@ export const process = [
   {
     name: "Ideia",
     verb: "Decifrar",
-    line: "Conversar sobre o projeto.",
-    text: "Quero entender o que você precisa, para quem é o trabalho e onde ele será usado. A partir dessa conversa, combinamos o que será feito, o prazo e o orçamento.",
-    points: [["Intenção", "O objetivo do projeto"], ["Contexto", "Público e aplicações"], ["Direção", "Referências e prioridades"]]
+    line: "Por onde começamos?",
+    text: "Você pode chegar com um pedido bem definido ou só com uma dificuldade. Se a sua marca some na foto de perfil, por exemplo, quero ver como ela aparece ali antes de sugerir uma mudança.",
+    points: [["Pedido", "O que você quer fazer ou mudar?"], ["Uso", "Onde vai aparecer e para quem?"], ["Referências", "O que já existe e vale manter?"]]
   },
   {
     name: "Forma",
     verb: "Estruturar",
-    line: "Desenvolver e revisar.",
-    text: "Apresento as primeiras propostas e mostro como elas funcionam na prática. Conversamos sobre o que precisa mudar e refinamos o projeto até chegar à versão combinada.",
-    points: [["Linguagem", "Direção visual e linguagem"], ["Estrutura", "Composição e organização"], ["Identidade", "Coerência entre as aplicações"]]
+    line: "O primeiro teste.",
+    text: "Se estamos fazendo um livro, por exemplo, você vê uma página diagramada com o seu texto. É a hora de conferir se a letra está confortável para ler e se as ilustrações cabem bem na página.",
+    points: [["Proposta", "O desenho e o motivo das escolhas"], ["Revisão", "O que funcionou e o que precisa mudar"], ["Aprovação", "A versão que você escolheu"]]
   },
   {
     name: "Presença",
     verb: "Expressar",
-    line: "Entregar os materiais.",
-    text: "Confiro os arquivos, links ou medidas da peça, conforme o projeto. Entrego os materiais nos formatos combinados e, quando necessário, explico como usá-los ou atualizá-los.",
-    points: [["Aplicação", "Formatos de entrega"], ["Cuidado", "Revisão final"], ["Continuidade", "Orientações de uso"]]
+    line: "A entrega.",
+    text: "Se você vai editar uma apresentação, precisa saber trocar o texto. Se vai mandar uma peça para a gráfica, precisa do arquivo certo para impressão. Organizo a entrega de acordo com o uso que combinamos.",
+    points: [["Conferência", "Medidas, arquivos ou links"], ["Entrega", "Os materiais nos formatos combinados"], ["Uso", "Como editar, publicar ou imprimir"]]
   }
 ];
 
 export const myth = [
   {
     title: "O desenho entre as estrelas",
-    text: "Para mostrar o Cruzeiro do Sul a alguém, você aponta as estrelas e traça uma cruz no ar. Quem já conhece o desenho encontra a constelação em segundos.\n\nNa constelação da Glifo, liguei os pontos seguindo as curvas da asa, da cauda e do bico.",
+    text: "Quando você mostra o Cruzeiro do Sul a alguém, provavelmente desenha uma cruz no ar. É um jeito de dizer quais estrelas olhar e em que ordem.\n\nPara desenhar o céu da Glifo, fiz o caminho inverso. Comecei com o grifo inteiro e marquei com estrelas as curvas da asa, do bico e da cauda.",
     note: "I / O CÉU"
   },
   {
     title: "Duas formas de escrever um a",
-    text: "Um “a” manuscrito e um “a” impresso podem ter formas diferentes sem deixar de ser a mesma letra. Cada uma dessas formas é um glifo.\n\nFoi esse sentido tipográfico que inspirou o nome do estúdio.",
+    text: "Compare o “a” que você escreve à mão com o que está lendo aqui. Talvez o seu tenha uma volta só, e o deste texto, duas.\n\nA letra é a mesma. Na tipografia, cada desenho que ela pode ter é um glifo.",
     note: "II / A LETRA"
   },
   {
     title: "De glifo a grifo",
-    text: "Glifo e grifo têm apenas uma letra de diferença. A coincidência entre o termo tipográfico e a criatura mitológica deu ao estúdio seu mascote.\n\nO grifo aparece na assinatura da marca e nas gravuras do Bestiário.",
+    text: "Troque o L de Glifo por um R e aparece o grifo, uma criatura com cabeça de águia e corpo de leão. Foi assim que escolhi o mascote.\n\nA asa e a cauda aparecem no logotipo. Nas gravuras do Bestiário, dá para ver até as fileiras de penas.",
     note: "III / O GRIFO"
   }
 ];
@@ -461,16 +461,16 @@ export const myth = [
 export const services = [
   {
     title: "Identidade de marca",
-    copy: "Desenvolvo identidades visuais para novos negócios e marcas que precisam se renovar. O projeto inclui versões da assinatura, cores, tipografia e orientações para aplicar a marca nos seus materiais.",
+    copy: "Desenho a marca e preparo versões para os lugares onde você vai usá-la. Se a ideia é renovar uma identidade, começamos pelo que seus clientes já reconhecem.",
     example: "delfas-corpore",
     proofImage: "/selecao/df-horizontal-champanhe.svg",
     proofAlt: "Assinatura da Delfas Corpore",
-    proofNote: "Como manter a figura e o nome da clínica legíveis em formatos diferentes.",
+    proofNote: "Na versão horizontal da Delfas, o perfil fica ao lado do nome. Na vertical, ele vai para cima.",
     items: ["Logo e símbolo", "Paleta e tipografia", "Elementos e orientações de uso"]
   },
   {
     title: "Sites e páginas",
-    copy: "Crio sites para apresentar negócios, serviços e portfólios, com navegação pensada para quem acessa pelo computador ou pelo celular.",
+    copy: "O que alguém precisa encontrar no seu site? Pode ser o preço de um serviço, uma ficha técnica ou um jeito de falar com você. A resposta orienta o que vai na primeira tela e como organizo as páginas.",
     example: "christiano-tadeu",
     proofImage: "/provas/ct-site.webp",
     proofAlt: "Página pública do site de Christiano Tadeu",
@@ -479,16 +479,16 @@ export const services = [
   },
   {
     title: "Documentos e apresentações",
-    copy: "Desenvolvo o projeto gráfico e a diagramação de livros, catálogos, manuais e apresentações, respeitando o conteúdo e a maneira como cada material será lido.",
+    copy: "Um manual costuma ser aberto no meio, na página que resolve uma dúvida. Já numa apresentação, a ordem dos assuntos acompanha a fala. É essa diferença que orienta a diagramação.",
     example: "tdv-editorial",
     proofImage: "/projects/tdv-cover.webp",
     proofAlt: "Capa de Urdidura do Vazio",
-    proofNote: "Em Tessitura do Vazio, cada livro tem uma capa própria e os fios ligam a coleção.",
+    proofNote: "Na capa de Urdidura do Vazio, os fios formam a ilustração. No livro, separam os assuntos.",
     items: ["Manuais e guias", "Livros e materiais editoriais", "Apresentações e documentos profissionais"]
   },
   {
     title: "Redes sociais e conteúdo",
-    copy: "Crio materiais para Instagram e WhatsApp, de publicações pontuais a conjuntos de modelos que você pode reutilizar no dia a dia.",
+    copy: "Posso preparar uma publicação avulsa, escrever uma série a partir das dúvidas dos seus clientes ou criar modelos que você edita e compartilha no Instagram e no WhatsApp.",
     example: "christiano-tadeu",
     proofImage: "/provas/ct-perguntas.webp",
     proofAlt: "Perguntas para quem vai comprar um caminhão",
@@ -497,7 +497,7 @@ export const services = [
   },
   {
     title: "Organização de marca",
-    copy: "Se você já tem uma marca, posso revisar suas versões, organizar os arquivos e preparar orientações para que a equipe consiga usá-la com consistência.",
+    copy: "Quando a equipe precisa perguntar “qual é o logo certo?” a cada novo pedido, vale organizar os arquivos. Separo as versões por uso e preparo um guia com exemplos.",
     example: "orbit",
     proofImage: "/provas/orbit.svg",
     proofAlt: "Símbolo do Orbit Midnight",
@@ -506,7 +506,7 @@ export const services = [
   },
   {
     title: "Impressão 3D",
-    copy: "Produzo peças sob medida, protótipos, brindes e objetos personalizados. Você pode enviar um modelo 3D pronto ou uma referência com as medidas; avaliamos a viabilidade, o material e o acabamento antes de imprimir.",
+    copy: "Imprimo peças sob medida, protótipos e brindes. Se a peça precisa encaixar em outra, uma foto com as medidas ajuda a definir o modelo. Antes de imprimir, combinamos o material e o acabamento.",
     items: ["Ajuste do modelo e das medidas", "Protótipos e peças sob medida", "Objetos com a sua marca em relevo"],
     proofImage: "/brand/inscricao/06_impressao.svg",
     proofAlt: "Símbolo de impressão 3D da Glifo",

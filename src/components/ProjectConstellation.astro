@@ -3,10 +3,10 @@ import Icon from './Icon.astro';
 import {projects} from '../data/site';
 
 const briefs:Record<string,[string,string]>={
- christiano:['Um site para vender um serviço','Comece pelas perguntas que os clientes fazem antes do primeiro contato. No site de Christiano, foi a carga que definiu a navegação.'],
+ christiano:['Um site para orientar a compra','Quais são as primeiras perguntas que você faz a um cliente? No site de Christiano, começamos pelo que o comprador transporta.'],
  delfas:['Renovar uma marca conhecida','Separe as peças que seus clientes reconhecem de longe. Na Delfas, a figura e o desenho do nome guiaram a revisão.'],
  tdv:['Organizar uma publicação','Escolha um capítulo com bastante informação. É nele que dá para testar a hierarquia de títulos, tabelas e notas antes de diagramar o livro inteiro.'],
- tadeon:['Facilitar uma tarefa na tela','Mostre o caminho que a pessoa percorre hoje. No Tadeon, preencher a ficha e jogar pediram duas maneiras de consultar os mesmos dados.'],
+ tadeon:['Facilitar uma tarefa na tela','Mostre como você faz essa tarefa hoje e onde perde tempo. No Tadeon, separei o momento de criar o personagem da hora de jogar.'],
  orbit:['Desenhar uma série de ícones','Liste os comandos e o menor tamanho em que cada ícone aparece. A barra de menus foi o teste mais exigente do Orbit.'],
  atrio:['Criar uma marca a partir do nome','Traga o nome, o que ele significa e onde vai aparecer. No ÁTRIO, a letra inicial já tinha o desenho de uma passagem.']
 };
@@ -15,7 +15,7 @@ const slugs=['christiano-tadeu','delfas-corpore','atrio','tdv-editorial','tadeon
 const selection=slugs.map(slug=>projects.find(p=>p.slug===slug)!);
 ---
 <section class="project-cosmos section wrap" data-project-cosmos aria-labelledby="cosmos-title">
- <div class="section-heading"><div><p class="eyebrow">Guia de serviços</p><h2 id="cosmos-title">Por onde<br/><em>começar?</em></h2></div><p class="section-description">Escolha o trabalho mais próximo da sua ideia para ver o que vale a pena trazer para a primeira conversa.</p></div>
+ <div class="section-heading"><div><p class="eyebrow">Guia de serviços</p><h2 id="cosmos-title">Por onde<br/><em>começar?</em></h2></div><p class="section-description">Escolha um exemplo parecido com o que você precisa. Separei algumas perguntas e sugestões para a nossa primeira conversa.</p></div>
  <div class="cosmos-layout"><div class="cosmos-chart"><svg viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="500" cy="250" rx="465" ry="220"/>{positions.map(([x,y],i)=><path data-cosmos-ray={i} d={`M500 250 Q${x*10} 250 ${x*10} ${y*5}`}/>)}<circle cx="500" cy="250" r="4"/></svg><span class="cosmos-origin" aria-hidden="true">✦<small>GLIFO</small></span>{selection.map((project,i)=><button type="button" class="cosmos-point" style={`--point-x:${positions[i][0]}%;--point-y:${positions[i][1]}%`} data-cosmos-point={i} aria-pressed={i===0?'true':'false'} aria-controls={`cosmos-project-${project.slug}`}><span aria-hidden="true">✧</span><strong>{project.title}</strong><small>{project.categories[0]}</small></button>)}<p class="cosmos-chart-note">SELECIONE UMA FIGURA / CONHEÇA O TRABALHO</p></div>
  <div class="cosmos-readings">{selection.map((project,i)=><article id={`cosmos-project-${project.slug}`} data-cosmos-panel hidden={i!==0}><p class="eyebrow">{project.title}</p><h3>{briefs[project.theme!][0]}</h3><p>{briefs[project.theme!][1]}</p><div class="project-entry-links"><a class="quiet-link" href={`/trabalhos/${project.slug}/`}>Ver o exemplo <Icon name="arrow"/></a>{project.board&&<a class="quiet-link" href={`/identidades/${project.board}/`}>Ver a identidade <Icon name="arrow"/></a>}</div></article>)}</div></div>
 </section>

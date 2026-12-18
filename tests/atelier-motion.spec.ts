@@ -54,7 +54,7 @@ test('the deck wraps, responds to dragging and keeps its reading in sync',async(
  await expect(active).toHaveAccessibleName('Selar');
  await active.press('ArrowRight');
  await expect(active).toHaveAccessibleName('Avistar');
- await expect(deck.locator('article:visible')).toContainText('Qual detalhe');
+ await expect(deck.locator('article:visible')).toContainText('Por que esse nome?');
  const bounds=await active.boundingBox();
  const x=bounds!.x+bounds!.width/2;
  const y=bounds!.y+bounds!.height/2;
@@ -63,7 +63,7 @@ test('the deck wraps, responds to dragging and keeps its reading in sync',async(
  await page.mouse.move(x-75,y,{steps:5});
  await page.mouse.up();
  await expect(active).toHaveAccessibleName('Recolher');
- await expect(deck.locator('article:visible')).toContainText('Quais referências');
+ await expect(deck.locator('article:visible')).toContainText('O que chamou sua atenção?');
 });
 
 test('palette focus previews its own identity without changing the destination',async({page})=>{

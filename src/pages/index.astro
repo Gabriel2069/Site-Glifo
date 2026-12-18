@@ -47,7 +47,7 @@ import {site} from '../data/site';
   <canvas class="lupa-de-mesa" width="240" height="240" aria-hidden="true"></canvas>
   <MatrixProof/>
   <h1 id="hero-title">O sentido<br/><em class="hero-title-tail">de um traço.</em></h1>
-  <div class="impressao-rodape hero-entry"><p>Identidades visuais, sites, editorial e impressão 3D.</p><a class="line-link" href="#trabalhos">Ver os trabalhos <Icon name="down"/></a></div>
+  <div class="impressao-rodape hero-entry"><p>Marcas, sites, livros e impressão 3D.</p><a class="line-link" href="#trabalhos">Ver os trabalhos <Icon name="down"/></a></div>
  </div>
  <div class="prova-de-gestos" aria-label="Gestos do estúdio"><span class="gestos-titulo">Gestos de ofício</span>
  {['avistar','recolher','aferir','inscrever','costurar','selar'].map((nome,i)=><a class="gesto-amostra" href="#processo" data-gesto-etapa={[0,0,1,1,1,2][i]} aria-label={`${nome} · ver a etapa de ${['ideia','ideia','forma','forma','forma','presença'][i]}`}><img src={`/brand/oficio/${nome}.svg`} alt="" width="48" height="48"/><span>{nome}</span></a>)}
@@ -55,14 +55,14 @@ import {site} from '../data/site';
 </section>
 <WorkCollection/>
 <section class="studio-language invocation" id="glifo" aria-labelledby="language-title"><div class="wrap">
- <header><p class="eyebrow">A Glifo</p><h2 id="language-title">Um ofício<br/><em>feito de sinais.</em></h2><p>Sou Gabriel Tadeu, criador da Glifo, um estúdio independente em Goiânia. Minha experiência com design nasceu da prática e da curiosidade, desenvolvendo marcas, sites, projetos editoriais e peças em impressão 3D.</p><a class="quiet-link" href="/identidades/glifo/">Abrir o caderno da marca <Icon name="arrow"/></a></header>
+ <header><p class="eyebrow">A Glifo</p><h2 id="language-title">Um ofício<br/><em>feito de sinais.</em></h2><p>A Glifo é o meu estúdio em Goiânia. Escolhi esse nome por causa das letras. Já o grifo que aparece aqui no site veio de um trocadilho.</p><a class="quiet-link" href="/identidades/glifo/">Abrir o caderno da marca <Icon name="arrow"/></a></header>
  <div class="hero studio-observatory">
   <div class="astrolabio" aria-hidden="true"><img src="/brand/inscricao/limbo.webp" alt="" loading="lazy"/></div><Constellation compact/></div>
 </div></section>
 <EnsaioGlifos/>
 <Services/><BrandDocuments/><Process/><Cartas/>
-<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><h2>Gabriel <em>Tadeu.</em></h2><ProvasAutor/></div><div><p class="big-copy">Gosto de participar do projeto desde o primeiro desenho até a aplicação final.</p><p>Uma marca precisa continuar reconhecível no cartão, na tela e nas peças físicas. Cada formato tem suas limitações, e é justamente essa passagem do desenho para o uso que me interessa no trabalho de design.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
-<section class="contact-section" id="contato"><div class="pouso" aria-hidden="true"><canvas width="900" height="900"></canvas><img src="/brand/inscricao/grifo.webp" alt="" loading="lazy"/></div><div class="wrap"><h2><Motto/></h2><p>Me conte um pouco sobre o seu projeto. Se tiver referências, um rascunho ou materiais que já usa, pode mandar também.</p><a class="glifo-action contact-whatsapp" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/><span><small>Vamos conversar</small>Falar com Tadeu</span><span class="action-arrow"><Icon name="arrow"/></span></a><p class="contact-phone">(62) 98301-0176</p><button class="quiet-button" data-open-idea type="button">Enviar detalhes do projeto <Icon name="arrow"/></button></div></section>
+<section class="author section wrap" id="autor"><p class="eyebrow">Quem está no estúdio · Goiânia</p><div class="author-grid"><div class="autor-assina"><h2>Gabriel <em>Tadeu.</em></h2><ProvasAutor/></div><div><p class="big-copy">Aprendi a fazer design na prática.</p><p>Gosto de testar o mesmo desenho em materiais diferentes. Uma linha que fica ótima na capa de um livro pode sumir no ícone de um aplicativo. E, se vou imprimir essa linha em 3D, preciso pensar também na altura do relevo.</p><a class="quiet-link" href="/trabalhos/glifo/#presenca">O site como projeto <Icon name="arrow"/></a></div></div></section>
+<section class="contact-section" id="contato"><div class="pouso" aria-hidden="true"><canvas width="900" height="900"></canvas><img src="/brand/inscricao/grifo.webp" alt="" loading="lazy"/></div><div class="wrap"><h2><Motto/></h2><p>Me conte o que você quer fazer. Se já tiver um rascunho, uma foto ou um exemplo, pode mandar junto.</p><a class="glifo-action contact-whatsapp" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/><span><small>WhatsApp</small>Falar com Tadeu</span><span class="action-arrow"><Icon name="arrow"/></span></a><p class="contact-phone">(62) 98301-0176</p><button class="quiet-button" data-open-idea type="button">Preparar minha ideia <Icon name="arrow"/></button></div></section>
 </Base>
 
 <script>

@@ -5,7 +5,7 @@ test('navigation panel traps focus, closes with Escape and returns to its trigge
  await expect(panel.getByRole('button',{name:'Fechar menu'})).toBeFocused();
  for(let i=0;i<14;i++){await page.keyboard.press('Tab');expect(await panel.evaluate(e=>e.contains(document.activeElement))).toBe(true);}
  await page.keyboard.press('Escape');await expect(panel).not.toBeVisible();await expect(trigger).toBeFocused();await expect(page.locator('body')).not.toHaveClass(/menu-open/);
- await trigger.click();await panel.getByRole('link',{name:/Serviços O que construímos/}).click();await expect(panel).not.toBeVisible();await expect(page).toHaveURL(/#servicos$/);
+ await trigger.click();await panel.getByRole('link',{name:/Serviços Áreas de trabalho/}).click();await expect(panel).not.toBeVisible();await expect(page).toHaveURL(/#servicos$/);
 });
 test('desktop navigation indicates the route and the panel preserves reduced motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/trabalhos/');await expect(page.locator('.desktop-nav a[href="/trabalhos/"]')).toHaveAttribute('aria-current','page');
