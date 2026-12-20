@@ -112,3 +112,23 @@
 
 .site-footer .lema-rodape {display:grid;gap:.38em;max-width:19ch;text-wrap:balance}
 .site-footer .lema-rodape span:last-child {font-size:.76em;line-height:1.08}
+
+/* Orbit · a prancha dos sete ícones ocupa a largura das duas janelas. */
+.identity-orbit .identity-material-grid .identity-material {
+ height:auto;
+ aspect-ratio:1.25;
+ padding:4%;
+}
+.identity-orbit .identity-material-grid img[src^="/orbit/"] {filter:drop-shadow(0 8px 12px #02081570)}
+@media(min-width:761px){
+ .identity-orbit .identity-material-grid figure:last-child {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(185px,1fr);
+  align-items:center;
+ }
+ .identity-orbit .identity-material-grid figure:last-child .identity-material {aspect-ratio:1.6}
+}
+@media(min-width:900px){
+ .identity-orbit .identity-material-grid figure:nth-child(-n+2):nth-last-child(n+2) {grid-column:span 3;align-self:start}
+}

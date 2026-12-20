@@ -51,7 +51,7 @@ test('atalhos, links antigos e registro da participação social', async ({ page
   }
 });
 
-test('Orbit exibe sete ícones com redução, ampliação e navegação por teclado', async ({page}) => {
+test('Orbit exibe sete telas e ícones com redução, ampliação e navegação por teclado', async ({page}) => {
   await page.goto('/trabalhos/orbit/');
   const gallery=page.locator('.orbit-apps');
   const tabs=gallery.getByRole('tab');
@@ -61,9 +61,25 @@ test('Orbit exibe sete ícones com redução, ampliação e navegação por tecl
     const panel=gallery.getByRole('tabpanel');
     await expect(panel).toHaveAttribute('id','tela-'+key);
     await expect(panel.locator('small')).toHaveText(['64 px','32 px','16 px']);
-    await expect(panel.locator('button img')).toHaveAttribute('src','/provas/'+key+'.svg');
-    const src=await panel.locator('button img').getAttribute('src');
-    await panel.getByRole('button').click();
+    await expect(panel.locator('.app-icon img')).toHaveAttribute('src','/provas/'+key+'.svg');
+    const src=await panel.locator('.app-icon img').getAttribute('src');
+    const shot=panel.getByRole('button',{name:/Ampliar a tela/});
+    const file='/orbit/'+key+'.webp';
+    await expect(shot.locator('img')).toHaveAttribute('src',file);
+    await shot.click();
+    const full=page.locator('[data-board-full-image]');
+    await expect(full).toHaveAttribute('src',file);
+    await expect(page.locator('[data-board-image-count]')).toHaveText(`${i+1} / 7`);
+    if(i===0){
+      await page.keyboard.press('ArrowLeft');
+      await expect(full).toHaveAttribute('src','/orbit/sleek.webp');
+      await page.keyboard.press('ArrowRight');
+      await expect(full).toHaveAttribute('src',file);
+    }
+    await expect.poll(()=>full.evaluate((img:HTMLImageElement)=>img.complete && img.naturalWidth>=1000)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(shot).toBeFocused();
+    await panel.getByRole('button',{name:/Ampliar o ícone/}).click();
     await expect(page.locator('[data-board-full-image]')).toHaveAttribute('src',src!);
     await page.keyboard.press('Escape');
   }
@@ -130,4 +146,19 @@ test('os seis destaques respeitam a área da composição e evitam prévias desc
     const excluded=await page.evaluate(()=>Array.from(document.images).map(i=>i.getAttribute('src')).filter(src=>src&&/provas\/(?:peak-musica|click-gestos|dock-previas|sleek-painel|df-.*|link|deck|orbit-.*)\.webp|acervo\/(?:talho|matriz|placa)\.webp/.test(src)));
     expect(excluded,route).toEqual([]);
   }
+});
+
+test('Orbit mantém o link direto do aplicativo e outras duas telas na identidade',async({page})=>{
+  await page.goto('/trabalhos/orbit/#tela-click');
+  await expect(page.locator('.orbit-apps').getByRole('tabpanel')).toHaveAttribute('id','tela-click');
+  await page.goto('/identidades/orbit/');
+  for(const name of ['foco','editor']){
+    const image=page.locator(`.identity-material img[src="/orbit/${name}.webp"]`);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(1900);
+    await image.click();
+    await expect(page.locator('[data-board-full-image]')).toHaveAttribute('src',`/orbit/${name}.webp`);
+    await page.keyboard.press('Escape');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

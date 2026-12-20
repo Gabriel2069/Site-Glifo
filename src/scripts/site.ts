@@ -538,8 +538,26 @@ if(boardDialog&&identityImages.length){
  const image=boardDialog.querySelector<HTMLImageElement>('[data-board-full-image]')!;
  const zoomControl=boardDialog.querySelector<HTMLInputElement>('[data-board-zoom]');
  const resetZoom=()=>{if(zoomControl)zoomControl.value='100';image.style.width='100%';image.parentElement?.classList.remove('is-zoomed');image.parentElement?.scrollTo(0,0);};
- const show=(index:number)=>{current=(index+identityImages.length)%identityImages.length;const item=identityImages[current];resetZoom();image.src=item.dataset.boardImage!;image.alt=item.querySelector('img')?.alt||'Imagem da identidade';const caption=boardDialog.querySelector('[data-board-full-caption]');if(caption)caption.textContent=item.dataset.boardCaption||'';const count=boardDialog.querySelector('[data-board-image-count]');if(count)count.textContent=`${current+1} / ${identityImages.length}`;};
- identityImages.forEach((button,index)=>button.addEventListener('click',()=>{opener=button;show(index);boardDialog.showModal();}));
+ let sequence=identityImages;
+ const show=(index:number)=>{
+  current=(index+sequence.length)%sequence.length;
+  const item=sequence[current];
+  resetZoom();
+  image.src=item.dataset.boardImage!;
+  image.alt=item.querySelector('img')?.alt||'Imagem da identidade';
+  const caption=boardDialog.querySelector('[data-board-full-caption]');
+  if(caption)caption.textContent=item.dataset.boardCaption||'';
+  const count=boardDialog.querySelector('[data-board-image-count]');
+  if(count)count.textContent=`${current+1} / ${sequence.length}`;
+ };
+ identityImages.forEach(button=>button.addEventListener('click',()=>{
+  opener=button;
+  const group=button.dataset.boardGroup;
+  sequence=identityImages.filter(item=>item.dataset.boardGroup===group);
+  if(zoomControl)zoomControl.max=button.dataset.boardMaxZoom||'250';
+  show(sequence.indexOf(button));
+  boardDialog.showModal();
+ }));
  boardDialog.querySelector('[data-board-prev]')?.addEventListener('click',()=>show(current-1));
  boardDialog.querySelector('[data-board-next]')?.addEventListener('click',()=>show(current+1));
  boardDialog.querySelector('[data-board-close]')?.addEventListener('click',()=>boardDialog.close());

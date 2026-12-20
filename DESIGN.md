@@ -304,3 +304,18 @@ Esta revisão substitui os critérios de seleção de imagens acima. As capas id
 O texto apresenta o trabalho de Gabriel Tadeu em primeira pessoa, com exemplos que o visitante pode conferir nas peças. Ao falar da trajetória, a referência é a experiência prática. Cada serviço explica o que se pode pedir e cada projeto mostra uma escolha concreta. Nas Cartas de Ofício, as perguntas partem de situações que o cliente pode reconhecer.
 
 O lema, os nomes das marcas e os termos próprios dos projetos permanecem como foram aprovados. Acolher e Comissão Grão de Mostarda aparecem no contexto da participação voluntária, sem convite comercial.
+
+## Orbit · Capturas dos aplicativos em dezembro de 2026
+
+Na página de Trabalhos, cada aba reúne uma captura, o ícone Midnight e suas reduções a uma cor. No ampliador, as setas percorrem a sequência escolhida, telas ou ícones. Na página da identidade, a sessão de foco e o editor do Deck mostram o uso dos elementos gráficos em outros contextos.
+
+As imagens em `public/orbit` vieram dos seguintes repositórios de Gabriel2069.
+
+* Orbit `2b3db4d` · Central ORB e Foco no navegador, com dados locais de demonstração.
+* Orbit-Deck `5b70916` · StandBy e editor na demonstração oficial com a configuração padrão para Mac. O painel web carrega o controle original do Link no estado desligado, sem iniciar uma sessão ou parear aparelhos.
+* Orbit-Click `41d4e08` · Visão geral com o gesto de três dedos do modo de demonstração do próprio aplicativo.
+* Orbit-Dock `03d2f18` · Visão geral da edição Midnight.
+* Orbit-Peak `e2576fd` · Ajustes da edição pública.
+* Orbit-Sleek `db81cea` · Verificação inteligente antes de qualquer varredura.
+
+As janelas dos quatro aplicativos para Mac foram abertas em sessões isoladas de macOS. Os comandos temporários de captura só entram na compilação de trabalho. O site recebe os arquivos WebP, sem instaladores, credenciais ou dados de uso pessoal. Preservar os ícones oficiais e conferir as ramificações do Click e do Dock antes de atualizar as imagens.
