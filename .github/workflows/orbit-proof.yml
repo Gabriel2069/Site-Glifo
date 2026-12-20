@@ -1,0 +1,306 @@
+name: Orbit · Capturas nativas mac
+on:
+  push:
+    branches: ['proof/orbit-mac']
+permissions:
+  contents: read
+jobs:
+  peak:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Peak
+          ref: e2576fdd143293871b3df7046728106fab689787
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          if test -d /Applications/Xcode_26.1.1.app; then export DEVELOPER_DIR=/Applications/Xcode_26.1.1.app/Contents/Developer;fi
+          python3 script/peak_prepare_public.py
+          swift script/render-peak-icon.swift
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('Sapphire/App/AppDelegate.swift')
+          s=p.read_text()
+          i=s.index('{',s.index('func applicationDidFinishLaunching'))+1
+          s=s[:i]+r"""
+                  if CommandLine.arguments.contains("--glifo-shot") {
+                      NSApp.appearance = NSAppearance(named: .darkAqua)
+                      NSApp.setActivationPolicy(.regular)
+                      NSApp.activate(ignoringOtherApps: true)
+                      self.openSettingsWindow()
+                      DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                          guard let win = NSApp.windows.filter({ $0.isVisible && $0.frame.width > 540 }).max(by: { $0.frame.width < $1.frame.width }) else { print("No window"); exit(4) }
+                          win.setContentSize(NSSize(width: 1010, height: 655))
+                          win.center()
+                          win.makeKeyAndOrderFront(nil)
+                          DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                              let dest = "/tmp/portfolio/peak"
+                              guard let view = win.contentView else { exit(5) }
+                              view.layoutSubtreeIfNeeded()
+                              let proc = Process()
+                              proc.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+                              proc.arguments = ["-x","-o","-l",String(win.windowNumber),dest+"-window.png"]
+                              try? proc.run()
+                              if let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:Int(view.bounds.width*2),pixelsHigh:Int(view.bounds.height*2),bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0) {
+                                  rep.size = view.bounds.size
+                                  view.cacheDisplay(in:view.bounds,to:rep)
+                                  try? rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-view.png"))
+                              }
+                              if let layer = view.layer, let ctx = CGContext(data:nil,width:Int(view.bounds.width*2),height:Int(view.bounds.height*2),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) {
+                                  ctx.scaleBy(x:2,y:2)
+                                  layer.render(in:ctx)
+                                  if let im = ctx.makeImage() {
+                                      try? NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-layer.png"))
+                                  }
+                              }
+                              DispatchQueue.main.asyncAfter(deadline: .now()+3) { exit(0) }
+                          }
+                      }
+                      return
+                  }
+          """ +s[i:]
+          p.write_text(s)
+          PY
+          xcodebuild -project Sapphire.xcodeproj -scheme Sapphire -configuration Release -xcconfig config/LocalPublic.xcconfig -derivedDataPath /tmp/build -clonedSourcePackagesDirPath "$RUNNER_TEMP/PeakPackages" -onlyUsePackageVersionsFromResolvedFile -destination 'platform=macOS,arch=arm64' CODE_SIGNING_ALLOWED=NO build >/tmp/x.log 2>&1 || { grep -iE 'error:|failed|failures' /tmp/x.log|tail -20|cut -c1-300;exit 1; }
+          app="$(find /tmp/build/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)"
+          codesign --force --deep --sign - "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          bin="$app/Contents/MacOS/$exe"
+          python3 - "$bin" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1],"--glifo-shot","-AppleLanguages","(pt-BR,pt)","-AppleLocale","pt_BR","-AppleInterfaceStyle","Dark","-hasCompletedOnboarding","YES"],timeout=65,check=True)
+          PY
+          ls -l /tmp/portfolio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-peak
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
+  dock:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Dock
+          ref: 03d2f189a10838faad7a084283c636850acbd9dc
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          swift scripts/render-dock-icon.swift
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('DockDoor/AppDelegate.swift')
+          s=p.read_text()
+          i=s.index('{',s.index('func applicationDidFinishLaunching'))+1
+          s=s[:i]+r"""
+                  if CommandLine.arguments.contains("--glifo-shot") {
+                      NSApp.appearance = NSAppearance(named: .darkAqua)
+                      NSApp.setActivationPolicy(.regular)
+                      NSApp.activate(ignoringOtherApps: true)
+                      self.settingsManager?.showSettings()
+                      DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                          guard let win = NSApp.windows.filter({ $0.isVisible && $0.frame.width > 540 }).max(by: { $0.frame.width < $1.frame.width }) else { print("No window"); exit(4) }
+                          win.setContentSize(NSSize(width: 1010, height: 655))
+                          win.center()
+                          win.makeKeyAndOrderFront(nil)
+                          DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                              let dest = "/tmp/portfolio/dock"
+                              guard let view = win.contentView else { exit(5) }
+                              view.layoutSubtreeIfNeeded()
+                              let proc = Process()
+                              proc.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+                              proc.arguments = ["-x","-o","-l",String(win.windowNumber),dest+"-window.png"]
+                              try? proc.run()
+                              if let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:Int(view.bounds.width*2),pixelsHigh:Int(view.bounds.height*2),bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0) {
+                                  rep.size = view.bounds.size
+                                  view.cacheDisplay(in:view.bounds,to:rep)
+                                  try? rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-view.png"))
+                              }
+                              if let layer = view.layer, let ctx = CGContext(data:nil,width:Int(view.bounds.width*2),height:Int(view.bounds.height*2),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) {
+                                  ctx.scaleBy(x:2,y:2)
+                                  layer.render(in:ctx)
+                                  if let im = ctx.makeImage() {
+                                      try? NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-layer.png"))
+                                  }
+                              }
+                              DispatchQueue.main.asyncAfter(deadline: .now()+3) { exit(0) }
+                          }
+                      }
+                      return
+                  }
+          """ +s[i:]
+          p.write_text(s)
+          PY
+          xcodebuild -project DockDoor.xcodeproj -scheme DockDoor -configuration Release -destination 'generic/platform=macOS' -derivedDataPath /tmp/build -clonedSourcePackagesDirPath build/SourcePackages -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES COMPILER_INDEX_STORE_ENABLE=NO build >/tmp/x.log 2>&1 || { grep -iE 'error:|failed|failures' /tmp/x.log|tail -20|cut -c1-300;exit 1; }
+          app="$(find /tmp/build/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)"
+          codesign --force --deep --sign - "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          bin="$app/Contents/MacOS/$exe"
+          python3 - "$bin" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1],"--glifo-shot","-AppleLanguages","(pt-BR,pt)","-AppleLocale","pt_BR","-AppleInterfaceStyle","Dark","-hasCompletedOnboarding","YES"],timeout=65,check=True)
+          PY
+          ls -l /tmp/portfolio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-dock
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
+  sleek:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Sleek
+          ref: db81cea7f7a952a6cea637995f6ae1f64fc3caaf
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('Sources/MacClean/App/MacCleanApp.swift')
+          s=p.read_text()
+          i=s.index('{',s.index('func applicationDidFinishLaunching'))+1
+          s=s[:i]+r"""
+                  if CommandLine.arguments.contains("--glifo-shot") {
+                      NSApp.appearance = NSAppearance(named: .darkAqua)
+                      NSApp.setActivationPolicy(.regular)
+                      NSApp.activate(ignoringOtherApps: true)
+                      
+                      DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                          guard let win = NSApp.windows.filter({ $0.isVisible && $0.frame.width > 540 }).max(by: { $0.frame.width < $1.frame.width }) else { print("No window"); exit(4) }
+                          win.setContentSize(NSSize(width: 1010, height: 655))
+                          win.center()
+                          win.makeKeyAndOrderFront(nil)
+                          DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                              let dest = "/tmp/portfolio/sleek"
+                              guard let view = win.contentView else { exit(5) }
+                              view.layoutSubtreeIfNeeded()
+                              let proc = Process()
+                              proc.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+                              proc.arguments = ["-x","-o","-l",String(win.windowNumber),dest+"-window.png"]
+                              try? proc.run()
+                              if let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:Int(view.bounds.width*2),pixelsHigh:Int(view.bounds.height*2),bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0) {
+                                  rep.size = view.bounds.size
+                                  view.cacheDisplay(in:view.bounds,to:rep)
+                                  try? rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-view.png"))
+                              }
+                              if let layer = view.layer, let ctx = CGContext(data:nil,width:Int(view.bounds.width*2),height:Int(view.bounds.height*2),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) {
+                                  ctx.scaleBy(x:2,y:2)
+                                  layer.render(in:ctx)
+                                  if let im = ctx.makeImage() {
+                                      try? NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-layer.png"))
+                                  }
+                              }
+                              DispatchQueue.main.asyncAfter(deadline: .now()+3) { exit(0) }
+                          }
+                      }
+                      return
+                  }
+          """ +s[i:]
+          p.write_text(s)
+          PY
+          swift build -c release --product MacClean >/tmp/x.log 2>&1 || { grep -iE 'error:|failed|failures' /tmp/x.log|tail -20|cut -c1-300;exit 1; }
+          bin="$(swift build -c release --show-bin-path)/MacClean"
+          export DYLD_FRAMEWORK_PATH="$(dirname "$bin")"
+          python3 - "$bin" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1],"--glifo-shot","-AppleLanguages","(pt-BR,pt)","-AppleLocale","pt_BR","-AppleInterfaceStyle","Dark","-hasCompletedOnboarding","YES"],timeout=65,check=True)
+          PY
+          ls -l /tmp/portfolio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-sleek
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
+  click:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Click
+          ref: 41d4e08e8c8a0f5a330381cd5a72aa3ec4a41458
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('Sources/MagicClick/AppDelegate.swift')
+          s=p.read_text()
+          i=s.index('{',s.index('func applicationDidFinishLaunching'))+1
+          s=s[:i]+r"""
+                  if CommandLine.arguments.contains("--glifo-shot") {
+                      NSApp.appearance = NSAppearance(named: .darkAqua)
+                      NSApp.setActivationPolicy(.regular)
+                      NSApp.activate(ignoringOtherApps: true)
+                      self.model.persists = false; self.showSettings()
+                      DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                          guard let win = NSApp.windows.filter({ $0.isVisible && $0.frame.width > 540 }).max(by: { $0.frame.width < $1.frame.width }) else { print("No window"); exit(4) }
+                          win.setContentSize(NSSize(width: 1010, height: 655))
+                          win.center()
+                          win.makeKeyAndOrderFront(nil)
+                          DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                              let dest = "/tmp/portfolio/click"
+                              guard let view = win.contentView else { exit(5) }
+                              view.layoutSubtreeIfNeeded()
+                              let proc = Process()
+                              proc.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+                              proc.arguments = ["-x","-o","-l",String(win.windowNumber),dest+"-window.png"]
+                              try? proc.run()
+                              if let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:Int(view.bounds.width*2),pixelsHigh:Int(view.bounds.height*2),bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0) {
+                                  rep.size = view.bounds.size
+                                  view.cacheDisplay(in:view.bounds,to:rep)
+                                  try? rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-view.png"))
+                              }
+                              if let layer = view.layer, let ctx = CGContext(data:nil,width:Int(view.bounds.width*2),height:Int(view.bounds.height*2),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) {
+                                  ctx.scaleBy(x:2,y:2)
+                                  layer.render(in:ctx)
+                                  if let im = ctx.makeImage() {
+                                      try? NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-layer.png"))
+                                  }
+                              }
+                              DispatchQueue.main.asyncAfter(deadline: .now()+3) { exit(0) }
+                          }
+                      }
+                      return
+                  }
+          """ +s[i:]
+          p.write_text(s)
+          PY
+          swift build -c release
+          bin="$(swift build -c release --show-bin-path)/MagicClick"
+          python3 - "$bin" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1],"--glifo-shot","-AppleLanguages","(pt-BR,pt)","-AppleLocale","pt_BR","-AppleInterfaceStyle","Dark","-hasCompletedOnboarding","YES"],timeout=65,check=True)
+          PY
+          ls -l /tmp/portfolio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-click
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
