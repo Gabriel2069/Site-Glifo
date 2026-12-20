@@ -180,7 +180,7 @@ export const identities: IdentityBoard[] = [
     caseSlug: "orbit",
     name: "Orbit",
     subtitle: "Orbit Midnight",
-    intro: "O primeiro desenho é um anel inclinado em volta de um círculo. Para os outros seis aplicativos do Orbit, parti de objetos como o mouse e os elos de uma corrente.",
+    intro: "O primeiro desenho é um anel inclinado em volta de um círculo. Para os outros seis ícones, parti de objetos como o mouse e os elos de uma corrente.",
     marks: [
       {image: "/acervo/orbit.webp", title: "Orbit", caption: "O anel interrompe o círculo em diagonal."},
       {image: "/acervo/barra.webp", title: "Na barra de menus", caption: "O espaço entre as linhas identifica cada desenho."}
@@ -199,8 +199,8 @@ export const identities: IdentityBoard[] = [
       {title: "Curvas e pontas", copy: "As curvas e as pontas arredondadas aproximam símbolos de proporções bem diferentes."}
     ],
     materials: [
-      {image: "/provas/deck.svg", title: "Deck", caption: "Os pés do arco apontam para fora."},
-      {image: "/provas/link.svg", title: "Link", caption: "Dois elos na diagonal."},
+      {image: "/orbit/foco.webp", title: "Orbit · Foco", caption: "O anel do Orbit marca o tempo de uma sessão de foco. Tela de demonstração."},
+      {image: "/orbit/editor.webp", title: "Orbit Deck", caption: "No editor do Deck, dá para ver como o relógio vai ficar no celular. Tela de demonstração."},
       {image: "/acervo/crivo.webp", title: "A família completa", caption: "Os sete ícones em azul, em uma cor e em miniatura."}
     ]
   },

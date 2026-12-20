@@ -172,7 +172,7 @@ export const projects: Project[] = [
   {
     slug: "orbit",
     title: "Orbit",
-    label: "Projeto autoral · Ícones",
+    label: "Projeto autoral · Aplicativos",
     year: "2026",
     categories: [
       "Digital",
@@ -182,8 +182,8 @@ export const projects: Project[] = [
     theme: "orbit",
     kind: "screen",
     board: "orbit",
-    lead: "O Orbit em 16 pixels.",
-    summary: "Na barra de menus do Mac, o desenho de um aplicativo cabe em poucos pixels. Para o Orbit Midnight, fiz sete ícones em azul e uma versão de cada um em uma só cor para a barra.",
+    lead: "Sete ícones para o Orbit.",
+    summary: "O Orbit organiza a agenda e as tarefas do dia. O Deck põe os controles do Mac na tela do celular. Desenhei os sete ícones da família a partir do anel do Orbit. Na barra de menus, cada um precisa ser reconhecível com apenas 16 pixels.",
     image: "/provas/orbit.svg",
     alt: "Anel azul do Orbit",
     caption: "Os sete símbolos do Orbit Midnight.",
@@ -512,5 +512,50 @@ export const services = [
     proofAlt: "Símbolo de impressão 3D da Glifo",
     example: "glifo",
     proofNote: "Para pedir um orçamento, envie as medidas e a quantidade. Se tiver um modelo 3D, pode mandar o arquivo junto."
+  }
+];
+
+export const orbitApps = [
+  {
+    slug: 'orbit', name: 'Orbit', context: 'Web · Demonstração',
+    alt: 'Central ORB com o planeta azul entre os indicadores do dia',
+    copy: 'O planeta no centro da tela tem o mesmo anel inclinado do ícone. Ao redor dele, a central ORB reúne a agenda, as pendências e as prioridades do dia.',
+    width: 2160, height: 1440
+  },
+  {
+    slug: 'deck', name: 'Deck', context: 'Android · Demonstração',
+    alt: 'Relógio do Deck em modo StandBy, com os minutos em cobre',
+    copy: 'Em repouso, o celular vira um relógio de mesa. A linha do horizonte atravessa os números e muda o tom de cobre dos minutos.',
+    width: 2000, height: 975
+  },
+  {
+    slug: 'link', name: 'Link', context: 'Deck · Demonstração',
+    alt: 'Controle do Orbit Link desligado na central de páginas do Deck',
+    copy: 'O Link permite usar o mouse e o teclado do Mac no celular. Os dois elos marcam o botão que liga essa função no Deck.',
+    width: 2000, height: 975
+  },
+  {
+    slug: 'dock', name: 'Dock', context: 'macOS · Visão geral',
+    alt: 'Orbit Dock com os controles de miniaturas e seleção de janelas',
+    copy: 'Para escolher uma janela, basta passar o cursor sobre o ícone do aplicativo no Dock. Aqui dá para configurar as prévias e os atalhos.',
+    width: 1010, height: 655
+  },
+  {
+    slug: 'click', name: 'Click', context: 'macOS · Demonstração',
+    alt: 'Orbit Click mostrando os três pontos de contato no Magic Mouse',
+    copy: 'Com três dedos, dá para fazer um clique central no Magic Mouse. O Click mostra onde cada dedo tocou e qual gesto o Mac reconheceu.',
+    width: 2020, height: 1290
+  },
+  {
+    slug: 'peak', name: 'Peak', context: 'macOS · Ajustes',
+    alt: 'Ajustes do Orbit Peak com os módulos de música, calendário, notas e bateria',
+    copy: 'O Peak usa o espaço em volta da câmera do Mac para mostrar os controles de música e os avisos do sistema.',
+    width: 1010, height: 655
+  },
+  {
+    slug: 'sleek', name: 'Sleek', context: 'macOS · Verificação',
+    alt: 'Verificação inteligente do Orbit Sleek com as opções Limpar, Velocidade e Arquivos',
+    copy: 'Quando falta espaço no Mac, o Sleek ajuda a encontrar arquivos grandes e pastas que ficaram para trás depois de desinstalar um aplicativo.',
+    width: 2020, height: 1250
   }
 ];

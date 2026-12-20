@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import type {Project} from '../data/site';
 interface Props {project:Project}
 const {project:p}=Astro.props;
-const verbs:Record<string,string>={orbit:'Comparar os ícones','tdv-editorial':'Folhear os livros',tadeon:'Ver a ficha','delfas-corpore':'Comparar assinaturas','christiano-tadeu':'Ver a navegação',atrio:'Examinar o símbolo','acolher-comissao':'Ver a participação'};
+const verbs:Record<string,string>={orbit:'Ver os aplicativos','tdv-editorial':'Folhear os livros',tadeon:'Ver a ficha','delfas-corpore':'Comparar assinaturas','christiano-tadeu':'Ver a navegação',atrio:'Examinar o símbolo','acolher-comissao':'Ver a participação'};
 ---
 <nav class="case-entry wrap" aria-label="Explorar este projeto">
  <a href="#construcao">{verbs[p.slug]||'Ver o processo'} <Icon name="down"/></a>
