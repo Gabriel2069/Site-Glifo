@@ -1,0 +1,89 @@
+name: Orbit · Capturas nativas sleek-app
+on:
+  push:
+    branches: ['proof/orbit-sleek-app']
+permissions:
+  contents: read
+jobs:
+  sleek:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Sleek
+          ref: db81cea7f7a952a6cea637995f6ae1f64fc3caaf
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('Sources/MacClean/App/MacCleanApp.swift')
+          s=p.read_text()
+          i=s.index('{',s.index('func applicationDidFinishLaunching'))+1
+          s=s[:i]+r"""
+                  if CommandLine.arguments.contains("--glifo-shot") {
+                      SharedAppState.defaults.set("pt-BR", forKey:AppLanguage.defaultsKey)
+                      NSApp.appearance = NSAppearance(named: .darkAqua)
+                      NSApp.setActivationPolicy(.regular)
+                      NSApp.activate(ignoringOtherApps: true)
+                      
+                      DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                          if !NSApp.windows.contains(where: { $0.isVisible && $0.frame.width > 540 }) {
+                              let content = ContentView().environment(AppState()).environment(\.locale, Locale(identifier:"pt_BR"))
+                              let display = NSWindow(contentViewController:NSHostingController(rootView:content))
+                              display.styleMask = [.titled,.resizable,.closable,.miniaturizable]
+                              display.title = MCConstants.appName
+                              display.isReleasedWhenClosed = false
+                              display.setContentSize(NSSize(width: 1010, height: 655))
+                              display.makeKeyAndOrderFront(nil)
+                          }
+                          guard let win = NSApp.windows.filter({ $0.isVisible && $0.frame.width > 540 }).max(by: { $0.frame.width < $1.frame.width }) else { print("No window"); exit(4) }
+                          win.setContentSize(NSSize(width: 1010, height: 655))
+                          win.center()
+                          win.makeKeyAndOrderFront(nil)
+                          DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                              let dest = "/tmp/portfolio/sleek"
+                              guard let view = win.contentView else { exit(5) }
+                              view.layoutSubtreeIfNeeded()
+                              let proc = Process()
+                              proc.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+                              proc.arguments = ["-x","-o","-l",String(win.windowNumber),dest+"-window.png"]
+                              try? proc.run()
+                              if let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:Int(view.bounds.width*2),pixelsHigh:Int(view.bounds.height*2),bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0) {
+                                  rep.size = view.bounds.size
+                                  view.cacheDisplay(in:view.bounds,to:rep)
+                                  try? rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-view.png"))
+                              }
+                              if let layer = view.layer, let ctx = CGContext(data:nil,width:Int(view.bounds.width*2),height:Int(view.bounds.height*2),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) {
+                                  ctx.scaleBy(x:2,y:2)
+                                  layer.render(in:ctx)
+                                  if let im = ctx.makeImage() {
+                                      try? NSBitmapImageRep(cgImage:im).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:dest+"-layer.png"))
+                                  }
+                              }
+                              DispatchQueue.main.asyncAfter(deadline: .now()+3) { exit(0) }
+                          }
+                      }
+                      return
+                  }
+          """ +s[i:]
+          p.write_text(s)
+          PY
+          BUILD_ARCHS="--arch arm64" bash scripts/build-dmg.sh --app-only >/tmp/s.log 2>&1 || { tail -24 /tmp/s.log|cut -c1-270; exit 1; }
+          bin="$(cat .build/last-app-path)/Contents/MacOS/MacClean"
+          python3 - "$bin" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1],"--glifo-shot","-AppleLanguages","(pt-BR,pt)","-AppleLocale","pt_BR","-AppleInterfaceStyle","Dark","-hasCompletedOnboarding","YES"],timeout=65,check=True)
+          PY
+          ls -l /tmp/portfolio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-sleek
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
