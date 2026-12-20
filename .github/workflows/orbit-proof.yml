@@ -1,0 +1,33 @@
+name: Orbit · Capturas nativas click
+on:
+  push:
+    branches: ['proof/orbit-click']
+permissions:
+  contents: read
+jobs:
+  click:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabriel2069/Orbit-Click
+          ref: da2a1ca22b5251877ab01ee205ed9c25ae987eb5
+          persist-credentials: false
+      - name: Capturar janela do aplicativo
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir -p /tmp/portfolio
+          swift build -c release
+          bin="$(swift build -c release --show-bin-path)/MagicClick"
+          "$bin" --snapshot /tmp/portfolio/click.png --demo all -AppleLanguages '(pt-BR)' -AppleInterfaceStyle Dark
+          "$bin" --snapshot /tmp/portfolio/click-inicial.png -AppleLanguages '(pt-BR)' -AppleInterfaceStyle Dark
+          file /tmp/portfolio/*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbit-click
+          path: /tmp/portfolio/*.png
+          retention-days: 1
+          if-no-files-found: error
