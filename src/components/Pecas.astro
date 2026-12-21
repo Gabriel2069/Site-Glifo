@@ -1,11 +1,14 @@
 ---
+import PrintPhotos from './PrintPhotos.astro';
 import WhatsApp from './WhatsApp.astro';
 import {site} from '../data/site';
 ---
-<section class="wrap quote-print" id="impressao-3d">
+<section class="wrap print-work" id="impressao-3d" aria-labelledby="print-title">
+ <PrintPhotos/>
+ <div class="quote-print" id="orcamento-3d">
  <div>
   <img src="/brand/inscricao/06_impressao.svg" alt="" width="90" height="90" loading="lazy"/>
-  <p class="eyebrow">Impressão 3D</p><h2>O que você quer imprimir?</h2>
+  <h2>O que você quer imprimir?</h2>
   <p>Conte para que serve a peça. Se precisar encaixar em algo, inclua as medidas. Você pode mandar uma foto, um esboço ou o arquivo 3D pelo WhatsApp.</p>
  </div>
  <form action={site.contact.whatsapp} data-print-quote>
@@ -17,6 +20,7 @@ import {site} from '../data/site';
   <button type="submit"><WhatsApp/>Pedir orçamento pelo WhatsApp</button>
   <small>Você confere a mensagem antes de enviar.</small>
  </form>
+ </div>
 </section>
 <script>
  const quote=document.querySelector<HTMLFormElement>('[data-print-quote]')!;
@@ -33,7 +37,8 @@ import {site} from '../data/site';
  });
 </script>
 <style>
-.quote-print{scroll-margin-top:110px;padding-block:clamp(50px,8vw,138px);border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
+.print-work{border-block:1px solid var(--line);padding-block:clamp(28px,3vw,52px) clamp(44px,6vw,98px)}
+.quote-print{padding-top:clamp(38px,5vw,88px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
 .quote-print h2{font:500 clamp(42px,5vw,90px)/1.04 var(--serif);max-width:13ch;margin:17px 0}
 .quote-print p:not(.eyebrow){font:400 16px/1.6 var(--sans);max-width:46ch;color:var(--muted)}
 .quote-print form{display:grid;gap:22px;padding:clamp(22px,3.5vw,72px);background:linear-gradient(115deg,#1a4449,#102731)}

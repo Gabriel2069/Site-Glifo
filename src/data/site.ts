@@ -508,10 +508,10 @@ export const services = [
     title: "Impressão 3D",
     copy: "Imprimo peças sob medida, protótipos e brindes. Se a peça precisa encaixar em outra, uma foto com as medidas ajuda a definir o modelo. Antes de imprimir, combinamos o material e o acabamento.",
     items: ["Ajuste do modelo e das medidas", "Protótipos e peças sob medida", "Objetos com a sua marca em relevo"],
-    proofImage: "/brand/inscricao/06_impressao.svg",
-    proofAlt: "Símbolo de impressão 3D da Glifo",
+    proofImage: "/impressao/camadas.webp",
+    proofAlt: "Detalhe das camadas azuis e violetas de um fidget impresso em 3D",
     example: "glifo",
-    proofNote: "Para pedir um orçamento, envie as medidas e a quantidade. Se tiver um modelo 3D, pode mandar o arquivo junto."
+    proofNote: "O azul e o violeta vêm do mesmo filamento. Quando você mexe no fidget, cada dobra reflete a luz de um jeito."
   }
 ];
 
@@ -557,5 +557,33 @@ export const orbitApps = [
     alt: 'Verificação inteligente do Orbit Sleek com as opções Limpar, Velocidade e Arquivos',
     copy: 'Quando falta espaço no Mac, o Sleek ajuda a encontrar arquivos grandes e pastas que ficaram para trás depois de desinstalar um aplicativo.',
     width: 2020, height: 1250
+  }
+];
+
+export const printPieces = [
+  {
+    name: 'Fidget articulado',
+    detail: 'Filamento tricolor',
+    actions: ['Ver de perto','Ver peça inteira'],
+    views: [
+      {file:'fidget',width:2031,height:2048,alt:'Fidget em forma de estrela com camadas móveis em azul e violeta'},
+      {file:'camadas',width:1579,height:2048,alt:'Detalhe dos reflexos azuis e violetas nas camadas do fidget'}
+    ]
+  },
+  {
+    name: 'Estojo duplo',
+    actions: ['Ver fechado','Ver aberto'],
+    detail: 'Encaixe para dois frascos',
+    views: [
+      {file:'estojo-aberto',width:1536,height:2048,alt:'Estojo rosa aberto com dois frascos nos encaixes internos'},
+      {file:'estojo-fechado',width:1536,height:2048,alt:'Estojo rosa fechado com a trava frontal encaixada'}
+    ]
+  },
+  {
+    name: 'Goku',
+    detail: 'Figura impressa em partes',
+    views: [
+      {file:'figura',width:1536,height:2048,alt:'Figura montada do Goku, com uniforme laranja, faixa e botas azuis'}
+    ]
   }
 ];

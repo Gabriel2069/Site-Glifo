@@ -319,3 +319,7 @@ As imagens em `public/orbit` vieram dos seguintes repositórios de Gabriel2069.
 * Orbit-Sleek `db81cea` · Verificação inteligente antes de qualquer varredura.
 
 As janelas dos quatro aplicativos para Mac foram abertas em sessões isoladas de macOS. Os comandos temporários de captura só entram na compilação de trabalho. O site recebe os arquivos WebP, sem instaladores, credenciais ou dados de uso pessoal. Preservar os ícones oficiais e conferir as ramificações do Click e do Dock antes de atualizar as imagens.
+
+## Impressão 3D · Fotografias das peças
+
+A vitrine de Serviços abre com a foto 3035. No trabalho Glifo, a galeria reúne o fidget inteiro e em detalhe (3033 e 3035), o estojo aberto e fechado (3052 e 3054) e a figura montada (3068). Os cinco WebP são fotografias fornecidas pelo estúdio. As imagens ampliadas preservam o enquadramento completo. O formulário continua acessível pelo atalho para o orçamento.

@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import {printPieces} from '../data/site';
+---
+<header class="print-head">
+ <h2 id="print-title">Impressão <em>3D.</em></h2>
+ <a href="#orcamento-3d" class="line-link">Pedir orçamento <Icon name="down"/></a>
+</header>
+<div class="prints">
+ {printPieces.map(piece=>
+  <figure>
+   <div class="photos">
+    {piece.views.map((view,i)=>
+     <button type="button" class="photo" hidden={i>0}
+      data-board-group="impressao" data-board-label="Fotos de impressão 3D" data-board-image={`/impressao/${view.file}.webp`}
+      data-board-caption={view.alt} aria-label={`Ampliar foto · ${view.alt}`}>
+      <img src={`/impressao/${view.file}.webp`} alt={view.alt} loading="lazy" width={view.width} height={view.height}/>
+      <span aria-hidden="true"><Icon name="arrow"/></span>
+     </button>
+    )}
+   </div>
+   <figcaption>
+    <h3>{piece.name}</h3>
+    <p>{piece.detail}</p>
+    {piece.actions&&<button class="change-view" data-first={piece.actions[0]} data-second={piece.actions[1]} type="button" hidden>
+     <Icon name="right"/><span>{piece.actions[0]}</span>
+    </button>}
+   </figcaption>
+  </figure>
+ )}
+</div>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('.prints .change-view').forEach(toggle=>{
+  const views=toggle.closest('figure')!.querySelectorAll<HTMLButtonElement>('.photo');
+  toggle.hidden=false;
+  toggle.addEventListener('click',()=>{
+   const showSecond=!views[0].hidden;
+   views[0].hidden=showSecond;
+   views[1].hidden=!showSecond;
+   toggle.querySelector('span')!.textContent=showSecond?toggle.dataset.second!:toggle.dataset.first!;
+  });
+ });
+</script>
+<style>
+.print-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,62px)}
+.print-head h2{font:500 clamp(46px,6.8vw,112px)/1 var(--serif);margin:0}
+.print-head em{color:var(--lavender)}
+.print-head a{margin:0;min-height:44px}
+.prints{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:clamp(16px,2.2vw,40px);padding-bottom:clamp(36px,5vw,80px)}
+figure{min-width:0;margin:0}
+figure:nth-child(2){margin-top:clamp(26px,3vw,55px)}
+.photos{position:relative;aspect-ratio:3/4;background:var(--deep);isolation:isolate}
+figure:first-child .photos{aspect-ratio:2031/2048}
+.photo{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:zoom-in;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.photo img[src$="/camadas.webp"]{object-fit:cover}
+.photo span{position:absolute;right:10px;bottom:10px;background:#091321d9;color:var(--light);border:1px solid #fff5;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.photo:is(:hover,:focus-visible) span{background:var(--light);color:var(--night)}
+figcaption{padding-top:18px}
+h3{font:500 clamp(24px,2.35vw,40px)/1.08 var(--serif);margin:0}
+p{margin:8px 0 0;color:var(--muted);font:400 clamp(13px,1vw,16px)/1.5 var(--sans)}
+.change-view:not([hidden]){display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--lavender);cursor:pointer;font:600 14px var(--sans);min-height:44px;padding:0}
+.change-view:hover{color:var(--light)}
+@media(prefers-reduced-motion:no-preference){
+ .photo:not([hidden]){animation:show-object .35s var(--ease) both}
+ .photo span{transition:background .25s,color .25s,transform .35s var(--ease)}
+ .photo:hover span{transform:translateY(-3px)}
+}
+@keyframes show-object{from{opacity:.35;transform:translateY(4px)}}
+@media(max-width:720px){
+ .prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+ figure:first-child{grid-column:1/-1}
+ figure:nth-child(2){margin:0}
+ .photo span{width:30px;height:30px;right:6px;bottom:6px}
+ figcaption{padding-top:12px}
+ h3{font-size:clamp(21px,5.2vw,28px)}
+ .print-head{gap:6px 20px}
+}
+</style>

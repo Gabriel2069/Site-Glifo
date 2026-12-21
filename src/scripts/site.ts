@@ -538,6 +538,7 @@ if(boardDialog&&identityImages.length){
  const image=boardDialog.querySelector<HTMLImageElement>('[data-board-full-image]')!;
  const zoomControl=boardDialog.querySelector<HTMLInputElement>('[data-board-zoom]');
  const resetZoom=()=>{if(zoomControl)zoomControl.value='100';image.style.width='100%';image.parentElement?.classList.remove('is-zoomed');image.parentElement?.scrollTo(0,0);};
+ const defaultLabel=boardDialog.getAttribute('aria-label')!;
  let sequence=identityImages;
  const show=(index:number)=>{
   current=(index+sequence.length)%sequence.length;
@@ -553,6 +554,7 @@ if(boardDialog&&identityImages.length){
  identityImages.forEach(button=>button.addEventListener('click',()=>{
   opener=button;
   const group=button.dataset.boardGroup;
+  boardDialog.setAttribute('aria-label',button.dataset.boardLabel||defaultLabel);
   sequence=identityImages.filter(item=>item.dataset.boardGroup===group);
   if(zoomControl)zoomControl.max=button.dataset.boardMaxZoom||'250';
   show(sequence.indexOf(button));
