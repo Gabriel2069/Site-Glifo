@@ -8,7 +8,7 @@ test('impressão 3D prepara o pedido com medidas e quantidade para o WhatsApp', 
   await expect(service.locator('.service-contact')).toHaveAttribute('href', /impress%C3%A3o%203d/i);
   await service.locator('.service-proof').click();
   await expect(page).toHaveURL(/glifo\/#impressao-3d$/);
-  const quote=page.locator('#impressao-3d');
+  const quote=page.locator('#impressao-3d form');
   await quote.getByLabel('Peça e uso previsto').fill('Suporte de mesa');
   await quote.getByLabel('Medidas aproximadas').fill('8 cm');
   await quote.getByLabel('Quantidade').fill('3');
@@ -161,4 +161,29 @@ test('Orbit mantém o link direto do aplicativo e outras duas telas na identidad
     await page.keyboard.press('Escape');
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('as fotos de impressão mostram o acabamento, o encaixe e a montagem',async({page})=>{
+  await page.goto('/trabalhos/glifo/#impressao-3d');
+  const area=page.locator('#impressao-3d');
+  await expect(area.locator('figure')).toHaveCount(3);
+  await area.getByRole('button',{name:'Ver de perto'}).click();
+  const macro=area.getByRole('button',{name:/Ampliar foto · Detalhe/});
+  await macro.click();
+  const viewer=page.getByRole('dialog',{name:'Fotos de impressão 3D'});
+  for(const file of ['camadas','estojo-aberto','estojo-fechado','figura','fidget']){
+    const img=viewer.locator('[data-board-full-image]');
+    await expect(img).toHaveAttribute('src','/impressao/'+file+'.webp');
+    await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete && el.naturalHeight)).toBe(2048);
+    await page.keyboard.press('ArrowRight');
+  }
+  await page.keyboard.press('Escape');
+  await expect(macro).toBeFocused();
+  await area.getByRole('button',{name:'Ver fechado'}).click();
+  await expect(area.locator('img[src$="/estojo-fechado.webp"]')).toBeVisible();
+  await area.getByRole('button',{name:'Ver aberto'}).click();
+  await expect(area.locator('img[src$="/estojo-aberto.webp"]')).toBeVisible();
+  await area.getByRole('link',{name:'Pedir orçamento'}).click();
+  await expect(area.locator('textarea')).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
