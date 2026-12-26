@@ -1,3 +1,4 @@
+import {validPayment} from './ui/accounts.mjs';
 import {bridgeAdmin,receiveTelemetry} from './atelier-telemetry.mjs';
 import {matrixStudy} from './atelier-studio.mjs';
 import {atelierApi} from './atelier.mjs';
@@ -30,6 +31,7 @@ function validateState(state){
   for(const item of state[key]){if(!item||typeof item!=='object'||typeof item.id!=='string'||item.id.length>120||ids.has(item.id))return false;ids.add(item.id);if(JSON.stringify(item).length>30000)return false;
    for(const field of ['name','client','service','stage','due','budget','scope','notes','contact','projectId','body','url','formId','templateId','updatedAt','createdAt'])if(item[field]!==undefined&&typeof item[field]!=='string')return false;
    if(['projects','leads','tasks','notes','bookmarks'].includes(key)&&(!item.name||typeof item.name!=='string'))return false;
+   if(key==='projects'&&!validPayment(item))return false;
    if(key==='responses'&&(!item.formId||!item.answers||typeof item.answers!=='object'||Array.isArray(item.answers)||Object.values(item.answers).some(v=>typeof v!=='string')))return false;
    if(key==='checklists'&&(!item.name||!Array.isArray(item.items)||item.items.length>80||item.items.some(i=>!i||typeof i.title!=='string'||typeof i.evidence!=='string'||!['PENDENTE','ATENDE','NÃO ATENDE','NÃO SE APLICA'].includes(i.state))))return false;
    if(item.url){try{if(new URL(item.url).protocol!=='https:')return false;}catch{return false;}}
@@ -107,5 +109,5 @@ export default{async fetch(request,env){
  const session=await stub.fetch(new Request(new URL('/api/admin/session',request.url),request));
  if(!session.ok)return view(loginView);
  if(path.startsWith('/admin/atelier'))return view(atelierView);
- return view(adminView.replace('<p class="nav-group-label">Acervo</p>','<a class="button" href="/admin/atelier/">Atelier · produção 3D</a><p class="nav-group-label">Acervo</p>'));
+ return view(adminView);
 }};

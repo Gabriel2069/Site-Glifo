@@ -73,3 +73,13 @@ A ficha do projeto abre o Studio no estudo associado; se não houver um estudo a
 `admin-kit.mjs` concentra navegação e instrumentos de interface; `admin-refinements.css` possui o acabamento. `prepare:admin` compila o cliente administrativo e o Studio em bundles privados, mantendo a entrega sob sessão. O novo teste `admin-refinements-verify.mjs` integra o fluxo administrativo isolado; não o execute contra registros de produção.
 
 Consultas periódicas conferem novamente a versão e o estado de edição ao retornar. Uma resposta de leitura iniciada antes de um salvamento não substitui os dados mais recentes da aba. O teste de revisão simula esse atraso enquanto uma tarefa é criada.
+
+## Mesa do estúdio · 26 de dezembro de 2026
+
+Base f1b75c0. A agenda usa as datas locais de tarefas, contatos, projetos e pedidos ativos. Os pontos mostram os tipos de compromisso em cada dia. O filtro de atrasos considera apenas datas anteriores ao dia local. O painel lê o Atelier ao abrir e preserva as outras coleções se a produção estiver indisponível. Não sincroniza com calendários externos.
+
+Em Projetos, Tarefas e Contatos, **Ver por etapa** agrupa o resultado dos filtros e permite trocar a etapa. **Criar projeto** em Contatos abre um rascunho. O contato não muda de estágio automaticamente. A busca inclui contatos e atalhos do Atelier.
+
+Em Financeiro, o campo opcional de recebimento registra o total acumulado conferido pelo operador. Em branco significa que falta conferir. Zero confirma que nada foi recebido. O painel mostra apenas os projetos filtrados e separa os arquivados e os pedidos de fabricação para evitar dupla contagem. Não há processamento de pagamentos. Os valores dos projetos seguem no backup do espaço. Os recebimentos do Atelier usam o registro separado de produção.
+
+Preparação e testes usam npm run prepare:admin, npm run check, npm run build e npm run test:admin com armazenamento descartável. Nunca usar a senha de produção para testes.

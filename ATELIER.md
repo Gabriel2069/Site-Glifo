@@ -39,3 +39,15 @@ Correção de empacotamento após falha de abertura no CI: runtime do Atelier pa
 CSS e marcação de navegação apenas; domínio, APIs, armazenamento e runtime preservados. Abertura com a fotografia oficial carta.webp da mesa Glifo, tipografia Almendra e Manrope, ícones lineares de navegação, composição assimétrica, bancada AMS em quadrantes, cores de trilhas discretas, custos em colunas responsivas, matriz em papel quadriculado e tratamentos de foco. Capturas automatizadas adicionais para comparar as seções em desktop e celular. Sem alegar revisão visual humana antes de inspecionar a prova.
 
 Segunda rodada visual: ritmo real dos pedidos por etapa, leitura de bobinas com saldo livre e reservado, indicadores de custo de pedidos concluídos, painel de telemetria com números destacados e matriz ampliada. Nenhuma alteração nas APIs, persistência ou cálculos do domínio. Fotografia da mesa oficial de ateliê. Revisão local de sintaxe concluída; novo CI necessário.
+
+## Calculadora e conferência · 26 de dezembro de 2026
+
+A calculadora trabalha por lote. O peso informado em cada uma das quatro posições já inclui suportes e purga. Sem estoque, a simulação usa o preço do kg. Para salvar, cadastre uma bobina. O orçamento não afeta o saldo. A fila reserva o peso e a conclusão baixa o consumo confirmado.
+
+O orçamento registra custos por grama, potência, tarifa, duração e opções no próprio pedido. Esses valores continuam válidos após edições das bobinas. A opção **Usar como base** atualiza os preços das bobinas na nova proposta. Pedidos antigos sem composição detalhada conservam o cálculo anterior até nova edição. O preço combinado fica fixado ao editar e pode ser liberado para recalcular.
+
+A reserva percentual incide em material, energia e desgaste previstos. A conclusão substitui a previsão de material pelo consumo real e remove a reserva. A duração continua estimada. O acréscimo de lucro incide sobre a produção com reserva, adicionais e trabalho. A pintura é repassada sem acréscimo. A sugestão soma pintura e taxa fixa e divide pelo percentual líquido do canal. A margem usa o preço de venda como denominador.
+
+A proposta copiada ou impressa omite notas, custos e margem. Para PDF, use o destino do navegador. O recebimento é uma conferência manual separada para pedidos concluídos. Não modifica o pedido encerrado nem o saldo de material. Em branco, o pagamento permanece sem conferência. Exportar CSV inclui o total informado e o saldo de cada pedido conferido.
+
+Mantidos os limites de tamanho do registro e quantidade de pedidos. O detalhamento ocupa espaço adicional. Nenhum pareamento, concessão de acesso, alteração de dados existentes ou serviço de cobrança é necessário.

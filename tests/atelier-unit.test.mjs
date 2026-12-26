@@ -17,3 +17,40 @@ import {matrixTools} from '../worker/atelier-matrix.mjs';
 import {sanitizeSnapshot} from '../worker/atelier-telemetry.mjs';
 test('parametric matrix rejects invalid dimensions and exposes SVG',()=>{const p={kind:'tag',w:60,h:30,radius:4,hole:4,margin:4};assert.ok(matrixTools.svg(p).includes('<circle'));assert.throws(()=>matrixTools.geometry({...p,radius:50}));assert.equal(matrixTools.geometry({...p,kind:'disc'}).h,60)});
 test('telemetry snapshot filters unknown fields and rejects duplicates',()=>{const s={status:'printing',progress:40,remainingMinutes:60,nozzle:210,bed:60,ams:[{slot:1,material:'PLA',color:'#ffffff',remaining:90}],password:'never store'};const n=sanitizeSnapshot(s,0);assert.equal(n.progress,40);assert.equal(n.password,undefined);assert.throws(()=>sanitizeSnapshot({...s,ams:[s.ams[0],s.ams[0]]}));assert.throws(()=>sanitizeSnapshot({...s,progress:110}));});
+
+import {priceBatch,receivable} from '../worker/pricing.mjs';
+function priced(){
+ const state=fixture(),order=state.orders[0];
+ order.materials=[{spoolId:'s',grams:100}];
+ order.pricing={quantity:4,power:200,tariff:1,machine:2000,life:4000,risk:10,minutes:30,hourly:20,supplies:2,paint:10,markup:100,channel:'card',commission:10,fee:2,rates:[.1]};
+ delete order.sale;
+ order.sale=priceBatch(order).suggested;
+ return state;
+}
+test('Batch pricing keeps painting at cost, recovers fees, separates margin and markup',()=>{
+ const state=priced(),o=state.orders[0],p=priceBatch(o);
+ assert.equal(p.suggested,78.98);
+ assert.equal(p.total,49.44);assert.equal(p.gain,29.54);
+ assert.equal(p.unit,78.98/4);assert.ok(p.margin>37&&p.margin<38);
+ assert.ok(validate(state));state.settings.power=800;state.spools[0].price=500;
+ assert.equal(domain.breakdown(o,state).total,p.total);
+ const next=finish(state,'o',120);assert.equal(next.orders[0].cost,50.30);
+ assert.equal(receivable(next,o).balance,null);
+ next.receipts=[{id:'o',paid:12}];assert.ok(validate(next));assert.equal(receivable(next,o).balance,66.98);
+ next.receipts[0].paid=99;assert.equal(validate(next),false);
+});
+test('Invalid pricing and receipts cannot be saved',()=>{
+ for(const invalid of [{channel:'direct'},{rates:[]},{rates:[-1]},{quantity:0},{commission:100},{risk:-1},{life:0},{power:NaN}]){
+  const s=priced();Object.assign(s.orders[0].pricing,invalid);assert.equal(validate(s),false)
+ }
+ const s=priced();s.receipts=[{id:'o',paid:1}];assert.equal(validate(s),false);
+});
+
+import {validPayment} from '../worker/ui/accounts.mjs';
+test('Project payments require an agreement, blanks stay unconfirmed',()=>{
+ assert.ok(validPayment({}));assert.ok(validPayment({budget:'50',received:''}));
+ assert.ok(validPayment({budget:'50',received:'15.00'}));
+ assert.equal(validPayment({budget:'',received:'12'}),false);
+ assert.equal(validPayment({budget:'10',received:'12'}),false);
+ assert.equal(validPayment({budget:'10',received:'-2'}),false);
+});
