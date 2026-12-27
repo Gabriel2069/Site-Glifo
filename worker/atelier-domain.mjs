@@ -1,9 +1,10 @@
+import {priceBatch} from './pricing.mjs';
 // Domain shared by the private worker and browser. No storage or DOM dependencies.
 export function createDomain(){
  const num=(n,max=1000000)=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=max;
  const materials=o=>Array.isArray(o.materials)?o.materials:[{spoolId:o.spoolId,grams:o.grams}];
  const reserved=(state,spoolId,except)=>state.orders.filter(o=>o.id!==except&&!o.debited&&['Fila','Imprimindo','Acabamento'].includes(o.status)).reduce((total,o)=>total+materials(o).filter(m=>m.spoolId===spoolId).reduce((a,m)=>a+m.grams,0),0);
- const breakdown=(o,state,lines=materials(o))=>{const material=lines.reduce((a,m)=>{const s=state.spools.find(x=>x.id===m.spoolId);if(!s||!s.weight)throw Error('Bobina não encontrada.');return a+m.grams*s.price/s.weight},0);const energy=o.hours*state.settings.power/1000*state.settings.tariff;return {material,energy,extra:o.extra,total:material+energy+o.extra}};
+ const breakdown=(o,state,lines=materials(o))=>{if(o.pricing)return priceBatch(o,lines);const material=lines.reduce((a,m)=>{const s=state.spools.find(x=>x.id===m.spoolId);if(!s||!s.weight)throw Error('Bobina não encontrada.');return a+m.grams*s.price/s.weight},0);const energy=o.hours*state.settings.power/1000*state.settings.tariff;return {material,energy,extra:o.extra,total:material+energy+o.extra}};
  const shortage=(state,o)=>materials(o).filter(m=>{const s=state.spools.find(x=>x.id===m.spoolId);return !s||m.grams>s.remaining-reserved(state,m.spoolId,o.id)});
  const sum=lines=>lines.reduce((a,m)=>a+m.grams,0);
  const validLines=(lines,spools)=>Array.isArray(lines)&&lines.length>=1&&lines.length<=4&&new Set(lines.map(m=>m?.spoolId)).size===lines.length&&lines.every(m=>m&&spools.some(s=>s.id===m.spoolId)&&num(m.grams,10000))&&sum(lines)<=40000;
