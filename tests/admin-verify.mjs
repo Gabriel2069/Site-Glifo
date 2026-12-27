@@ -33,6 +33,7 @@ const saved=await (await context.request.get(base+'/api/admin/workspace')).json(
 const other=await browser.newContext(),otherPage=await other.newPage();await otherPage.goto(base+'/admin/');await otherPage.getByLabel('Senha',{exact:true}).fill(password);await otherPage.getByRole('button',{name:'Entrar no espaço'}).click();await otherPage.getByRole('heading',{name:'Cuidar do que ganha forma.'}).waitFor();const second=await(await other.request.get(base+'/api/admin/workspace')).json();assert.equal(second.state.projects[0].name,'Verificação temporária');
 await (await import('./atelier-verify.mjs')).verifyAtelier({page,context,base});
 await (await import('./office-verify.mjs')).verifyOffice({page,context,base});
+await (await import("./central-verify.mjs")).verifyCentral({page,context,base});
 const afterOffice=await(await context.request.get(base+"/api/admin/workspace")).json();assert.ok(afterOffice.version>saved.version);assert.equal(afterOffice.state.projects.find(p=>p.name==="Projeto para conferência").received,"55");
 // Password change invalidates a second session, then restores the test credential.
 response=await context.request.put(base+'/api/admin/password',{data:{current:password,password:password+'-temporaria'},headers:{Origin:base}});assert.equal(response.status(),200);assert.equal((await other.request.get(base+'/api/admin/workspace')).status(),401);response=await context.request.put(base+'/api/admin/password',{data:{current:password+'-temporaria',password},headers:{Origin:base}});assert.equal(response.status(),200);
