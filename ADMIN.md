@@ -83,3 +83,17 @@ Em Projetos, Tarefas e Contatos, **Ver por etapa** agrupa o resultado dos filtro
 Em Financeiro, o campo opcional de recebimento registra o total acumulado conferido pelo operador. Em branco significa que falta conferir. Zero confirma que nada foi recebido. O painel mostra apenas os projetos filtrados e separa os arquivados e os pedidos de fabricação para evitar dupla contagem. Não há processamento de pagamentos. Os valores dos projetos seguem no backup do espaço. Os recebimentos do Atelier usam o registro separado de produção.
 
 Preparação e testes usam npm run prepare:admin, npm run check, npm run build e npm run test:admin com armazenamento descartável. Nunca usar a senha de produção para testes.
+
+## Central de gestão · 26 de dezembro de 2026
+
+Base 03c83e5. A revisão reorganiza o espaço privado sem migrar registros, mudar permissões ou alterar o site público.
+
+* **Pendências** concentra prazos, propostas, respostas dos clientes, checklists, tarefas prioritárias sem data, saldos conferidos e produção. Uma entrega de hoje ou atrasada aparece no grupo de prazo. A fila abre o registro de origem. Os avisos de produção dependem da leitura do Atelier.
+* **Clientes** aproxima contatos, projetos e pedidos pelo nome, desconsiderando maiúsculas e espaços nas pontas. Os registros continuam separados. Para distinguir homônimos, identifique a empresa ou acrescente outro detalhe ao nome. Os saldos da ficha consideram só os projetos com valor e recebimento preenchidos.
+* **Projetos** reúne tarefas, checklists, respostas, notas, links, estudos e peças vinculados pelo identificador do projeto. Preparar briefing seleciona o projeto antes de criar um link. Planejar etapas aceita até 50 tarefas por vez, com datas em dias corridos. Confira os nomes antes de salvar. As linhas já usadas no projeto são ignoradas. Importar itens de um checklist cria tarefas independentes.
+* **Tarefas** permite selecionar parte da lista filtrada ou a lista toda. Mudar os filtros limpa a seleção. Desfazer reverte o lote enquanto o aviso está visível e preserva edições posteriores. A exportação CSV contém as linhas do filtro ativo e pode incluir dados privados. Guarde os arquivos em local seguro.
+* **Ajustes e cópias** controla a densidade e o movimento neste navegador. Favoritos e preferências de exibição ficam no armazenamento local, separados das cópias dos registros. A estrela na biblioteca filtra os modelos fixados. A busca geral abre com Ctrl ou Command + K.
+* **Studio** filtra estudos por projeto e permite ocultar a navegação geral durante a criação. Mostrar painel restaura o espaço ao redor do editor.
+* **Atelier** classifica pedidos por etapa ou por prazo de entrega. O tempo na fila é a soma das horas estimadas dos pedidos em Fila. O estoque livre desconta reservas. O alerta surge com até 15% do peso inicial livre. O valor em estoque usa o custo de compra proporcional ao saldo físico das bobinas visíveis, inclusive reservas.
+
+Os testes de integração em tests/central-verify.mjs e tests/studio-verify.mjs usam dados temporários. O roteiro inclui persistência, agendamento, desfazer, restauração da prancheta, vínculos e telas de 320, 390, 768 e 1440 pixels.

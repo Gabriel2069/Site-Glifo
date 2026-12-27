@@ -1,3 +1,4 @@
+import { exportRows } from './central.mjs';
 // Cash records are explicit. An empty paid field must never be read as zero.
 export function validPayment(r) {
   if (r.received === undefined || r.received === '') return true;
@@ -45,7 +46,21 @@ export function accounts({ view, state, el, append, btn, edit, projectWorkspace,
     b.dataset.scope = id;
     return b;
   });
-  filters.append(...buttons, search);
+  let filtered = [];
+  const csv = btn('Exportar extrato', () =>
+    exportRows('Projetos-' + new Date().toLocaleDateString('sv-SE'), [
+      ['Projeto', 'Cliente', 'Etapa', 'Acordado (R$)', 'Recebido (R$)', 'Saldo (R$)'],
+      ...filtered.map((p) => [
+        p.name,
+        p.client,
+        p.stage,
+        p.budget,
+        p.received,
+        known(p) ? (+p.budget - Number(p.received)).toFixed(2) : '',
+      ]),
+    ]),
+  );
+  filters.append(...buttons, search, csv);
   function draw() {
     const rows = state.projects
       .filter(
@@ -63,11 +78,12 @@ export function accounts({ view, state, el, append, btn, edit, projectWorkspace,
               : true,
       );
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === mode)));
+    filtered = rows;
+    csv.disabled = !rows.length;
     const tracked = rows.filter(known);
     const paid = sum(tracked, (r) => +r.received),
       balance = sum(tracked, (r) => +r.budget - Number(r.received));
-    const card = (title, value, hint) =>
-      append(el('div'), el('small', title), el('strong', value), el('p', hint));
+    const card = (title, value, hint) => append(el('div'), el('small', title), el('strong', value), el('p', hint));
     totals.replaceChildren(
       card(
         'Valor acordado',
@@ -100,10 +116,7 @@ export function accounts({ view, state, el, append, btn, edit, projectWorkspace,
           name,
           column('Acordado', agreed(r) ? real(+r.budget) : 'Sem valor'),
           record,
-          column(
-            'Saldo',
-            missing(r) ? 'A conferir' : open(r) ? real(+r.budget - Number(r.received)) : 'Quitado',
-          ),
+          column('Saldo', missing(r) ? 'A conferir' : open(r) ? real(+r.budget - Number(r.received)) : 'Quitado'),
           btn('Atualizar', () => edit('projects', r.id)),
         ),
       );

@@ -1,0 +1,1103 @@
+/* Glifo · mesa interna */
+:root {
+  --bg: #0d1220;
+  --panel: #161f30;
+  --line: #344157;
+  --ink: #f3f0e9;
+  --muted: #b0bdce;
+  --accent: #efd09a;
+  --lilac: #cfbde9;
+  --mint: #9ddbc8;
+  --surface: #111a2a;
+  --edge: #39435a;
+}
+body {
+  background: radial-gradient(ellipse at 85% 0, #21203b, transparent 58rem), var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+body.quiet *,
+body.quiet *::before,
+body.quiet *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+body:has(.login) {
+  background: radial-gradient(ellipse at 26% 40%, #2e2642, transparent 55%), #0d1421;
+}
+body .login {
+  max-width: 1090px;
+  grid-template-columns: 1.2fr 1fr;
+  padding: 26px;
+}
+body .login .login-art {
+  min-height: 550px;
+  border-radius: 20px 0 0 20px;
+  background:
+    linear-gradient(0deg, #0c1125c9, transparent 54%),
+    url('/brand/oficio/junta-da-asa.webp') center/cover no-repeat,
+    radial-gradient(ellipse at 20% 10%, #534368, #152139);
+}
+body .login-art img {
+  background: none;
+  width: 148px;
+  height: 100px;
+  bottom: 24px;
+  left: 28px;
+}
+body .login .login-card {
+  background: #ebe6dc;
+  border-radius: 0 20px 20px 0;
+}
+.login-card input {
+  min-height: 48px;
+}
+.login .login-card button.primary {
+  background: #19273d;
+  color: #fff4dd;
+}
+.shell .main {
+  padding-inline: clamp(18px, 3vw, 52px);
+  max-width: 1680px;
+  padding-top: 20px;
+}
+.shell .sidebar,
+.nav-drawer .sidebar {
+  background: linear-gradient(175deg, #17182c, #101728 65%, #131d30);
+  border-color: #31374c;
+  scrollbar-width: thin;
+  scrollbar-color: #453e58 transparent;
+}
+.shell .sidebar nav button,
+.shell .sidebar .atelier-link {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  gap: 11px;
+  color: #c6ccdc;
+  font-size: 13px;
+  line-height: 1.3;
+  min-height: 38px;
+  padding: 9px 12px;
+}
+.sidebar nav .nav-icon {
+  color: #a9a8c4;
+}
+.sidebar nav .nav-group-label {
+  color: #9f9eb9;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  margin: 19px 0 6px;
+  padding-left: 12px;
+}
+.shell .sidebar nav button[aria-current='page'],
+.nav-drawer .sidebar nav button[aria-current='page'] {
+  background: linear-gradient(110deg, #433853, #2f2d47);
+  border-color: #5f5271;
+  color: #ffebce;
+  box-shadow: inset 2px 0 #efd09a;
+}
+.sidebar nav button[aria-current='page'] svg {
+  color: var(--accent);
+}
+.shell .sidebar nav :is(button, .atelier-link):hover {
+  background-color: #292c46;
+  color: white;
+}
+.sidebar .nav-indicator {
+  opacity: 0;
+}
+.shell .topbar {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border: 0;
+}
+.shell .quick-tools {
+  display: none;
+}
+.topbar .workspace-location .eyebrow {
+  font-size: 11px;
+  color: #c1b7d8;
+  letter-spacing: 0.08em;
+}
+.topbar .status {
+  font-size: 11px;
+  color: #b2c4d2;
+}
+.topbar .top-actions {
+  gap: 10px;
+}
+.top-actions .search-trigger {
+  background: #101728;
+  border: 1px solid #343d52;
+  border-radius: 10px;
+  min-width: clamp(175px, 20vw, 350px);
+  justify-content: start;
+}
+.top-actions .search-trigger kbd {
+  margin-left: auto;
+}
+.top-actions .create-any {
+  order: 1;
+  min-height: 42px;
+}
+.top-actions :is(a, #logout) {
+  color: var(--muted);
+  border: 0;
+  background: none;
+  text-decoration: none;
+  padding-inline: 8px;
+}
+.shell button.primary,
+.shell .button.primary,
+dialog button.primary {
+  background: #eed3a1;
+  color: #1b1c2b;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: 9px;
+}
+.shell button.primary:hover,
+.shell .button.primary:hover,
+dialog button.primary:hover {
+  background: #ffe6ba;
+  color: #0e1624;
+}
+.shell :is(input:not([type='checkbox'], [type='radio']), textarea, select),
+dialog:not(.nav-drawer) :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
+  border: 1px solid #3b4961;
+  border-radius: 8px;
+  background: #0e1728;
+  color: var(--ink);
+}
+.shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.shell .view:not([data-page='home']) > .intro,
+.shell .view[data-page='home'] > .intro,
+.shell .st-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  background:
+    radial-gradient(ellipse at 80% 100%, #38416355, transparent 55%),
+    linear-gradient(105deg, #25253f, #202439 50%, #192a3a);
+  border: 1px solid #42415c;
+  padding: 26px clamp(20px, 2.4vw, 42px);
+  border-radius: 16px;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+.shell .view > .intro::after,
+.shell .view[data-page='home'] > .intro::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--art, url('/brand/oficio/barbas-de-prata.webp')) center/cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 46%);
+}
+.shell .view > .intro > div:first-child {
+  min-width: 0;
+}
+.shell .view > .intro h1,
+.shell .view:not([data-page='home']) > .intro h1 {
+  font: 400 clamp(34px, 3vw, 52px)/1.04 Almendra;
+  color: #fcf6eb;
+  letter-spacing: -0.02em;
+  max-width: none;
+  margin: 0;
+}
+.shell .view > .intro p {
+  margin: 9px 0 0;
+  color: #c9cadd;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.shell .view > .intro .actions {
+  margin: 0;
+  align-self: center;
+}
+.shell .view[data-page='home'] > .intro {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 17px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at 78% 47%, #40405e 0, transparent 38%),
+    linear-gradient(105deg, #1d253b, #29243f 60%, #222036);
+}
+.shell .view[data-page='home'] > .intro::after {
+  --art: url('/brand/oficio/perfil-do-vigia.webp');
+  background-size: cover;
+  background-position: center 44%;
+  width: 39%;
+  opacity: 0.9;
+}
+.view[data-page='home'] > .intro::before {
+  content: '';
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  width: 33%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid #dec09180;
+  box-shadow:
+    0 0 0 14px #dec0910a,
+    0 0 0 15px #dec09140,
+    0 0 0 49px #dec09106,
+    0 0 0 50px #dec09133;
+  border-radius: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.shell .view[data-page='home'] > .intro h1 {
+  font-size: clamp(35px, 3.35vw, 58px);
+  max-width: 68%;
+  text-wrap: balance;
+}
+.shell .intro .dayline span:first-child {
+  color: #ebcc9a;
+  letter-spacing: 0.16em;
+}
+.view[data-page='projects'],
+.view[data-page='clients'],
+.view[data-page='money'] {
+  --art: url('/brand/oficio/garra-suspensa-800.webp');
+}
+.view[data-page='agenda'],
+.view[data-page='tasks'],
+.view[data-page='library'] {
+  --art: url('/brand/oficio/junta-da-asa.webp');
+}
+.view[data-page='focus'],
+.view[data-page='forms'] {
+  --art: url('/brand/oficio/iris-de-vigilia.webp');
+}
+.view[data-page='leads'],
+.view[data-page='bookmarks'] {
+  --art: url('/brand/oficio/remoinho-da-cauda.webp');
+}
+.desk-pulse,
+.pin-shelf,
+.desk-options,
+.batch-tools,
+.focus-tabs,
+.client-sheet header,
+.client-sheet footer,
+.client-files :is(button, a),
+.new-grid :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.desk-pulse {
+  gap: 0;
+  max-width: 78%;
+}
+.desk-pulse button {
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  grid-template-columns: auto 14px;
+  gap: 5px 10px;
+  padding: 0 22px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.desk-pulse button + button {
+  border-left: 1px solid #ffffff30;
+  padding-left: 22px;
+}
+.desk-pulse button small {
+  grid-column: 1/-1;
+  font: 500 12px Manrope;
+  color: #d6d5e3;
+}
+.desk-pulse strong {
+  font: 600 20px Manrope;
+  color: #fbf3df;
+}
+.desk-pulse svg {
+  width: 14px;
+  color: #cec1e8;
+}
+.desk-pulse button:hover strong {
+  color: var(--mint);
+}
+.shell .view .stats {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #151e30;
+  margin: 0 0 18px;
+}
+.shell .view .stats .stat {
+  padding: 18px;
+  min-height: 70px;
+  border-right: 1px solid var(--line);
+}
+.shell .view .stats .stat:hover {
+  background: #242c45;
+}
+.shell .stats .stat b {
+  font: 500 25px Manrope;
+  color: #f2dfba;
+}
+.shell
+  .view
+  :is(
+    .card,
+    .record,
+    .planner,
+    .agenda-detail,
+    .stage-column,
+    .collection-filters,
+    .catalog-group,
+    .register-filters,
+    .task
+  ) {
+  background: var(--panel);
+  border-radius: 13px;
+  border: 1px solid #303d55;
+  box-shadow: 0 8px 26px #03071417;
+}
+.shell
+  .view
+  :is(
+    .stage-paper,
+    .planner-day,
+    .nucleus,
+    .service-shelf,
+    .filters,
+    .workflow,
+    .workspace-entry,
+    .library-item,
+    .money-panel > div
+  ) {
+  background: #131d2e;
+  border-color: var(--line);
+}
+.shell .view .money-panel > div {
+  background: #172134;
+}
+.shell .view .planner-day {
+  background: #101a29;
+  border-color: #304058;
+  color: #e1e4f0;
+}
+.shell .view .planner-day[aria-current='date'] {
+  border-color: #baa0d9;
+  background: #383454;
+  color: #f4defe;
+}
+.shell .view .planner-day:is(:hover, [aria-pressed='true']) {
+  background: #eed3a1;
+  color: #162237;
+}
+.shell .view .planner-day:is(:hover, [aria-pressed='true']) small {
+  color: #243042;
+}
+.shell .view .planner-controls button:hover,
+.shell .view .planner-kinds button[aria-pressed='true'],
+.shell .view .service-shelf[aria-pressed='true'] {
+  color: #ffebcc;
+  background: #353551;
+}
+.shell .view :is(.agenda-row, .account-list article, .library-item) {
+  border-color: #303c51;
+}
+.shell .view :is(.task, .record, .card, .planner, .agenda-detail) {
+  min-width: 0;
+}
+.shell .view .record:hover,
+.shell .view .record:focus-within,
+.shell .view .task:hover,
+.shell .view .service-shelf:hover {
+  background: #1d2a40;
+  border-color: #776794;
+}
+.shell .view .record[data-collection='notes'] {
+  border-top: 3px solid #b59bcc;
+}
+.shell .view .record[data-collection='bookmarks'] {
+  border-top: 3px solid #8fbbae;
+}
+.shell .view .record[data-tone='amber'],
+.shell .view .is-overdue {
+  border-left: 3px solid #edbd8e;
+}
+.shell .view .record[data-tone='good'] {
+  border-left: 3px solid #8bc7ba;
+}
+.shell .view .filter-chip[aria-pressed='true'],
+.shell .view .forms-tabs button[aria-pressed='true'],
+.focus-tabs [aria-pressed='true'] {
+  background: #d4c4ee;
+  color: #15172b;
+  border-color: #d4c4ee;
+}
+.shell .view .card h2,
+.shell .planner-controls h2,
+.shell .production-cover h2,
+.client-sheet h2,
+.desk-options h2 {
+  font: 400 clamp(25px, 2.05vw, 34px)/1.15 Almendra;
+}
+.shell .view .empty {
+  background: none;
+  border: 1px dashed #46516a;
+  border-radius: 9px;
+  color: #c1cad9;
+}
+.shell .production-card {
+  border-radius: 14px;
+  background: linear-gradient(140deg, #29253f, #1f2138);
+  border-color: #443d59;
+}
+.shell .production-cover::before {
+  background-size:
+    cover,
+    68% auto;
+}
+.shell .view .dashboard-grid > .focus-card {
+  border-top: 2px solid #ceb3ee;
+}
+.shell .view .dashboard-grid > .project-focus {
+  border-top: 2px solid #81c5bb;
+}
+.pin-shelf {
+  margin: 0 0 17px;
+}
+.pin-shelf button {
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+  background: #211f36;
+  color: #e8daf5;
+}
+.pin-shelf button strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pin-shelf button span,
+.pin-star[aria-pressed='true'] {
+  color: var(--accent);
+}
+.shell .pin-star,
+dialog .pin-star {
+  font-size: 22px;
+  min-width: 38px;
+  min-height: 38px;
+  line-height: 1;
+  padding: 4px;
+  background: none;
+  border: 0;
+}
+.shell .filter-shortcuts,
+.focus-tabs,
+.shell .account-filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-block: 16px;
+}
+.focus-tabs button {
+  gap: 8px;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.focus-tabs b {
+  font-size: 12px;
+  font-weight: 600;
+}
+.focus-stream,
+.client-directory,
+.desk-options,
+.batch-tools,
+.new-grid {
+  margin: 20px 0;
+}
+.focus-stream {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.shell .focus-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 120px 1fr auto 20px;
+  text-align: left;
+  gap: 16px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 22px;
+  text-decoration: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+.focus-row > small {
+  color: var(--lilac);
+  font-weight: 600;
+}
+.focus-row span,
+.client-sheet header div,
+.project-track > div {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.focus-row time,
+.project-track small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.focus-row[data-group='late'] :is(time, small:first-child) {
+  color: #ffae95;
+}
+.focus-row[data-group='billing'] > small {
+  color: var(--mint);
+}
+.shell .focus-row:hover,
+.shell .client-files :is(a, button):hover {
+  background: #252e46;
+}
+.client-directory,
+.new-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.client-sheet,
+.desk-options,
+.batch-tools,
+.project-track,
+.new-grid :is(button, a) {
+  padding: 20px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: #172134;
+  min-width: 0;
+}
+.client-sheet h2,
+.desk-options h2 {
+  margin: 0;
+}
+.client-sheet header {
+  margin-bottom: 14px;
+  flex-wrap: nowrap;
+}
+.client-sheet header > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #eedafc;
+  background: #443953;
+  font-size: 15px;
+}
+.client-sheet p {
+  font-size: 13px;
+  color: var(--mint);
+}
+.client-sheet footer {
+  margin-top: 18px;
+}
+.client-sheet footer button {
+  font-size: 12px;
+}
+.client-files :is(button, a) {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  padding: 14px 4px;
+}
+.client-files small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.desk-options {
+  gap: 15px 24px;
+}
+.desk-options small {
+  width: 100%;
+}
+.desk-options label,
+.batch-tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+:is(.desk-options, .batch-tools, .batch-item) input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.batch-tools {
+  padding: 14px;
+  background: #24273e;
+}
+.batch-tools > * {
+  font-size: 12px;
+}
+.batch-tools input[type='date'] {
+  width: auto;
+}
+.batch-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.batch-item .task {
+  flex: 1;
+}
+dialog:not(.nav-drawer) {
+  background: #121a2b;
+  border: 1px solid #4e5370;
+  border-radius: 16px;
+  box-shadow: 0 35px 110px #0008;
+}
+dialog::backdrop {
+  background: #050814ba;
+  backdrop-filter: blur(6px);
+}
+.project-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.project-track progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--mint);
+}
+.new-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.new-grid :is(button, a) {
+  align-items: start;
+  justify-content: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+}
+.new-grid small {
+  grid-column: 1/-1;
+}
+.new-grid svg {
+  grid-row: 1;
+  grid-column: 2;
+}
+.new-grid button:hover,
+.new-grid a:hover {
+  border-color: var(--accent);
+}
+.view .st-hero {
+  display: block;
+}
+.shell .st-hero .st-hero-orbit {
+  background: url('/brand/oficio/mesa-panoramica.webp') right center/cover;
+  width: 37%;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+}
+.shell .st-hero > *:not(.st-hero-orbit) {
+  position: relative;
+  z-index: 1;
+  max-width: 60%;
+}
+.studio-root {
+  --st-panel: #171f31;
+  --st-line: #3d4761;
+  --st-dim: #bfcadd;
+}
+.shell .st-study-card,
+.shell .st-home-actions,
+.shell .st-quick-tool {
+  border-radius: 12px;
+  border-color: var(--line);
+  background: #151f32;
+}
+.shell .st-home-actions {
+  padding: 14px;
+  flex-wrap: wrap;
+}
+.st-home-actions progress {
+  height: 7px;
+  max-width: 120px;
+  accent-color: var(--mint);
+}
+.shell .st-tool-nav button[aria-current='page'] {
+  background: #383451;
+  border-radius: 8px;
+  color: #efdfcb;
+  border-color: #716085;
+}
+.shell .st-study-grid {
+  gap: 16px;
+}
+.dense .shell .view :is(.card, .record, .task, .filters, .planner, .focus-row, .client-sheet) {
+  padding: 12px;
+}
+.dense .shell .view > .intro {
+  padding-block: 14px;
+  margin-bottom: 12px;
+}
+.dense .view > .intro p,
+.dense .record .record-excerpt,
+.dense .service-shelf small {
+  display: none;
+}
+.dense .shell .view > .intro h1 {
+  font-size: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell .view:not([data-page='studio']) {
+    animation: desk-enter 0.28s ease-out;
+  }
+  @keyframes desk-enter {
+    from {
+      opacity: 0.6;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .shell :is(.stat, .primary, .record, .planner-day, .focus-row, .client-sheet, .pin-star) {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      color 0.18s,
+      transform 0.18s;
+  }
+  .shell .pin-star:hover {
+    transform: scale(1.1);
+  }
+}
+@media (min-width: 701px) {
+  .shell .sidebar {
+    padding: 15px 12px;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  .shell .sidebar nav {
+    display: grid;
+    gap: 2px;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+  .shell .sidebar .brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 13px;
+    margin: 0 0 2px;
+    height: auto;
+    min-height: 68px;
+    flex-shrink: 0;
+  }
+  .shell .sidebar .brand img {
+    height: 48px;
+    width: 82px;
+  }
+  .shell .sidebar .brand span {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .shell .sidebar nav [data-view='settings'] {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 1050px) {
+  .shell .view > .intro {
+    grid-template-columns: 1fr !important;
+  }
+  .shell .top-actions a,
+  .shell .top-actions .search-trigger kbd {
+    display: none;
+  }
+  .top-actions .search-trigger {
+    min-width: 0;
+  }
+  .desk-pulse {
+    max-width: 100%;
+  }
+  .desk-pulse button {
+    padding-right: 12px;
+  }
+  .desk-pulse button + button {
+    padding-left: 12px;
+  }
+  .shell .view[data-page='home'] > .intro::after {
+    mask-image: linear-gradient(90deg, transparent, #000 88%);
+    opacity: 0.6;
+  }
+}
+@media (max-width: 700px) {
+  body .login {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+  body .login .login-art {
+    min-height: 140px;
+    border-radius: 16px 16px 0 0;
+  }
+  body .login-art img {
+    height: 65px;
+    width: 110px;
+    bottom: 12px;
+    left: 14px;
+  }
+  body .login .login-card {
+    border-radius: 0 0 16px 16px;
+  }
+  .shell .main {
+    padding: 12px 14px 50px;
+  }
+  .shell .sidebar {
+    padding: 6px 10px 0;
+  }
+  .shell .sidebar nav button,
+  .shell .sidebar nav .atelier-link {
+    font-size: 12px;
+    padding-inline: 10px;
+    min-height: 42px;
+  }
+  .shell .topbar {
+    gap: 5px;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 14px;
+  }
+  .shell .workspace-location .eyebrow,
+  .shell .topbar .status {
+    font-size: 10px;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  .shell .workspace-location {
+    min-width: 0;
+    gap: 8px;
+  }
+  .shell .top-actions {
+    gap: 5px;
+  }
+  .top-actions .create-any span,
+  .top-actions .search-trigger span {
+    display: none;
+  }
+  .top-actions .create-any {
+    font-size: 20px;
+    min-width: 38px;
+    min-height: 40px;
+    padding: 5px;
+  }
+  .shell .view:not([data-page='home']) > .intro,
+  .shell .view[data-page='home'] > .intro {
+    padding: 18px 16px;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .shell .view:not([data-page='home']) > .intro h1 {
+    font-size: 32px;
+  }
+  .shell .view[data-page='home'] > .intro h1 {
+    font-size: 32px;
+    max-width: 75%;
+  }
+  .shell .view > .intro::after {
+    opacity: 0.16;
+  }
+  .shell .view[data-page='home'] > .intro::after {
+    width: 50%;
+    height: 71%;
+    opacity: 0.76;
+  }
+  .desk-pulse {
+    gap: 0;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff2a;
+  }
+  .desk-pulse button,
+  .desk-pulse button + button {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: start;
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+  }
+  .desk-pulse svg {
+    display: none;
+  }
+  .desk-pulse button small {
+    font-size: 10px;
+  }
+  .desk-pulse strong {
+    font-size: 14px;
+  }
+  .shell .view .stats .stat {
+    padding: 10px;
+    min-height: 48px;
+  }
+  .shell .stats .stat b {
+    font-size: 20px;
+  }
+  .shell .view .filter-shortcuts {
+    gap: 5px;
+  }
+  .shell .view .filter-shortcuts button {
+    padding: 8px;
+    font-size: 11px;
+  }
+  .focus-stream .focus-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 14px;
+  }
+  .focus-row span {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .focus-row svg {
+    display: none;
+  }
+  .new-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-track {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .shell .st-hero > *:not(.st-hero-orbit) {
+    max-width: 100%;
+  }
+  .shell .view .st-hero {
+    display: block;
+  }
+  .shell .st-hero .st-hero-orbit {
+    display: none;
+  }
+  .client-sheet,
+  .desk-options {
+    padding: 14px;
+  }
+  .batch-item {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .desk-pulse button small {
+    font-size: 9px;
+  }
+  .shell .top-actions #logout {
+    padding: 5px;
+    font-size: 11px;
+  }
+  .shell .view .intro .dayline span:first-child {
+    font-size: 9px;
+  }
+}
+
+.shell .view .intro .primary {
+  background: #efcf96;
+  color: #141626;
+}
+.studio-root .st-home-actions progress {
+  height: 6px;
+  width: min(185px, 100%);
+  accent-color: #cfbde9;
+}
+@media (min-width: 1040px) {
+  .studio-root .st-study-filters {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+@media (min-width: 680px) and (max-width: 1039px) {
+  .studio-root .st-study-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.studio-wide.studio-editing .shell {
+  display: block;
+}
+body.studio-wide.studio-editing .shell :is(.sidebar, .topbar) {
+  display: none;
+}
+body.studio-wide.studio-editing .main {
+  width: 100%;
+  max-width: 2100px;
+  margin: auto;
+  padding-top: 8px;
+}
+body.studio-wide .st-work-header {
+  margin-top: 0;
+}
+.shell .st-work-header .st-expand {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 6px 10px;
+  margin-top: 10px;
+}
+.shell .st-work-header .st-expand[aria-pressed='true'] {
+  color: #f1d39c;
+  border-color: #ac9264;
+  background: #30293a;
+}
+.shell .batch-item.select-mode .task-toggle,
+.shell .batch-item.select-mode .task-actions {
+  display: none;
+}
+.shell .batch-item.select-mode .task {
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+.shell .batch-item.chosen .task {
+  background: #292740;
+  border-color: #cfbde9;
+}
+.shell .client-sheet :is(h2, strong),
+.shell .task-title,
+.project-track strong,
+.shell .pin-shelf strong {
+  overflow-wrap: anywhere;
+}
